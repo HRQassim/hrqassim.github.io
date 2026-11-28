@@ -481,6 +481,17 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .cgrid a.wide{grid-column:1/-1;flex-direction:row;min-height:56px;gap:10px}
 .sl-t{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}.sl-t td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.12)}.sl-t td:last-child{text-align:left;font-weight:800;direction:ltr}
 .sl-t tr.tot td{border-bottom:0;font-size:16px;color:#8FC0E6}.sl-h{font-size:12.5px;opacity:.8;margin:10px 0 2px;font-weight:700}
+.b-jobs{background:#20324C!important}
+.jb-top{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}.jb-top p{margin:0;font-size:13px;color:#4A5563;line-height:1.8}.jb-add{text-align:center;border-radius:14px;padding:10px;text-decoration:none!important;color:#fff!important}
+.jb-f{display:flex;gap:8px;margin-bottom:10px}.jb-f input,.jb-f select{font:inherit;font-size:13px;border:1px solid #D5DEE8;border-radius:12px;padding:9px 12px;background:#fff;color:#20324C}.jb-f input{flex:1;min-width:0}
+.jb{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.jb h3{margin:0;font-size:16px;color:#20324C}.jb .co{font-size:13px;color:#5B6B80;margin-top:2px}
+.jb .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jb .tg span{background:#EAF1F8;color:#35547D;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.jb .tg span.sal{background:#E6F4EC;color:#2E7D5B}.jb .tg span.demo{background:#FBF3E2;color:#9A6A12}
+.jb details{margin-top:8px}.jb summary{cursor:pointer;font-size:12.5px;color:#5B91BD;font-weight:700}.jb details p{margin:6px 0;font-size:13px;color:#4A5563;line-height:1.8}.jb details ul{margin:0;padding-inline-start:18px;font-size:13px;color:#4A5563;line-height:1.8}
+.jb .ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}.jb .ft small{font-size:11.5px;color:#83898F}.jb .ft a{background:#20324C;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800}
+.jb-rules{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-top:6px;font-size:12.5px;color:#4A5563;line-height:1.9}.jb-rules b{color:#20324C;font-size:13.5px}.jb-rules ul{margin:4px 0;padding-inline-start:18px}.jb-rules small{color:#83898F}
+.jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -525,6 +536,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
 
   <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
+  <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
 
   <section class="b b-calc">
@@ -632,6 +644,17 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="res" id="slRes">أدخل الراتب الإجمالي لعرض التقسيم</div>
     <p class="hint">التقسيم الشائع في سوق العمل: السكن 25% والنقل 10% من الأساسي، وهو عرف وليس إلزامًا نظاميًا، وتقدر تعدّل النسب حسب سياسة منشأتك. اشتراك التأمينات يُحسب على الأساسي + السكن (بحد أعلى 45,000). النتيجة تقديرية.</p>
   </div>
+</main>
+</div>
+
+<div id="jobsView" class="view">
+<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>الفرص الوظيفية</b></div>
+<main class="hub">
+  <script type="application/json" id="jobdata">[{"id": 1, "t": "أخصائي موارد بشرية", "co": "شركة نموذجية للتجارة", "city": "بريدة", "cat": "hr", "type": "دوام كامل", "exp": "2–4 سنوات", "sal": "", "desc": "إدارة ملفات الموظفين ومتابعة الحضور والانصراف وإجراءات قوى ومدد.", "req": ["بكالوريوس موارد بشرية أو إدارة أعمال", "خبرة في أنظمة قوى ومدد", "سعودي الجنسية"], "apply": "mailto:hr@example.com", "applyLabel": "قدّم بالإيميل", "posted": "2026-11-27", "close": "2026-12-27", "demo": true}, {"id": 2, "t": "محاسب", "co": "مؤسسة مثال للمقاولات", "city": "عنيزة", "cat": "finance", "type": "دوام كامل", "exp": "سنة فأكثر", "sal": "6,000 – 8,000", "desc": "إعداد القيود اليومية والتسويات البنكية والتقارير الشهرية.", "req": ["بكالوريوس محاسبة", "إجادة Excel"], "apply": "https://example.com/apply", "applyLabel": "رابط التقديم", "posted": "2026-11-25", "close": "2026-12-25", "demo": true}, {"id": 3, "t": "ممثل خدمة عملاء", "co": "شركة تجريبية للاتصالات", "city": "بريدة", "cat": "cs", "type": "دوام جزئي", "exp": "بدون خبرة", "sal": "", "desc": "الرد على استفسارات العملاء وحل المشكلات عبر الهاتف والقنوات الرقمية.", "req": ["ثانوي فأعلى", "مهارات تواصل ممتازة"], "apply": "https://wa.me/966500000000", "applyLabel": "تواصل واتساب", "posted": "2026-11-28", "close": "2026-12-28", "demo": true}]</script>
+  <div class="jb-top"><p>فرص وظيفية في المنطقة، تُنشر بعد مراجعة واعتماد إدارة التمكين والتوظيف.</p><a class="btn jb-add" id="jbAdd" href="#" target="_blank" rel="noopener">+ أضف فرصة وظيفية</a></div>
+  <div class="jb-f"><input id="jbQ" type="search" placeholder="ابحث بالمسمى أو الشركة"><select id="jbCity"><option value="">كل المدن</option></select></div>
+  <div id="jbList"></div>
+  <div class="jb-rules"><b>📌 ضوابط النشر</b><ul><li>التأكد من صحة الفرصة ومصداقيتها قبل إرسالها.</li><li>إرفاق رابط التقديم المباشر أو وسيلة التواصل الرسمية.</li><li>إبلاغ إدارة التمكين والتوظيف فور إغلاق الشاغر.</li><li>التعاون مع الإدارة في متابعة الترشيحات ونتائجها.</li></ul><small>✒️ إدارة التمكين والتوظيف</small></div>
 </main>
 </div>
 
@@ -1066,6 +1089,7 @@ function route(){
   else if(h==="insurance")v="insView";
   else if(h==="templates")v="tplView";
   else if(h==="platforms")v="platView";
+  else if(h==="jobs")v="jobsView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1348,6 +1372,18 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
     $("slRes").innerHTML=`<table class="sl-t"><tr><td>الراتب الأساسي</td><td>${f(B)}</td></tr><tr><td>بدل السكن</td><td>${f(H)}</td></tr><tr><td>بدل النقل</td><td>${f(Tr)}</td></tr>${o?`<tr><td>بدلات أخرى</td><td>${f(o)}</td></tr>`:""}<tr class="tot"><td>الإجمالي</td><td>${f(T)}</td></tr></table>
     <div class="sl-h">التأمينات الاجتماعية (على ${f(base)})</div><table class="sl-t"><tr><td>استقطاع الموظف${sa?` (${ann+0.75}%)`:""}</td><td>${f(empD)}</td></tr><tr class="tot"><td>صافي الراتب للموظف</td><td>${f(T-empD)}</td></tr><tr><td>اشتراك صاحب العمل (${sa?ann+2.75:2}%)</td><td>${f(erC)}</td></tr><tr class="tot"><td>التكلفة الشهرية على المنشأة</td><td>${f(T+erC)}</td></tr></table>`};
   ["slTotal","slH","slT","slO","slNat","slSys"].forEach(i=>{$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});calc()})();
+(function(){if(!$("jbList"))return;const today=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+  const J=JSON.parse(document.getElementById("jobdata").textContent).filter(j=>!j.close||j.close>=today).sort((a,b)=>b.posted.localeCompare(a.posted));
+  const e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ago=d=>{const n=Math.round((Date.parse(today)-Date.parse(d))/864e5);return n<=0?"اليوم":n===1?"أمس":"منذ "+n+" أيام"};
+  [...new Set(J.map(j=>j.city))].forEach(c=>$("jbCity").insertAdjacentHTML("beforeend",`<option>${e(c)}</option>`));
+  const draw=()=>{const q=$("jbQ").value.trim(),c=$("jbCity").value;const L=J.filter(j=>(!c||j.city===c)&&(!q||(j.t+" "+j.co).includes(q)));
+    $("jbList").innerHTML=L.length?L.map(j=>`<div class="jb"><h3>${e(j.t)}</h3><div class="co">${e(j.co)}</div>
+      <div class="tg"><span>📍 ${e(j.city)}</span><span>${e(j.type)}</span>${j.exp?`<span>${e(j.exp)}</span>`:""}${j.sal?`<span class="sal">${e(j.sal)} ريال</span>`:""}${j.demo?`<span class="demo">مثال للتجربة</span>`:""}</div>
+      ${j.desc||(j.req&&j.req.length)?`<details><summary>التفاصيل والمتطلبات</summary>${j.desc?`<p>${e(j.desc)}</p>`:""}${j.req&&j.req.length?`<ul>${j.req.map(r=>`<li>${e(r)}</li>`).join("")}</ul>`:""}</details>`:""}
+      <div class="ft"><small>${ago(j.posted)}${j.close?` · يغلق ${e(j.close)}`:""}</small><a href="${e(j.apply)}" target="_blank" rel="noopener">${e(j.applyLabel||"قدّم الآن")}</a></div></div>`).join(""):`<div class="jb-empty">لا توجد فرص مطابقة حاليًا</div>`};
+  $("jbQ").addEventListener("input",draw);$("jbCity").addEventListener("change",draw);
+  $("jbAdd").addEventListener("click",ev=>{if($("jbAdd").getAttribute("href")==="#"){ev.preventDefault();const b=$("jbAdd"),t=b.textContent;b.textContent="رابط النموذج يُضاف قريبًا";setTimeout(()=>b.textContent=t,2000)}});draw()})();
 route();
 
 </script>
