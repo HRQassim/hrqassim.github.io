@@ -491,6 +491,16 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .jb details{margin-top:8px}.jb summary{cursor:pointer;font-size:12.5px;color:#5B91BD;font-weight:700}.jb details p{margin:6px 0;font-size:13px;color:#4A5563;line-height:1.8}.jb details ul{margin:0;padding-inline-start:18px;font-size:13px;color:#4A5563;line-height:1.8}
 .jb .ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}.jb .ft small{font-size:11.5px;color:#83898F}.jb .ft a{background:#20324C;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800}
 .jb-rules{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-top:6px;font-size:12.5px;color:#4A5563;line-height:1.9}.jb-rules b{color:#20324C;font-size:13.5px}.jb-rules ul{margin:4px 0;padding-inline-start:18px}.jb-rules small{color:#83898F}
+.b-cert{opacity:1!important;background:#EEF3F8!important;text-decoration:none;color:#20324C}
+.ct-hd{background:#20324C;color:#fff;border-radius:22px;padding:16px;margin-bottom:10px;line-height:1.8}.ct-hd b{font-size:15px}.ct-hd p{margin:6px 0;font-size:13px;color:#DCE7F2}.ct-hd ul{margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;color:#DCE7F2}.ct-hd small{display:block;margin-top:8px;font-size:11.5px;color:#AFC3D8}
+.ct-go{display:block;text-align:center;background:#5B91BD!important;color:#fff!important;border-radius:14px;padding:10px;text-decoration:none!important;font-weight:800}
+.ct{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.ct-t{display:flex;align-items:center;justify-content:space-between;gap:8px}.ct-t h3{margin:0;font-size:17px;color:#20324C;direction:ltr}.ct .ar{font-size:13px;color:#5B6B80;margin-top:2px}
+.ct .hd{background:#E6F4EC;color:#2E7D5B;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.ct .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ct .tg span{background:#EAF1F8;color:#35547D;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.ct .pv{margin-top:10px;border-top:1px solid #EEF2F6}.ct .pv a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #EEF2F6;text-decoration:none;color:#20324C;font-size:13px}.ct .pv a b{white-space:nowrap;color:#2E7D5B;font-size:13px}.ct .pv a:last-child{border-bottom:0}
+.ct .of{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#5B91BD;text-decoration:none}
+.ct-note{margin-top:4px}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
@@ -535,7 +545,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <a class="b b-dec" href="#decisions"><span class="b-ic">📜</span><h3>قرارات التوطين</h3><p>محدّثة من الوزارة</p></a>
 
 
-  <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
+  <a class="b b-soon b-cert" href="#certs"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">جديد</span></a>
   <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
 
@@ -655,6 +665,21 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <div class="jb-f"><input id="jbQ" type="search" placeholder="ابحث بالمسمى أو الشركة"><select id="jbCity"><option value="">كل المدن</option></select></div>
   <div id="jbList"></div>
   <div class="jb-rules"><b>📌 ضوابط النشر</b><ul><li>التأكد من صحة الفرصة ومصداقيتها قبل إرسالها.</li><li>إرفاق رابط التقديم المباشر أو وسيلة التواصل الرسمية.</li><li>إبلاغ إدارة التمكين والتوظيف فور إغلاق الشاغر.</li><li>التعاون مع الإدارة في متابعة الترشيحات ونتائجها.</li></ul><small>✒️ إدارة التمكين والتوظيف</small></div>
+</main>
+</div>
+
+<div id="certView" class="view">
+<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>دليل الشهادات المهنية</b></div>
+<main class="hub">
+  <script type="application/json" id="certdata">[{"k": "SHRM-CP", "ar": "محترف معتمد من جمعية إدارة الموارد البشرية", "body": "SHRM", "bu": "https://www.shrm.org/mena/ar/credentials/certification/exam-preparation/instructor-led-learning", "lv": "متوسط", "for": "الممارسين في العمليات اليومية للموارد البشرية", "hd": 1, "pr": [["معهد مسارتك (الرياض / أونلاين)", "https://masartech.com.sa/course/shrm-cp", "5,900"], ["معهد ماكرو للتدريب", "https://mdit.edu.sa/en/blog/shrm-certified-professional-certificate-(shrm-cp)", "8,500"], ["GIA (أونلاين)", "https://giaevents.org/shrm-cp-scp/", "8,500"]]}, {"k": "SHRM-SCP", "ar": "محترف أول معتمد من جمعية إدارة الموارد البشرية", "body": "SHRM", "bu": "https://www.shrm.org/mena/ar/credentials/certification/exam-preparation/instructor-led-learning", "lv": "متقدم", "for": "المديرين وقادة الموارد البشرية", "hd": 1, "pr": [["GIA (أونلاين)", "https://giaevents.org/shrm-cp-scp/", "8,500"]]}, {"k": "aPHRi", "ar": "مشارك محترف في الموارد البشرية – دولي", "body": "HRCI", "bu": "https://www.hrci.org", "lv": "مبتدئ", "for": "الخريجين والمبتدئين بدون خبرة", "hd": 0, "pr": [["مركز ريف المهارات (عن بُعد)", "https://reefskills.sa/product/aphri-online/", "1,500"], ["معهد مسارتك (الرياض / أونلاين)", "https://masartech.com.sa/course/aphri-online", "1,495"], ["منصة مُتقن – جامعة بيشة (أونلاين)", "https://mutqen.ub.edu.sa/en/course/professional-associate-certificate-in-international-human-resources-aphri", "5,500"]]}, {"k": "CIPD L3", "ar": "شهادة CIPD المستوى الثالث (التأسيسي)", "body": "CIPD", "bu": "https://www.cipd.org", "lv": "مبتدئ", "for": "بداية المسار في الموارد البشرية", "hd": 1, "pr": [["معهد مسارتك", "https://masartech.com.sa/course/cipd-online", "4,500"]]}, {"k": "CIPD L5", "ar": "دبلوم CIPD المستوى الخامس (المشارك)", "body": "CIPD", "bu": "https://www.cipd.org", "lv": "متوسط", "for": "الأخصائيين والمشرفين", "hd": 1, "pr": [["معهد مسارتك", "https://masartech.com.sa/course/cipd-online", "5,900"], ["حلول الأعمال المستقبلية FBS", "https://www.f-b-s.com/ar/courses/cipd/cipd-level-5-associate-diploma-in-organisational-learning-and-development/", "19,999"]]}, {"k": "CIPD L7", "ar": "الدبلوم المتقدم CIPD المستوى السابع", "body": "CIPD", "bu": "https://www.cipd.org", "lv": "متقدم", "for": "القيادات والمستوى الاستراتيجي", "hd": 1, "pr": [["معهد مسارتك", "https://masartech.com.sa/course/cipd-online", "7,900"]]}]</script>
+  <div class="ct-hd"><b>🎓 دعم هدف للشهادات المهنية</b>
+    <p>صندوق تنمية الموارد البشرية «هدف» يعوّضك عن تكاليف التدريب والاختبار <u>بعد</u> حصولك على شهادة معتمدة في قائمته.</p>
+    <ul><li>للمواطنين السعوديين فقط.</li><li>بحد أقصى شهادتين لكل شخص.</li><li>تكون الشهادة بعد تاريخ اعتمادها في البرنامج، وسارية.</li><li>ما تكون جهة عملك دفعت تكاليفها.</li><li>الفواتير باسمك، ورسوم العضوية ما تُعوَّض.</li></ul>
+    <a class="btn ct-go" href="https://www.hrdf.org.sa/en/products-and-services/programs/individuals/training/professional-certificates/direct-support/" target="_blank" rel="noopener">صفحة البرنامج في هدف ↗</a>
+    <small>مبلغ التعويض يختلف لكل شهادة، تأكد منه في قائمة الشهادات بصفحة البرنامج قبل التسجيل.</small></div>
+  <div class="jb-f"><select id="ctLv"><option value="">كل المستويات</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select></div>
+  <div id="ctList"></div>
+  <p class="hint ct-note">الأسعار للتدريب فقط كما هي معلنة في موقع كل معهد (نوفمبر 2026)، ورسوم الاختبار تُدفع للجهة المانحة. الأسعار تتغير وقد تتوفر عروض، فتأكد من موقع المعهد قبل التسجيل. القائمة للتعريف وليست ترشيحًا لمعهد معيّن.</p>
 </main>
 </div>
 
@@ -1090,6 +1115,7 @@ function route(){
   else if(h==="templates")v="tplView";
   else if(h==="platforms")v="platView";
   else if(h==="jobs")v="jobsView";
+  else if(h==="certs")v="certView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1386,6 +1412,13 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
       <div class="ft"><small>${ago(j.posted)}${j.close?` · آخر موعد ${e(j.close)}`:""}</small>${url?`<a href="${e(url)}" target="_blank" rel="noopener">قدّم الآن</a>`:`<a href="${ask}" target="_blank" rel="noopener">استفسر عن الفرصة</a>`}</div></div>`}).join(""):`<div class="jb-empty">لا توجد فرص مطابقة حاليًا</div>`};
   $("jbQ").addEventListener("input",draw);$("jbCity").addEventListener("change",draw);
   draw()})();
+(function(){if(!$("ctList"))return;const D=JSON.parse($("certdata").textContent),e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function R(){const lv=$("ctLv").value;$("ctList").innerHTML=D.filter(c=>!lv||c.lv===lv).map(c=>`<div class="ct"><div class="ct-t"><h3>${e(c.k)}</h3>${c.hd?`<span class="hd">جهة ضمن قائمة هدف</span>`:""}</div><div class="ar">${e(c.ar)}</div>
+    <div class="tg"><span>${e(c.body)}</span><span>${e(c.lv)}</span><span>${e(c.for)}</span></div>
+    <div class="pv">${c.pr.map(p=>`<a href="${e(p[1])}" target="_blank" rel="noopener"><span>${e(p[0])} ↗</span><b>${e(p[2])} ريال</b></a>`).join("")}</div>
+    <a class="of" href="${e(c.bu)}" target="_blank" rel="noopener">الموقع الرسمي لـ ${e(c.body)} ↗</a></div>`).join("")||`<div class="jb-empty">لا توجد شهادات</div>`}
+  $("ctLv").addEventListener("change",R);R()})();
+
 route();
 
 </script>
