@@ -255,6 +255,11 @@ a.b:active{transform:scale(.985)}
 .b h3{font-size:16px;font-weight:800;line-height:1.4}
 .b p{font-size:13px;color:#5B6B80;line-height:1.7}
 .b-ic{font-size:26px;line-height:1}
+[data-new]{position:relative}
+.nw{display:inline-block;vertical-align:middle;margin-inline-start:6px;background:#E5484D;color:#fff;font-size:10.5px;font-weight:800;line-height:1;border-radius:999px;padding:4px 8px;box-shadow:0 2px 8px rgba(229,72,77,.35)}
+.nw-b{position:absolute;top:10px;left:10px;z-index:2;background:#E5484D;color:#fff;font-size:10.5px;font-weight:800;line-height:1;border-radius:999px;padding:5px 9px;box-shadow:0 2px 10px rgba(229,72,77,.4);animation:nwP 2s ease-in-out infinite}
+@keyframes nwP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+[data-new].old .nw{display:none}
 .b-tag{align-self:flex-start;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(91,145,189,.18);color:#35547D}
 .b-tag.light{background:rgba(255,255,255,.22);color:#fff}
 .b-brand{grid-column:span 2;flex-direction:row;align-items:center;gap:14px;padding:24px 20px;background:#FBFCFE}
@@ -515,7 +520,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
   <script type="application/json" id="addata">[{"kind": "slot", "tag": "مساحة إعلانية", "title": "إعلانك أو دورتك القادمة هنا", "sub": "وصول مباشر لمحترفي الموارد البشرية في القصيم", "meta": [], "cta": "احجز المساحة", "url": "https://wa.me/966552655676?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9"}]</script>
 
-  <a class="b b-mag" href="#magazine"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>9</b> أعداد</p></a>
+  <a class="b b-mag" href="#magazine" data-new="2026-11-30"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>9</b> أعداد</p></a>
 
   <a class="b b-jd" href="#jd"><span class="b-ic">📋</span><h3>الأوصاف الوظيفية</h3><p>PDF عربي وإنجليزي</p></a>
 
@@ -555,9 +560,9 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 <div id="magView" class="view">
 <div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>مجلة المجتمع</b></div>
 <main class="hub">
-  <a class="tile" href="https://hr-professionals9.magazinehub.workers.dev/" target="_blank" rel="noopener">
+  <a class="tile" href="https://hr-professionals9.magazinehub.workers.dev/" target="_blank" rel="noopener" data-new="2026-11-30">
     <div class="t-ic num">09</div>
-    <div class="t-body"><h3>العدد التاسع</h3><p>أحدث عدد</p></div>
+    <div class="t-body"><h3>العدد التاسع <span class="nw">جديد</span></h3><p>أحدث عدد</p></div>
     <div class="t-go">‹</div>
   </a>
   <a class="tile" href="https://hr-professionals8.magazinehub.workers.dev/" target="_blank" rel="noopener">
@@ -1322,6 +1327,8 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
     const a=document.createElement("a");a.href=url;a.download=nm;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 })();
 (function(){const n=$("gsNote");if(!n)return;const f=()=>{n.hidden=!($("gsNat").value==="sa"&&$("gsSys").value==="new")};["gsNat","gsSys"].forEach(i=>$(i).addEventListener("change",f));f();const d=new Date(),ds=["2024-07-03","2025-07-01","2026-07-01","2027-07-01","2028-07-01"];let k=0;ds.forEach((x,i)=>{if(d>=new Date(x))k=i});n.querySelectorAll(".gs-tl div")[k].classList.add("now")})();
+(function(){const D=7*864e5,now=Date.now();document.querySelectorAll("[data-new]").forEach(el=>{const t=Date.parse(el.dataset.new+"T00:00:00+03:00");if(!(now-t<D)){el.classList.add("old");return}if(el.classList.contains("b")&&!el.querySelector(".nw-b")){const b=document.createElement("span");b.className="nw-b";b.textContent="جديد";el.appendChild(b)}})})();
+
 route();
 
 </script>
