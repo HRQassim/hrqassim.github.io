@@ -514,7 +514,16 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ct .pvh{margin-top:10px;font-size:12.5px;font-weight:800;color:#35547D}
 .ct-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch}.ct-cats button{flex:none;font:inherit;font-size:12.5px;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#EEF3F8;color:#35547D;touch-action:manipulation}.ct-cats button.on{background:#20324C;color:#fff}
 .b-join{background:linear-gradient(135deg,#35547D,#5B91BD)!important;color:#fff!important}.b-join p{color:#E3EEF8!important}.b-join .b-go{color:#fff}
-.jn-hero{background:#20324C;color:#fff;border-radius:24px;padding:22px 18px;text-align:center}.jn-hero span{font-size:34px}.jn-hero h2{margin:6px 0;font-size:19px}.jn-hero p{margin:0;font-size:13.5px;color:#DCE7F2;line-height:1.8}
+.jn-hero{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:28px;padding:30px 20px 26px;background:linear-gradient(135deg,#20324C 0%,#2A4466 55%,#35547D 100%);box-shadow:0 14px 34px rgba(32,50,76,.28)}
+.jn-hero .jc{position:absolute;border-radius:50%;pointer-events:none}.jc1{width:260px;height:260px;left:-90px;top:-130px;background:rgba(91,145,189,.24);animation:jFl 9s ease-in-out infinite}.jc2{width:200px;height:200px;right:-70px;bottom:-110px;background:rgba(91,145,189,.18);animation:jFl 11s ease-in-out infinite reverse}.jc3{width:110px;height:110px;right:24px;top:-50px;background:rgba(255,255,255,.06)}
+.jdots{position:absolute;left:20px;top:22px;display:grid;grid-template-columns:repeat(6,8px);gap:8px;opacity:.22}.jdots i{width:5px;height:5px;border-radius:50%;background:#fff}
+.jn-logo{position:relative;width:112px;height:112px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:28px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:jUp .7s ease both}.jn-logo img{width:92px}
+.jn-tag{position:relative;display:inline-block;background:rgba(91,145,189,.35);border:1px solid rgba(255,255,255,.25);color:#E3EEF8;font-size:12px;font-weight:700;border-radius:999px;padding:3px 14px;animation:jUp .7s .1s ease both}
+.jn-hero h2{position:relative;margin:10px 0 6px;font-size:22px;text-wrap:balance;font-weight:900;line-height:1.45;animation:jUp .7s .2s ease both}
+.jn-hero p{position:relative;margin:0;font-size:13.5px;color:#C9D9EA;animation:jUp .7s .3s ease both}
+.jn-bar{position:relative;width:64px;height:4px;border-radius:9px;background:#5B91BD;margin:14px auto 0;animation:jUp .7s .4s ease both}
+@keyframes jFl{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,10px)}}@keyframes jUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jn-hero *{animation:none!important}}
 .jn-steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;counter-reset:j}.jn-steps li{counter-increment:j;background:#fff;border-radius:18px;padding:12px 14px 12px 14px;display:flex;flex-direction:column;position:relative;padding-inline-start:54px}.jn-steps li::before{content:counter(j);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#EAF1F8;color:#35547D;font-weight:800;display:grid;place-items:center}.jn-steps b{font-size:14.5px;color:#20324C}.jn-steps span{font-size:12.5px;color:#83898F}
 .jn-go{display:block;text-align:center;background:#20324C!important;color:#fff!important;border-radius:16px;padding:14px;font-weight:800;text-decoration:none!important}.jn-go[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .sys-t{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;background:#EAF1F8;color:#35547D}.sys-t.sa{background:#E6F4EC;color:#2E7D5B}
@@ -669,7 +678,14 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 <div id="joinView" class="view">
 <div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>انضم لمجتمعنا</b></div>
 <main class="hub">
-  <div class="jn-hero"><span>🤝</span><h2>انضم لمجتمع محترفي الموارد البشرية</h2><p>مجتمع يجمع المهتمين بالموارد البشرية في المنطقة: تبادل خبرات، فرص وظيفية، مستجدات الأنظمة، ومجلة دورية.</p></div>
+  <div class="jn-hero">
+    <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="jn-logo"><img src="../assets/logo-full-white.png" alt="مجتمع محترفي الموارد البشرية"></div>
+    <span class="jn-tag">طلب انضمام</span>
+    <h2>انضم لمجتمع محترفي الموارد البشرية</h2>
+    <p>خبرات تُتبادل · فرص وظيفية · مستجدات الأنظمة</p>
+    <div class="jn-bar"></div>
+  </div>
   <ol class="jn-steps"><li><b>عبّ النموذج</b><span>بياناتك الأساسية ومجال عملك</span></li><li><b>نراجع طلبك</b><span>يوصلنا طلبك ونتحقق منه</span></li><li><b>يوصلك رابط الانضمام</b><span>نرسله لك على جوالك</span></li></ol>
   <a class="btn jn-go" id="joinGo" href="https://docs.google.com/forms/d/e/1FAIpQLSc8EYh4ey2URMCh-kJC51qRsmjei3T29BiSlNS4Klf_oF_x-w/viewform" target="_blank" rel="noopener">عبّ نموذج الانضمام ‹</a>
   <p class="hint">بياناتك تُستخدم لمراجعة طلب الانضمام فقط، ولا تُنشر.</p>
