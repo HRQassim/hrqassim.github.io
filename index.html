@@ -545,6 +545,39 @@ footer{background:transparent}
 .jt-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(91,145,189,.35),transparent);transform:skewX(-18deg);animation:jSh 3.6s ease-in-out infinite}
 @media (max-width:380px){.jt-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.b-join2 *,.hx-h .lt{animation:none!important}}
+/* soft tile decorations */
+.b-mag,.b-jd,.b-dec,.b-soon,.b-ins,.b-calc{isolation:isolate}
+.b-mag::before,.b-jd::before,.b-dec::before,.b-soon::before,.b-ins::before,.b-calc::before,
+.b-mag::after,.b-jd::after,.b-dec::after,.b-ins::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+/* magazine: two drifting circles */
+.b-mag::before{width:130px;height:130px;border-radius:50%;left:-40px;bottom:-60px;background:rgba(255,255,255,.12);animation:dcA 15s ease-in-out infinite}
+.b-mag::after{width:70px;height:70px;border-radius:50%;left:38%;top:-30px;background:rgba(255,255,255,.08);animation:dcB 12s ease-in-out infinite}
+/* job descriptions: dot grid + small circle */
+.b-jd::before{width:52px;height:28px;left:12px;top:16px;background-image:radial-gradient(circle,rgba(53,84,125,.18) 1.6px,transparent 2px);background-size:12px 12px;animation:dcC 10s ease-in-out infinite}
+.b-jd::after{width:90px;height:90px;border-radius:50%;left:-34px;top:-34px;background:rgba(91,145,189,.10);animation:dcA 16s ease-in-out infinite}
+/* saudization decisions: slow rotating ring */
+.b-dec::before{width:120px;height:120px;border-radius:50%;left:-40px;bottom:-50px;border:10px solid rgba(53,84,125,.07);animation:dcR 30s linear infinite}
+.b-dec::after{width:46px;height:46px;border-radius:50%;left:28px;top:18px;background:rgba(91,145,189,.10);animation:dcB 13s ease-in-out infinite}
+/* coming soon: dashed ring */
+.b-soon::before{width:110px;height:110px;border-radius:50%;left:-36px;bottom:-44px;border:2px dashed rgba(53,84,125,.16);animation:dcR 40s linear infinite}
+/* wide tiles (jobs, insurance): circles + soft glow */
+.b-ins::before{width:170px;height:170px;border-radius:50%;left:-50px;bottom:-95px;background:rgba(255,255,255,.12);animation:dcA 16s ease-in-out infinite}
+.b-ins::after{width:140px;height:140px;border-radius:50%;right:-30px;top:50%;margin-top:-70px;background:radial-gradient(circle,rgba(160,205,245,.22),transparent 68%);animation:hxG 6s ease-in-out infinite}
+.b-jobs::before{background:rgba(91,145,189,.24)}
+/* calculators: faint corner circle */
+.b-calc::before{width:150px;height:150px;border-radius:50%;left:-60px;top:-70px;background:rgba(91,145,189,.07);animation:dcA 18s ease-in-out infinite}
+@keyframes dcA{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-10px)}}
+@keyframes dcB{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,10px)}}
+@keyframes dcC{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes dcR{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.b::before,.b::after{animation:none!important}}
+/* same size for wide tiles */
+.b-join2,.b-ins{padding:13px 18px!important;gap:12px!important;min-height:73px!important;box-sizing:border-box}
+.b-join2 h3,.b-ins h3{font-size:16.5px!important}.b-join2 p,.b-ins p{font-size:12.5px!important}
+.b-ins .b-ic{font-size:26px}
+.b-join2 .jdots{display:none}
+.jt-ic{width:40px!important;height:40px!important;font-size:21px!important;border-radius:12px!important}
+.jt-t h3{margin:0 0 2px!important}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -595,7 +628,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <a class="b b-join2" href="#join">
     <i class="jg"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="jt-ic">🤝</span>
-    <div class="jt-t"><span class="jn-tag">مجتمع مفتوح للجميع</span><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
+    <div class="jt-t"><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
     <span class="jt-btn">انضم الآن <b>‹</b></span>
   </a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
