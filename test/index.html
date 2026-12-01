@@ -527,6 +527,30 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .jn-steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;counter-reset:j}.jn-steps li{counter-increment:j;background:#fff;border-radius:18px;padding:12px 14px 12px 14px;display:flex;flex-direction:column;position:relative;padding-inline-start:54px}.jn-steps li::before{content:counter(j);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#EAF1F8;color:#35547D;font-weight:800;display:grid;place-items:center}.jn-steps b{font-size:14.5px;color:#20324C}.jn-steps span{font-size:12.5px;color:#83898F}
 .jn-go{display:block;text-align:center;background:#20324C!important;color:#fff!important;border-radius:16px;padding:14px;font-weight:800;text-decoration:none!important}.jn-go[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .sys-t{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;background:#EAF1F8;color:#35547D}.sys-t.sa{background:#E6F4EC;color:#2E7D5B}
+
+/* hero header */
+.b-brand.hx{position:relative;overflow:hidden;background:linear-gradient(130deg,#20324C 0%,#2A4466 55%,#35547D 100%)!important;color:#fff;padding:26px 22px!important;gap:18px!important;justify-content:flex-start!important;text-align:start!important;box-shadow:0 16px 40px rgba(32,50,76,.30),0 0 0 1px rgba(255,255,255,.04) inset;isolation:isolate}
+.hx .jc{position:absolute;border-radius:50%;pointer-events:none}
+.hx .jc,.hx .jdots,.hx-glow{z-index:-1}
+.hx-glow{position:absolute;width:260px;height:260px;right:-40px;top:50%;margin-top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(130,185,235,.45) 0%,rgba(91,145,189,.18) 40%,transparent 70%);filter:blur(8px);animation:hxG 5s ease-in-out infinite}
+@keyframes hxG{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:.95;transform:scale(1.06)}}
+.hx-logo{position:relative;flex:none;width:96px;height:96px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:26px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(120,175,230,.35),inset 0 1px 0 rgba(255,255,255,.18);animation:jUp .7s ease both}
+.hx-logo .b-logo{width:80px!important}
+.hx-t{position:relative;min-width:0;flex:1}
+.hx .jn-tag{font-size:10.5px;padding:2px 11px;letter-spacing:.2px}
+.hx-h{margin:8px 0 4px;font-size:20px;font-weight:900;line-height:1.4;color:#fff;text-shadow:0 0 18px rgba(140,190,240,.35);animation:jUp .7s .2s ease both}
+.hx .b-tagline{color:#C9D9EA!important;font-size:12.5px!important;line-height:1.6!important;font-weight:500;text-align:start;animation:jUp .7s .3s ease both}
+.hx-bar{margin:10px 0 0!important;width:54px}
+@media (min-width:760px){.hx-logo{width:118px;height:118px}.hx-logo .b-logo{width:98px!important}.hx-h{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.hx *{animation:none!important}}
+/* join page: merged header */
+#joinView .jn-hero{margin-top:16px;padding-top:62px}
+.jn-back{position:absolute;top:16px;right:16px;z-index:3;text-decoration:none;color:#fff;font-weight:700;font-size:13.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.jn-go{position:relative;overflow:hidden;display:flex!important;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#35547D 0%,#5B91BD 100%)!important;color:#fff!important;border-radius:999px!important;padding:15px 22px!important;font-weight:800;font-size:15.5px;text-decoration:none!important;box-shadow:0 10px 26px rgba(53,84,125,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s;touch-action:manipulation}
+.jn-go:active{transform:scale(.98);box-shadow:0 6px 16px rgba(53,84,125,.3)}
+.jn-go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:jSh 3.6s ease-in-out infinite}
+@keyframes jSh{0%,60%{left:-60%}100%{left:130%}}
+.jn-go .ar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);font-size:14px}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
@@ -538,9 +562,10 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 <div id="hubView" class="view">
 <div class="minibar" id="miniBar" aria-hidden="true"><a href="#" id="miniLink"><img src="../assets/logo-icon.png" alt=""><b>مجتمع محترفي الموارد البشرية</b></a></div>
 <main class="bento">
-  <section class="b b-brand">
-    <img class="b-logo" src="../assets/logo-full.png" alt="مجتمع محترفي الموارد البشرية · HR Professionals Community">
-    <p class="b-tagline">مرجعك اليومي وأدواتك في الموارد البشرية</p>
+  <section class="b b-brand hx">
+    <i class="hx-glow"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hx-logo"><img class="b-logo" src="../assets/logo-full-white.png" alt="مجتمع محترفي الموارد البشرية · HR Professionals Community"></div>
+    <div class="hx-t"><span class="jn-tag">HR Professionals Community</span><h1 class="hx-h">مجتمع محترفي الموارد البشرية</h1><p class="b-tagline">مرجعك اليومي وأدواتك في الموارد البشرية</p><div class="jn-bar hx-bar"></div></div>
   </section>
 
   <a class="b b-bank" href="#bank">
@@ -676,9 +701,9 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 </div>
 
 <div id="joinView" class="view">
-<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>انضم لمجتمعنا</b></div>
 <main class="hub">
   <div class="jn-hero">
+    <a href="#" class="jn-back">→ الرئيسية</a>
     <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="jn-logo"><img src="../assets/logo-full-white.png" alt="مجتمع محترفي الموارد البشرية"></div>
     <span class="jn-tag">طلب انضمام</span>
@@ -687,7 +712,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="jn-bar"></div>
   </div>
   <ol class="jn-steps"><li><b>عبّ النموذج</b><span>بياناتك الأساسية ومجال عملك</span></li><li><b>نراجع طلبك</b><span>يوصلنا طلبك ونتحقق منه</span></li><li><b>يوصلك رابط الانضمام</b><span>نرسله لك على جوالك</span></li></ol>
-  <a class="btn jn-go" id="joinGo" href="https://docs.google.com/forms/d/e/1FAIpQLSc8EYh4ey2URMCh-kJC51qRsmjei3T29BiSlNS4Klf_oF_x-w/viewform" target="_blank" rel="noopener">عبّ نموذج الانضمام ‹</a>
+  <a class="btn jn-go" id="joinGo" href="https://docs.google.com/forms/d/e/1FAIpQLSc8EYh4ey2URMCh-kJC51qRsmjei3T29BiSlNS4Klf_oF_x-w/viewform" target="_blank" rel="noopener"><span>عبّ نموذج الانضمام</span><span class="ar">‹</span></a>
   <p class="hint">بياناتك تُستخدم لمراجعة طلب الانضمام فقط، ولا تُنشر.</p>
 </main>
 </div>
