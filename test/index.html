@@ -604,6 +604,11 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 @keyframes dcC{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
 @keyframes dcR{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.b::before,.b::after{animation:none!important}}
+/* same size for wide tiles */
+.b-join2{padding:20px!important;gap:14px!important}
+.b-join2,.b-ins{min-height:90px;box-sizing:border-box}
+.jt-ic{width:46px!important;height:46px!important;font-size:24px!important;border-radius:14px!important}
+.jt-t h3{margin:0 0 2px!important}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
@@ -653,7 +658,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <a class="b b-join2" href="#join">
     <i class="jg"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="jt-ic">🤝</span>
-    <div class="jt-t"><span class="jn-tag">مجتمع مفتوح للجميع</span><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
+    <div class="jt-t"><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
     <span class="jt-btn">انضم الآن <b>‹</b></span>
   </a>
   <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
