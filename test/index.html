@@ -513,6 +513,11 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ct .reg{display:block;margin-top:10px;text-align:center;background:#20324C;color:#fff;border-radius:14px;padding:10px;text-decoration:none;font-weight:800;font-size:13px}
 .ct .pvh{margin-top:10px;font-size:12.5px;font-weight:800;color:#35547D}
 .ct-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch}.ct-cats button{flex:none;font:inherit;font-size:12.5px;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#EEF3F8;color:#35547D;touch-action:manipulation}.ct-cats button.on{background:#20324C;color:#fff}
+.b-join{background:linear-gradient(135deg,#35547D,#5B91BD)!important;color:#fff!important}.b-join p{color:#E3EEF8!important}.b-join .b-go{color:#fff}
+.jn-hero{background:#20324C;color:#fff;border-radius:24px;padding:22px 18px;text-align:center}.jn-hero span{font-size:34px}.jn-hero h2{margin:6px 0;font-size:19px}.jn-hero p{margin:0;font-size:13.5px;color:#DCE7F2;line-height:1.8}
+.jn-steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;counter-reset:j}.jn-steps li{counter-increment:j;background:#fff;border-radius:18px;padding:12px 14px 12px 14px;display:flex;flex-direction:column;position:relative;padding-inline-start:54px}.jn-steps li::before{content:counter(j);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#EAF1F8;color:#35547D;font-weight:800;display:grid;place-items:center}.jn-steps b{font-size:14.5px;color:#20324C}.jn-steps span{font-size:12.5px;color:#83898F}
+.jn-go{display:block;text-align:center;background:#20324C!important;color:#fff!important;border-radius:16px;padding:14px;font-weight:800;text-decoration:none!important}.jn-go[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.sys-t{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;background:#EAF1F8;color:#35547D}.sys-t.sa{background:#E6F4EC;color:#2E7D5B}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
@@ -558,6 +563,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
 
   <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
+  <a class="b b-ins b-join" href="#join"><span class="b-ic">🤝</span><div><h3>انضم لمجتمعنا</h3><p>سجّل بياناتك ويوصلك رابط الانضمام</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
 
@@ -577,6 +583,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <section class="b b-mini">
     <a href="#templates"><span>🗂️</span><b>نماذج الموارد البشرية</b><i>‹</i></a>
     <a href="#platforms"><span>🏛️</span><b>دليل المنصات الحكومية</b><i>‹</i></a>
+    <a href="#hrsys"><span>🖥️</span><b>أنظمة الموارد البشرية</b><i>‹</i></a>
   </section>
 
   <section class="b b-links">
@@ -646,6 +653,26 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <script type="application/json" id="tpldata">[{"id": "salary-letter", "t": "خطاب تعريف بالراتب", "c": "خطابات"}, {"id": "experience", "t": "شهادة خبرة", "c": "خطابات"}, {"id": "offer", "t": "عرض وظيفي", "c": "التوظيف"}, {"id": "joining", "t": "نموذج مباشرة عمل", "c": "التوظيف"}, {"id": "leave-request", "t": "نموذج طلب إجازة", "c": "الإجازات"}, {"id": "return-leave", "t": "نموذج مباشرة بعد إجازة", "c": "الإجازات"}, {"id": "attention", "t": "لفت نظر", "c": "الانضباط"}, {"id": "warning", "t": "إنذار كتابي", "c": "الانضباط"}, {"id": "investigation-call", "t": "استدعاء للتحقيق", "c": "الانضباط"}, {"id": "investigation-record", "t": "محضر تحقيق إداري", "c": "الانضباط"}, {"id": "resignation", "t": "نموذج استقالة", "c": "إنهاء الخدمة"}, {"id": "clearance", "t": "نموذج إخلاء طرف", "c": "إنهاء الخدمة"}]</script>
   <div id="tplList" class="declist tpl-g"></div>
   <p class="hint">نماذج استرشادية قابلة للتعديل. حمّل نسخة Word وعدّلها بشعار منشأتك وبياناتها، وراجعها مع لائحة تنظيم العمل المعتمدة في منشأتك.</p>
+</main>
+</div>
+
+<div id="hrsysView" class="view">
+<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>أنظمة الموارد البشرية</b></div>
+<main class="hub">
+  <script type="application/json" id="hrsysdata">[{"n": "جسر Jisr", "t": "سعودي", "u": "https://www.jisr.net", "d": "نظام سعودي سحابي للموارد البشرية والرواتب، مقره الرياض.", "s": ["مسير الرواتب", "الحضور والإجازات", "الخدمة الذاتية للموظفين", "الربط مع الأنظمة المحاسبية"]}, {"n": "مالاكايت Malachite", "t": "سعودي", "u": "https://malhr.com", "d": "نظام موارد بشرية سحابي سعودي، مع تطبيق للموظفين.", "s": ["بيانات الموظفين", "الحضور والرواتب", "الطلبات والموافقات", "التاريخ الهجري والميلادي"]}, {"n": "palm.hr", "t": "سعودي", "u": "https://palmhr.net", "d": "منصة موارد بشرية ورواتب للمنشآت الصغيرة والمتوسطة في السعودية والخليج.", "s": ["الرواتب", "الربط مع التأمينات ومدد ومقيم", "إدارة الموظفين"]}, {"n": "ZenHR", "t": "إقليمي", "u": "https://www.zenhr.com", "d": "نظام سحابي للموارد البشرية والرواتب مصمم لمنطقة الشرق الأوسط.", "s": ["الربط مع مدد ومقيم والتأمينات", "تعدد الفروع ومسيرات الرواتب", "التوظيف والأداء"]}, {"n": "Bayzat", "t": "إقليمي", "u": "https://www.bayzat.com", "d": "منصة موارد بشرية ورواتب تخدم أكثر من دولة خليجية.", "s": ["الرواتب لأكثر من دولة", "الحضور والإجازات", "تطبيق للموظفين"]}, {"n": "MenaITech", "t": "إقليمي", "u": "https://www.menaitech.com", "d": "نظام موارد بشرية ورواتب منتشر في المنطقة العربية.", "s": ["الرواتب", "شؤون الموظفين", "الحضور والانصراف"]}, {"n": "Oracle HCM Cloud", "t": "عالمي", "u": "https://www.oracle.com/human-capital-management/", "d": "منظومة متكاملة لإدارة رأس المال البشري، مناسبة للشركات الكبيرة.", "s": ["الرواتب وشؤون الموظفين", "إدارة المواهب والأداء", "التحليلات والتقارير"]}, {"n": "SAP SuccessFactors", "t": "عالمي", "u": "https://www.sap.com/products/hcm.html", "d": "حلول سحابية لإدارة الموارد البشرية للمؤسسات الكبيرة.", "s": ["إدارة المواهب", "التعلم والتطوير", "الرواتب وبيانات الموظفين"]}, {"n": "Workday", "t": "عالمي", "u": "https://www.workday.com", "d": "منصة سحابية عالمية للموارد البشرية والمالية.", "s": ["إدارة رأس المال البشري", "التوظيف والأداء", "التخطيط والتحليلات"]}]</script>
+  <div class="ct-cats" id="sysCats"></div>
+  <div id="sysList" class="insl"></div>
+  <p class="hint">القائمة للتعريف وليست توصية بنظام معيّن. المزايا مختصرة من مواقع الأنظمة، فراجع موقع كل نظام لمعرفة التفاصيل والأسعار.</p>
+</main>
+</div>
+
+<div id="joinView" class="view">
+<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>انضم لمجتمعنا</b></div>
+<main class="hub">
+  <div class="jn-hero"><span>🤝</span><h2>انضم لمجتمع محترفي الموارد البشرية</h2><p>مجتمع يجمع المهتمين بالموارد البشرية في المنطقة: تبادل خبرات، فرص وظيفية، مستجدات الأنظمة، ومجلة دورية.</p></div>
+  <ol class="jn-steps"><li><b>عبّ النموذج</b><span>بياناتك الأساسية ومجال عملك</span></li><li><b>نراجع طلبك</b><span>يوصلنا طلبك ونتحقق منه</span></li><li><b>يوصلك رابط الانضمام</b><span>نرسله لك على جوالك</span></li></ol>
+  <a class="btn jn-go" id="joinGo" href="#" aria-disabled="true">النموذج قريبًا</a>
+  <p class="hint">بياناتك تُستخدم لمراجعة طلب الانضمام فقط، ولا تُنشر.</p>
 </main>
 </div>
 
@@ -1117,6 +1144,8 @@ function route(){
   else if(h==="templates")v="tplView";
   else if(h==="platforms")v="platView";
   else if(h==="jobs")v="jobsView";
+  else if(h==="hrsys")v="hrsysView";
+  else if(h==="join")v="joinView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1424,6 +1453,12 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
   $("ctLv").addEventListener("change",R);R()})();
 
 (function(){const D=7*864e5,now=Date.now();document.querySelectorAll("[data-new]").forEach(el=>{const t=Date.parse(el.dataset.new+"T00:00:00+03:00");if(!(now-t<D)){el.classList.add("old");return}if(el.classList.contains("b")&&!el.querySelector(".nw-b")){const b=document.createElement("span");b.className="nw-b";b.textContent="جديد";el.appendChild(b)}})})();
+
+(function(){if(!$("sysList"))return;const D=JSON.parse($("hrsysdata").textContent),e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let t="";
+  const T=[["","الكل"],["سعودي","سعودية"],["إقليمي","إقليمية"],["عالمي","عالمية"]];
+  $("sysCats").innerHTML=T.map(x=>`<button data-c="${x[0]}"${x[0]===""?' class="on"':""}>${x[1]}</button>`).join("");
+  $("sysCats").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;t=b.dataset.c;[...$("sysCats").children].forEach(x=>x.classList.toggle("on",x===b));R()});
+  function R(){$("sysList").innerHTML=D.filter(p=>!t||p.t===t).map(p=>`<div class="plat"><div class="h"><h3>${e(p.n)}<span class="sys-t${p.t==="سعودي"?" sa":""}">${e(p.t)}</span></h3><a href="${e(p.u)}" target="_blank" rel="noopener">زيارة الموقع ‹</a></div><p>${e(p.d)}</p><ul>${p.s.map(x=>`<li>${e(x)}</li>`).join("")}</ul></div>`).join("")}R()})();
 
 route();
 
