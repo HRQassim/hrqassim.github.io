@@ -664,6 +664,10 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ck-it .d{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px}.ck-it.r .d{background:#E5484D}.ck-it.o .d{background:#F5A524}.ck-it.g .d{background:#30A46C}
 .ck-it b{display:block;font-size:13.5px;color:#20324C}.ck-it p{margin:2px 0 0;font-size:12.5px;color:#5B6B80;line-height:1.7}
 .ck-ok{display:flex;flex-wrap:wrap;gap:6px}.ck-ok span{background:#E7F6EE;color:#1E7A48;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px}
+.ck-bars{background:#fff;border-radius:20px;padding:12px 14px;margin:4px 0 4px;display:grid;gap:9px}
+.ck-bar{display:grid;grid-template-columns:132px 1fr 42px;align-items:center;gap:8px;font-size:12px;color:#35475E;font-weight:700}
+.ck-bar i{height:8px;border-radius:9px;background:#EDF1F6;overflow:hidden}.ck-bar u{display:block;height:100%;width:0;border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.ck-bar b{font-size:11.5px;color:#83898F;text-align:left;direction:ltr}
+.ck-it em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#5B91BD;background:#EEF4FA;border-radius:999px;padding:1px 8px;margin-bottom:3px}
 .ck-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}.ck-again{font:inherit;font-weight:800;font-size:14px;border:1px solid #D5DEE8;background:#fff;color:#35547D;border-radius:999px;padding:12px;cursor:pointer}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
@@ -1665,53 +1669,123 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
   async function lib(){if(pdfjs)return pdfjs;pdfjs=await import(new URL(LIB+"pdf.min.mjs",location.href).href);pdfjs.GlobalWorkerOptions.workerSrc=new URL(LIB+"pdf.worker.min.mjs",location.href).href;return pdfjs}
   const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[ً-ْـ]/g,"");
-  function analyze(text,pages){const T=norm(text),flat=T.replace(/\s+/g," "),low=flat.toLowerCase(),words=flat.split(" ").filter(w=>/[\p{L}\d]/u.test(w)).length;
-    const R=[],ok=[];const add=(lv,t,d)=>R.push({lv,t,d});const compact=flat.replace(/\s+/g,"");const has=re=>re.test(flat),hasC=re=>re.test(flat)||new RegExp(re.source.replace(/ /g,""),re.flags).test(compact);
-    if(flat.replace(/\s/g,"").length<150){add("r","السيرة صورة وما فيها نص مقروء","أنظمة التوظيف (ATS) ما تقدر تقرأ سيرتك. صدّرها من Word أو Canva كملف PDF نصي بدل الصورة أو المسح الضوئي.");return {R,ok,words,pages,img:true}}
+  function analyze(text,pages,imgs){
+    const T=norm(text),flat=T.replace(/[ \t]+/g," ").replace(/\n+/g," ").replace(/\s+/g," ").trim(),compact=flat.replace(/\s+/g,"");
+    const lines=T.split(/\n+/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+    const words=flat.split(" ").filter(w=>/[\p{L}\d]/u.test(w)).length;
+    const R=[],ok=[];const C={c:{n:"التواصل والبيانات",max:15,p:0},s:{n:"النبذة المختصرة",max:10,p:0},e:{n:"الخبرات والإنجازات",max:30,p:0},k:{n:"المهارات",max:15,p:0},d:{n:"التعليم والدورات",max:10,p:0},f:{n:"التنسيق وأنظمة التوظيف",max:10,p:0},l:{n:"اللغة والدقة",max:10,p:0}};
+    const add=(cat,lv,pen,t,d)=>{R.push({cat,lv,t,d});C[cat].p+=pen};
+    const has=re=>re.test(flat),hasC=re=>re.test(flat)||new RegExp(re.source.replace(/ /g,""),re.flags).test(compact);
+    if(compact.length<150){Object.values(C).forEach(c=>c.p=c.max);add("f","r",0,"السيرة صورة وما فيها نص مقروء","أنظمة التوظيف (ATS) ما تقدر تقرأ سيرتك أبدًا. صدّرها من Word أو Canva كملف PDF نصي بدل الصورة أو المسح الضوئي، ثم افحصها مرة ثانية.");return fin()}
+    /* ---- sections ---- */
+    const H={s:/^(نبذة|نبذه|ملخص|الملخص|الملف الشخصي|الملف المهني|الهدف الوظيفي|الهدف المهني|عن ?ي|نبذة عني|نبذة مختصرة|(professional |career |personal )?(summary|profile)|objective|career objective|about( me)?)\b/i,
+      e:/^(الخبرات|الخبرة|خبرات|الخبره|الخبرات العملية|الخبرة العملية|الخبرات المهنية|الخبرة المهنية|التدريب التعاوني|(professional |work )?experience|employment( history)?|work history|career history|internships?)\b/i,
+      d:/^(التعليم|المؤهلات|المؤهل|المؤهل العلمي|المؤهلات العلمية|الدراسة|التحصيل العلمي|education|academic|qualifications?)\b/i,
+      k:/^(المهارات|مهارات|المهارات الشخصية|المهارات التقنية|المهارات الفنية|(technical |core |key |soft |hard )?skills|competencies|core competencies|expertise)\b/i,
+      t:/^(الشهادات|الدورات|الدورات التدريبية|الشهادات المهنية|الدورات والشهادات|certifications?|licen[cs]es|courses|training|professional development)\b/i,
+      g:/^(اللغات|languages?)\b/i,
+      h:/^(الهوايات|الاهتمامات|hobbies|interests)\b/i,
+      r:/^(المراجع|المعرفين|المعرفون|references?)\b/i};
+    const idx={};lines.forEach((l,i)=>{const w=l.split(" ").length;if(w>6)return;const L=l.replace(/[:：\-–|•]/g," ").replace(/\s+/g," ").trim();
+      for(const k in H){if(idx[k]===undefined&&(H[k].test(L)||H[k].test(L.replace(/ /g,""))))idx[k]=i}});
+    const starts=Object.values(idx).sort((a,b)=>a-b);const sec=k=>{if(idx[k]===undefined)return[];const a=idx[k],b=starts.find(x=>x>a)??lines.length;return lines.slice(a+1,b)};
+    /* fallback detection when headings are not on their own line */
+    const hasSec=k=>idx[k]!==undefined||hasC(new RegExp(H[k].source.replace(/^\^\(/,"(").replace(/\\b$/,""),"i"));
+    /* ---- contact ---- */
     const digits=flat.replace(/[\s\-().]/g,"");
-    if(/(?:\+?966|00966|0)?5\d{8}/.test(digits))ok.push("رقم الجوال");else add("r","رقم الجوال غير موجود أو صيغته غير واضحة","اكتب رقمك بصيغة سعودية واضحة مثل 05XXXXXXXX أو ‎+9665XXXXXXXX.");
+    if(/(?:\+?966|00966|0)5\d{8}/.test(digits))ok.push("رقم الجوال");else if(/5\d{8}/.test(digits))add("c","o",3,"صيغة رقم الجوال غير مكتملة","اكتبه كاملًا 05XXXXXXXX أو ‎+9665XXXXXXXX.");else add("c","r",6,"رقم الجوال غير موجود","أضف رقم جوالك أعلى السيرة بصيغة 05XXXXXXXX.");
     const em=flat.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
-    if(!em)add("r","البريد الإلكتروني غير موجود","أضف بريدًا إلكترونيًا مهنيًا، ويفضّل أن يكون باسمك.");
-    else if(/(love|princess|cute|angel|queen|king|baby|girl|boy|star|cool|sweet|lover|prince|7ob|hob)/i.test(em[0].split("@")[0]))add("o","البريد الإلكتروني غير مهني","البريد «"+em[0]+"» لا يناسب السيرة. أنشئ بريدًا باسمك مثل name.family@gmail.com.");else ok.push("البريد الإلكتروني");
-    if(/linkedin\.com\/in\//i.test(flat)||/linkedin/i.test(flat))ok.push("رابط لينكدإن");else add("o","رابط لينكدإن غير موجود","أضف رابط حسابك في لينكدإن، فأغلب مسؤولي التوظيف يراجعونه.");
-    const S=[["نبذة مختصرة",/(نبذة|ملخص|الملف الشخصي|الهدف الوظيفي|الهدف المهني|نبذه|summary|profile|objective|about me)/i,"o","أضف نبذة من سطرين أو ثلاثة أعلى السيرة توضح تخصصك وخبرتك وما تبحث عنه."],
-      ["الخبرات العملية",/(الخبرات|الخبرة|خبرات|الخبره|التدريب التعاوني|experience|employment|work history|internship)/i,"r","أضف قسم الخبرات (أو التدريب التعاوني لحديثي التخرج) بالمسمى والجهة والفترة وأبرز المهام."],
-      ["التعليم",/(التعليم|المؤهلات|المؤهل|المؤهل العلمي|الدراسة|education|qualification|bachelor|بكالوريوس|دبلوم|ماجستير)/i,"r","أضف قسم التعليم: المؤهل والتخصص والجامعة وسنة التخرج."],
-      ["المهارات",/(المهارات|مهارات|skills)/i,"o","أضف قسم المهارات: 6 إلى 10 مهارات مرتبطة بالوظيفة المستهدفة."]];
-    S.forEach(([n,re,lv,d])=>{if(hasC(re))ok.push("قسم "+n);else add(lv,"قسم «"+n+"» غير موجود",d)});
-    if(hasC(/(الشهادات|الدورات|الدورات التدريبية|certificat|courses|training)/i))ok.push("الدورات والشهادات");else add("g","ما فيه قسم للدورات والشهادات","إذا عندك دورات أو شهادات مهنية أضفها، تعطي سيرتك قوة إضافية.");
-    if(pages>3)add("r","السيرة طويلة جدًا ("+pages+" صفحات)","الأفضل صفحة أو صفحتين. اختصر المهام القديمة وركّز على آخر 10 سنوات.");else if(pages>2)add("o","السيرة 3 صفحات","حاول تختصرها لصفحتين بالكثير.");else ok.push("طول مناسب ("+pages+(pages==1?" صفحة)":" صفحات)"));
-    if(words<120)add("o","المحتوى قليل جدًا","سيرتك فيها "+words+" كلمة تقريبًا. أضف تفاصيل المهام والإنجازات والمهارات.");
-    const ids=(digits.match(/(?<!\d)[12]\d{9}(?!\d)/g)||[]);
-    if(ids.length)add("r","يبدو أن السيرة فيها رقم هوية أو إقامة","لا تضع رقم الهوية في السيرة نهائيًا، حماية لبياناتك.");
-    const P=[];if(has(/(الحالة الاجتماعية|الحاله الاجتماعيه|متزوج|متزوجة|أعزب|عزباء|marital|married|single)/i))P.push("الحالة الاجتماعية");
-    if(has(/(تاريخ الميلاد|العمر|date of birth|birth date|\bdob\b|\bage\b)/i))P.push("العمر أو تاريخ الميلاد");
-    if(has(/(الديانة|الديانه|religion)/i))P.push("الديانة");
-    if(P.length)add("o","بيانات شخصية ما تحتاجها السيرة","احذف: "+P.join("، ")+". هذي البيانات ما تفيد التقييم وتأخذ مساحة.");
-    const nums=(flat.match(/\d+(?:[.,]\d+)?\s?%|%\s?\d+|\d{2,}(?=\s?(?:موظف|عميل|مشروع|ريال|ألف|مليون|employees|clients|projects|sar|k\b))/gi)||[]).length;
-    if(nums>=2)ok.push("أرقام وإنجازات ملموسة");else add("o","ما فيه أرقام أو إنجازات ملموسة","حوّل المهام لإنجازات بأرقام، مثل: «خفّضت مدة التوظيف 30%» أو «أدرت ملفات 250 موظف».");
-    const weak=(flat.match(/(مسؤول عن|مسئول عن|المسؤول عن|responsible for|duties included|worked on|helped with)/gi)||[]).length;
-    if(weak>=2)add("o","عبارات ضعيفة مثل «مسؤول عن»","تكررت "+weak+" مرات. ابدأ بأفعال قوية: أدرت، طوّرت، حقّقت، نفّذت / Managed, Led, Achieved.");
-    if(has(/(المراجع عند الطلب|المعرفون عند الطلب|references available|references upon request|available upon request)/i))add("g","عبارة «المراجع عند الطلب»","احذفها، فهي معروفة ضمنيًا وتأخذ سطرًا بلا فائدة.");
-    const me=(flat.match(/(^|\s)(أنا|انا)(\s|$)/g)||[]).length;if(me>=3)add("g","تكرار ضمير «أنا»","تكرر "+me+" مرات. اكتب بصيغة مختصرة بدون ضمير المتكلم.");
-    const yrs=(flat.match(/(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)/g)||[]).map(Number);const now=new Date().getFullYear();
-    if(yrs.some(y=>y>now+1))add("o","فيه تاريخ في المستقبل","راجع التواريخ، فيه سنة بعد "+now+".");
-    if(yrs.length>=4){const f=yrs.slice(0,Math.ceil(yrs.length/2)),a=f[0],z=f[f.length-1];if(z-a>=3)add("g","ترتيب الخبرات قد يكون من الأقدم للأحدث","الأفضل تبدأ بالأحدث ثم الأقدم.");}
-    const longS=flat.split(/[.!؟?\n•●▪■◦·]/).filter(x=>x.trim().split(/\s+/).length>40).length;if(longS)add("g","فيه جمل طويلة جدًا","قسّم الجمل الطويلة لنقاط قصيرة (سطر أو سطرين لكل نقطة).");
-    return {R,ok,words,pages}}
-  function show(r,name){const W={r:15,o:7,g:2};let sc=r.img?20:Math.max(10,100-r.R.reduce((a,x)=>a+W[x.lv],0));
-    const c=k=>r.R.filter(x=>x.lv===k).length,col=sc>=85?"#30A46C":sc>=65?"#5B91BD":sc>=45?"#F5A524":"#E5484D";
-    $$("ckRing").style.setProperty("--ck",col);$$("ckGrade").textContent=sc>=85?"سيرة ممتازة 👏":sc>=65?"سيرة جيدة، تحتاج لمسات":sc>=45?"تحتاج تحسينات":"تحتاج إعادة بناء";
-    $$("ckFile2").textContent=name;$$("ckCnt").innerHTML=(c("r")?`<span class="c-r">${c("r")} ضروري</span>`:"")+(c("o")?`<span class="c-o">${c("o")} مهم</span>`:"")+(c("g")?`<span class="c-g">${c("g")} تحسين</span>`:"");
-    const grp=(k,h)=>{const L=r.R.filter(x=>x.lv===k);return L.length?`<div class="ck-grp"><h4>${h}</h4>${L.map((x,i)=>`<div class="ck-it ${k}" style="animation-delay:${i*60}ms"><i class="d"></i><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div></div>`).join("")}</div>`:""};
-    $$("ckList").innerHTML=grp("r","🔴 يحتاج إصلاح")+grp("o","🟠 مهم تعدّله")+grp("g","🟢 تحسينات إضافية")+(r.ok.length?`<div class="ck-grp"><h4>✅ نقاط القوة</h4><div class="ck-ok">${r.ok.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div></div>`:"");
-    $$("ckRes").hidden=false;let n=0;const arc=$$("ckArc");arc.style.strokeDashoffset=327;requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=327-327*sc/100}));
+    if(!em)add("c","r",5,"البريد الإلكتروني غير موجود","أضف بريدًا إلكترونيًا مهنيًا باسمك.");
+    else{const u=em[0].split("@")[0];if(/(love|princess|cute|angel|queen|king|baby|girl|boy|star|cool|sweet|lover|prince|7ob|hob|lady|beauty|sexy|hero|devil|dark|moon|rose)/i.test(u))add("c","o",3,"البريد الإلكتروني غير مهني","البريد «"+em[0]+"» ما يناسب السيرة. استخدم بريدًا باسمك مثل name.family@gmail.com.");
+      else if((u.match(/\d/g)||[]).length>=5)add("c","g",1,"البريد فيه أرقام كثيرة","الأفضل بريد بالاسم فقط، مثل name.family@gmail.com.");else ok.push("بريد إلكتروني مهني")}
+    if(/linkedin\.com\/in\/[A-Za-z0-9\-_%]+/i.test(flat))ok.push("رابط لينكدإن كامل");else if(/linkedin|لينكد/i.test(flat))add("c","o",2,"لينكدإن مذكور بدون رابط كامل","اكتب الرابط كاملًا مثل linkedin.com/in/اسمك، عشان يقدر المسؤول يفتحه مباشرة.");else add("c","o",3,"رابط لينكدإن غير موجود","أضف رابط حسابك، فأغلب مسؤولي التوظيف يراجعونه قبل المقابلة.");
+    if(/(الرياض|جدة|جده|مكة|المدينة|الدمام|الخبر|الظهران|بريدة|بريده|عنيزة|عنيزه|القصيم|الرس|المذنب|البكيرية|حائل|تبوك|أبها|ابها|خميس مشيط|جازان|نجران|الباحة|الطائف|الأحساء|الاحساء|الجبيل|ينبع|الخرج|سكاكا|الجوف|عرعر|riyadh|jeddah|makkah|mecca|madinah|medina|dammam|khobar|dhahran|buraydah|buraidah|qassim|unaizah|onaizah|hail|tabuk|abha|jazan|najran|taif|ahsa|hofuf|jubail|yanbu|saudi)/i.test(flat))ok.push("المدينة");else add("c","g",1,"المدينة غير مذكورة","اكتب مدينتك جنب بيانات التواصل، تساعد في الفرص القريبة منك.");
+    const P=[];if(has(/(الحالة الاجتماعية|الحاله الاجتماعيه|متزوج|متزوجة|أعزب|اعزب|عزباء|marital|married|single)/i))P.push("الحالة الاجتماعية");
+    if(has(/(تاريخ الميلاد|تاريخ الولادة|العمر|date of birth|birth date|\bdob\b|\bage\s*:)/i))P.push("العمر أو تاريخ الميلاد");
+    if(has(/(الديانة|الديانه|religion)/i))P.push("الديانة");if(has(/(فصيلة الدم|blood type)/i))P.push("فصيلة الدم");
+    if(P.length)add("c","o",3,"بيانات شخصية ما تحتاجها السيرة","احذف: "+P.join("، ")+". ما تفيد في التقييم وتأخذ مساحة.");
+    if((digits.match(/(?<!\d)[12]\d{9}(?!\d)/g)||[]).length)add("c","r",4,"يبدو أن السيرة فيها رقم هوية أو إقامة","لا تضع رقم الهوية في السيرة نهائيًا حماية لبياناتك.");
+    /* ---- summary ---- */
+    if(!hasSec("s"))add("s","o",6,"ما فيه نبذة مختصرة","أضف 2–4 أسطر أعلى السيرة: مسمّاك، سنوات خبرتك، أبرز تخصصاتك، وإيش تقدّم للجهة.");
+    else{const st=sec("s").join(" "),sw=st.split(" ").filter(Boolean).length;
+      if(idx.s!==undefined&&sw<20)add("s","o",3,"النبذة قصيرة جدًا ("+sw+" كلمة)","وسّعها لـ 30–80 كلمة تقريبًا توضح تخصصك وخبرتك وقيمتك.");
+      else if(sw>110)add("s","g",2,"النبذة طويلة ("+sw+" كلمة)","اختصرها لـ 3–4 أسطر، المسؤول يقرأ أول سطرين بس غالبًا.");else ok.push("نبذة بطول مناسب");
+      if(idx.s!==undefined&&!/((\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|سنتين|سنتان|ثلاث|أربع|اربع|خمس|ست|سبع|ثمان|تسع|عشر)\+?\s*(سنوات|سنة|عام|أعوام|اعوام|years?|yrs))|(خبرة (تمتد|تزيد|تتجاوز))/i.test(st))add("s","g",1,"النبذة ما توضح سنوات الخبرة","اذكر سنوات خبرتك بالرقم، مثل «خبرة 4 سنوات في الموارد البشرية».");
+      if(/(^|\s)(objective|الهدف الوظيفي)/i.test(flat)&&idx.s!==undefined&&/objective|الهدف/i.test(lines[idx.s]))add("s","g",1,"«الهدف الوظيفي» أسلوب قديم","استبدله بـ «نبذة مهنية» تركّز على إيش تقدّم، مو إيش تبي.")}
+    /* ---- experience ---- */
+    const fresh=has(/(خريج|خريجة|حديث التخرج|حديثة التخرج|fresh graduate|recent graduate|student|طالب|طالبة)/i);
+    if(!hasSec("e")){add("e","r",fresh?10:18,"قسم الخبرات غير موجود",fresh?"حتى لو حديث تخرج، أضف التدريب التعاوني أو التطوع أو المشاريع بنفس شكل الخبرات.":"أضف قسم الخبرات: المسمى، الجهة، المدينة، الفترة، وأبرز الإنجازات.")}
+    else{const E=idx.e!==undefined?sec("e"):lines,ET=E.join("\n");
+      const MON="(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة";
+      const rng=ET.match(new RegExp("((("+MON+")[.\\s]*)?(\\d{1,2}\\s*[/\\-.]\\s*)?(19|20)\\d{2}|(14)\\d{2})\\s*(-|–|—|to|إلى|الى|حتى|until|till)\\s*((("+MON+")[.\\s]*)?(\\d{1,2}\\s*[/\\-.]\\s*)?(19|20)\\d{2}|(14)\\d{2}|present|current|now|date|today|الآن|الان|حاليا|حاليًا|الحالي|حتى الآن|تاريخه)","gi"))||[];
+      if(!rng.length)add("e","r",6,"الخبرات بدون فترات زمنية واضحة","اكتب لكل وظيفة فترة واضحة مثل «02/2022 – حتى الآن» أو «2019 – 2021».");else ok.push(rng.length+" فترات عمل بتواريخ");
+      const fm=new Set();(ET.match(/\b\d{1,2}\s*\/\s*(19|20)\d{2}\b/g)||[]).length&&fm.add("n");(ET.match(new RegExp("("+MON+")\\s*(19|20)\\d{2}","gi"))||[]).length&&fm.add("m");
+      if(fm.size>1)add("l","g",1,"صيغ التواريخ مختلطة","وحّد صيغة التاريخ في كل السيرة (مثلًا كلها 02/2022 أو كلها Feb 2022).");
+      const bl=E.filter(l=>/^[•●▪■◦·\-–*✓✔➢►○◆▸»]/.test(l)||l.split(" ").length>=4);const bul=E.filter(l=>/^[•●▪■◦·\-–*✓✔➢►○◆▸»]/.test(l));
+      const pts=bul.length>=3?bul:bl;const n=pts.length||1;
+      if(bul.length<3&&bl.length>=3)add("e","o",3,"الخبرات مكتوبة كفقرات","حوّل المهام لنقاط قصيرة (•) تبدأ بفعل، أسهل للقراءة ولأنظمة التوظيف.");
+      if(rng.length&&pts.length<rng.length*2)add("e","o",3,"تفاصيل الوظائف قليلة","أضف 3–5 نقاط تحت كل وظيفة توضح إنجازاتك ومهامك الأساسية.");
+      const V=/^[•●▪■◦·\-–*✓✔➢►○◆▸»\s]*((manag|lead|led|develop|implement|achiev|improv|reduc|increas|design|creat|coordinat|handl|prepar|conduct|train|supervis|deliver|streamlin|launch|negotiat|process|administer|oversa|oversee|buil|establish|organi[sz]|analy[sz]|execut|maintain|ensur|monitor|facilitat|resolv|plan|direct|initiat|optimi[sz]|automat|recruit|onboard|draft|review|generat|assist|support|track|evaluat|spearhead|introduc|restructur|digiti[sz]|cut|sav|grew|grow)[a-z]*|أدرت|ادرت|قدت|طورت|طوّرت|حققت|حقّقت|نفذت|نفّذت|أنشأت|انشأت|صممت|صمّمت|خفضت|خفّضت|رفعت|حسنت|حسّنت|أشرفت|اشرفت|نظمت|نظّمت|أعددت|اعددت|بنيت|أطلقت|اطلقت|دربت|درّبت|أتممت|أنجزت|انجزت|قدمت|قدّمت|راجعت|استقطبت|وظفت|وظّفت|أدارة|إدارة|ادارة|تطوير|تنفيذ|إعداد|اعداد|تنظيم|الإشراف|الاشراف|إشراف|اشراف|تصميم|تحليل|تخطيط|تنسيق|متابعة|معالجة|مراجعة|تدريب|استقطاب|توظيف|بناء|إطلاق|رفع|خفض|تحسين|أتمتة)/i;
+      const strong=pts.filter(l=>V.test(l)).length,ratio=strong/n;
+      if(pts.length>=3){if(ratio<.4)add("e","o",4,"أغلب النقاط ما تبدأ بفعل قوي","ابدأ كل نقطة بفعل إنجاز: أدرت، طوّرت، خفّضت، نفّذت / Managed, Led, Reduced. حاليًا "+Math.round(ratio*100)+"% فقط.");else ok.push("النقاط تبدأ بأفعال قوية")}
+      const q=pts.filter(l=>/\d+\s?%|%\s?\d+|\d[\d,.]*\s?(k|m|موظف|موظفين|عميل|عملاء|مشروع|مشاريع|ريال|ألف|الف|مليون|طلب|ملف|فرع|employees|clients|customers|projects|staff|sar|hires|candidates|files|branches|requests)|(\b(\d{2,}|[2-9])\b(?!\s*[/\-]\s*\d)(?!\d))/i.test(l.replace(/(19|20)\d{2}/g,""))).length,qr=q/n;
+      if(qr<.15)add("e","r",7,"ما فيه أرقام أو إنجازات ملموسة","فقط "+q+" من "+pts.length+" نقطة فيها رقم. حوّل المهام لنتائج: «خفّضت مدة التوظيف 30%»، «أدرت ملفات 250 موظف».");
+      else if(qr<.35)add("e","o",3,"الأرقام قليلة في الإنجازات",q+" من "+pts.length+" نقطة فيها أرقام. الهدف ثلث النقاط على الأقل.");else ok.push("إنجازات بأرقام ("+q+" نقطة)");
+      const weak=(flat.match(/(مسؤول عن|مسئول عن|المسؤول عن|المسؤولية عن|مسؤولة عن|responsible for|duties included|worked on|helped with|in charge of|tasks included)/gi)||[]).length;
+      if(weak)add("e",weak>=2?"o":"g",weak>=2?3:1,"عبارات ضعيفة مثل «مسؤول عن» ("+weak+")","استبدلها بفعل ونتيجة: بدل «مسؤول عن الرواتب» اكتب «أعددت مسير رواتب 300 موظف شهريًا بدقة 100%».");
+      const longB=pts.filter(l=>l.split(" ").length>35).length;if(longB)add("e","g",1,longB+" نقاط طويلة جدًا","الأفضل كل نقطة سطر أو سطرين (15–25 كلمة).");
+      const yrs=(ET.match(/(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)/g)||[]).map(Number);if(yrs.length>=4&&yrs[0]<yrs[yrs.length-1]-2)add("e","o",2,"الخبرات مرتبة من الأقدم للأحدث","ابدأ بآخر وظيفة ثم الأقدم، المسؤول يبي يشوف وضعك الحالي أول.");
+      const now=new Date().getFullYear();if((flat.match(/(?<!\d)(20[3-9]\d)(?!\d)/g)||[]).some(y=>+y>now+1))add("l","o",2,"فيه تاريخ في المستقبل","راجع التواريخ، فيه سنة بعد "+now+".")}
+    /* ---- skills ---- */
+    if(!hasSec("k"))add("k","o",8,"قسم المهارات غير موجود","أضف 8–12 مهارة: أنظمة وأدوات (Excel، أنظمة HR…) ومهارات فنية مرتبطة بالوظيفة.");
+    else{const K=idx.k!==undefined?sec("k").join(" , "):"";const items=K.split(/[,،|•●▪■◦·\n;]+|\s[-–]\s/).map(x=>x.trim()).filter(x=>x&&x.split(" ").length<=6);
+      const tools=(flat.match(/(excel|word|powerpoint|microsoft office|ms office|office 365|power ?bi|tableau|sap|oracle|jisr|جسر|zenhr|bayzat|workday|successfactors|photoshop|canva|outlook|sharepoint|teams|google sheets|sql|python|qiwa|mudad|gosi|muqeem|absher|قوى|مدد|مقيم|أبشر|ابشر|التأمينات|اكسل|إكسل)/gi)||[]).length;
+      if(idx.k!==undefined){if(items.length+Math.min(tools,4)<5)add("k","o",4,"المهارات قليلة ("+items.length+")","أضف 8–12 مهارة محددة بدل العامة.");else if(items.length>25)add("k","g",2,"المهارات كثيرة جدًا ("+items.length+")","اختر أهم 10–15 مهارة لها علاقة بالوظيفة.");else ok.push(items.length+" مهارات")}
+      const soft=(K.match(/(العمل الجماعي|العمل ضمن فريق|التواصل|مهارات التواصل|حل المشكلات|إدارة الوقت|ادارة الوقت|القيادة|العمل تحت الضغط|teamwork|team work|communication|problem solving|time management|leadership|hard working|fast learner|work under pressure)/gi)||[]).length;
+      if(items.length&&soft/items.length>.6)add("k","o",3,"المهارات أغلبها عامة","مثل «العمل الجماعي والتواصل» يكتبها الكل. أضف مهارات تقنية محددة: أنظمة، أدوات، منصات، لغات.")}
+    if(/(hr|human resources|موارد بشرية|الموارد البشرية|شؤون الموظفين)/i.test(flat)){
+      const KW=[["قوى",/qiwa|قوى/i],["مدد",/mudad|مدد/i],["التأمينات",/gosi|التأمينات|التامينات/i],["مقيم",/muqeem|مقيم/i],["نظام العمل",/labou?r law|نظام العمل/i],["التوطين/نطاقات",/sauditi?zation|nitaqat|التوطين|نطاقات/i],["الرواتب",/payroll|الرواتب|مسير/i],["التوظيف",/recruit|talent acquisition|التوظيف|الاستقطاب/i],["أنظمة HR",/hris|oracle|sap|successfactors|jisr|جسر|zenhr|bayzat|workday|menaitech|palm\.?hr|مالاكايت|malachite/i],["Excel",/excel|اكسل|إكسل/i]];
+      const miss=KW.filter(k=>!k[1].test(flat)).map(k=>k[0]);
+      if(miss.length>=5)add("k","o",3,"كلمات مفتاحية مهمة في الموارد البشرية ناقصة","أنظمة التوظيف تبحث عن كلمات مثل: "+miss.slice(0,6).join("، ")+". أضف اللي فعلًا عندك خبرة فيه.");
+      else if(miss.length>=2)add("k","g",1,"تقدر تقوّي الكلمات المفتاحية","مثل: "+miss.join("، ")+" (إذا عندك خبرة فيها).");else ok.push("كلمات مفتاحية قوية للموارد البشرية")}
+    /* ---- education & courses ---- */
+    if(!hasSec("d")&&!has(/(بكالوريوس|دبلوم|ماجستير|دكتوراه|ثانوية|bachelor|diploma|master|mba|ph\.?d|b\.?sc|b\.?a\.?)/i))add("d","r",6,"قسم التعليم غير موجود","أضف المؤهل والتخصص والجامعة وسنة التخرج.");
+    else{const D=idx.d!==undefined?sec("d").join(" "):flat;if(idx.d!==undefined&&!/(19|20)\d{2}|(14)\d{2}/.test(D))add("d","o",2,"سنة التخرج غير مذكورة","اكتب سنة التخرج جنب المؤهل.");else ok.push("التعليم واضح")}
+    if(!hasSec("t"))add("d","g",2,"ما فيه قسم للدورات والشهادات","أضف الدورات والشهادات المهنية (مع الجهة والسنة)، تفرق كثير خصوصًا لحديثي التخرج.");else ok.push("الدورات والشهادات");
+    /* ---- format / ATS ---- */
+    if(pages>3)add("f","r",5,"السيرة طويلة جدًا ("+pages+" صفحات)","الأفضل صفحة أو صفحتين. اختصر القديم وركّز على آخر 10 سنوات.");else if(pages>2)add("f","o",3,"السيرة 3 صفحات","اختصرها لصفحتين بالكثير.");else ok.push("الطول ("+(pages==1?"صفحة واحدة":"صفحتين")+")");
+    const wpp=words/pages;if(wpp<170)add("f","o",3,"المحتوى قليل ("+words+" كلمة)","الصفحة شبه فاضية. أضف تفاصيل الإنجازات والمهارات.");else if(wpp>750)add("f","o",2,"الصفحات مزدحمة بالنص","قلّل النص وخلّ مسافات، القارئ يمسح السيرة بـ 7 ثواني.");
+    const ic=(T.match(/\p{Extended_Pictographic}/gu)||[]).length;if(ic>8)add("f","g",1,"أيقونات ورموز كثيرة ("+ic+")","بعض أنظمة التوظيف تتلخبط مع الرموز، خلّها في حدود بيانات التواصل.");
+    if(imgs>0)add("f","g",1,"السيرة فيها صورة أو عناصر مصوّرة","الصورة الشخصية اختيارية، وبعض أنظمة التوظيف ما تقرأ النص اللي داخل الصور.");
+    if(hasSec("h"))add("f","g",1,"قسم الهوايات","غالبًا ما يضيف قيمة، احذفه إلا لو له علاقة بالوظيفة.");
+    if(hasSec("r")||has(/(المراجع عند الطلب|المعرفون عند الطلب|references available|available upon request|upon request)/i))add("f","g",1,"قسم أو عبارة «المراجع»","احذف «المراجع عند الطلب» ووفّر السطر.");
+    /* ---- language ---- */
+    const ar=(flat.match(/[\u0600-\u06FF]/g)||[]).length,la=(flat.match(/[A-Za-z]/g)||[]).length,tot=ar+la||1;
+    if(ar/tot>.25&&la/tot>.25)add("l","g",1,"السيرة خليط عربي وإنجليزي","الأفضل نسختين: عربية كاملة وإنجليزية كاملة، وترسل المناسبة لكل جهة.");
+    const TY=[["managment","management"],["responsibilty","responsibility"],["recieve","receive"],["experiance","experience"],["sucessful","successful"],["successfull","successful"],["comunication","communication"],["achivement","achievement"],["enviroment","environment"],["buisness","business"],["assistent","assistant"],["maintainance","maintenance"],["recruitement","recruitment"],["employe ","employee "],["proffesional","professional"],["profesional","professional"],["knowlege","knowledge"],["occured","occurred"],["seperate","separate"],["adress","address"],["skils","skills"],["languge","language"],["bachlor","bachelor"],["bachelore","bachelor"],["univeristy","university"],["universty","university"],["acheive","achieve"],["coordinater","coordinator"],["superviser","supervisor"],["oppurtunity","opportunity"],["excell ","excel "]];
+    const AR=[["الخبره","الخبرة"],["الاداره","الإدارة"],["السيره","السيرة"],["الذاتيه","الذاتية"],["المهاره","المهارة"],["الشهاده","الشهادة"],["الوظيفيه","الوظيفية"],["البشريه","البشرية"],["الجامعه","الجامعة"],["العمليه","العملية"],["المهنيه","المهنية"],["الشخصيه","الشخصية"],["الانجليزيه","الإنجليزية"],["العربيه","العربية"],["مسئول","مسؤول"],["انشاء","إنشاء"],["اعداد","إعداد"]];
+    const low=" "+flat.toLowerCase()+" ";const typ=TY.filter(([w])=>low.includes(w)).map(([w,c])=>w.trim()+" ← "+c.trim());const tya=AR.filter(([w])=>new RegExp("(^|\\s)"+w+"(\\s|$|[،,.:])").test(flat)).map(([w,c])=>w+" ← "+c);
+    if(typ.length)add("l","o",Math.min(6,typ.length*2),"أخطاء إملائية بالإنجليزي ("+typ.length+")",typ.slice(0,6).join("  ·  "));
+    if(tya.length)add("l",tya.length>=3?"o":"g",Math.min(4,tya.length),"أخطاء إملائية شائعة بالعربي ("+tya.length+")",tya.slice(0,6).join("  ·  "));
+    if(!typ.length&&!tya.length)ok.push("ما فيه أخطاء إملائية شائعة");
+    const rep=(flat.match(/\b(\p{L}{3,})\s+\1\b/giu)||[]);if(rep.length)add("l","g",1,"كلمات مكررة متتالية","مثل «"+rep[0]+"». راجعها.");
+    const me=(flat.match(/(^|\s)(أنا|انا|i|my|me)(\s|$)/gi)||[]).length;if(me>=4)add("l","g",1,"تكرار ضمير المتكلم ("+me+")","السيرة تُكتب بدون «أنا / I / My».");
+    return fin();
+    function fin(){Object.values(C).forEach(c=>c.s=Math.max(0,c.max-Math.min(c.max,c.p)));const score=Math.round(Object.values(C).reduce((a,c)=>a+c.s,0));return {R,ok,C,score,words,pages}}}
+  function show(r,name){const sc=r.score;
+    const c=k=>r.R.filter(x=>x.lv===k).length,col=sc>=90?"#30A46C":sc>=75?"#5B91BD":sc>=55?"#F5A524":"#E5484D";
+    $$("ckRing").style.setProperty("--ck",col);$$("ckGrade").textContent=sc>=90?"سيرة قوية جدًا 👏":sc>=75?"سيرة جيدة، تحتاج لمسات":sc>=55?"تحتاج تحسينات واضحة":"تحتاج إعادة بناء";
+    $$("ckFile2").textContent=name+" · "+r.pages+(r.pages==1?" صفحة":" صفحات")+" · "+r.words+" كلمة";$$("ckCnt").innerHTML=(c("r")?`<span class="c-r">${c("r")} ضروري</span>`:"")+(c("o")?`<span class="c-o">${c("o")} مهم</span>`:"")+(c("g")?`<span class="c-g">${c("g")} تحسين</span>`:"");
+    const bars=`<div class="ck-bars">${Object.values(r.C).map(x=>{const p=Math.round(x.s/x.max*100),cl=p>=85?"#30A46C":p>=60?"#5B91BD":p>=40?"#F5A524":"#E5484D";return `<div class="ck-bar"><span>${x.n}</span><i><u style="--w:${p}%;background:${cl}"></u></i><b>${Math.round(x.s)}/${x.max}</b></div>`}).join("")}</div>`;
+    const grp=(k,h)=>{const L=r.R.filter(x=>x.lv===k);return L.length?`<div class="ck-grp"><h4>${h}</h4>${L.map((x,i)=>`<div class="ck-it ${k}" style="animation-delay:${i*60}ms"><i class="d"></i><div><em>${esc(r.C[x.cat].n)}</em><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div></div>`).join("")}</div>`:""};
+    $$("ckList").innerHTML=bars+grp("r","🔴 يحتاج إصلاح")+grp("o","🟠 مهم تعدّله")+grp("g","🟢 تحسينات إضافية")+(r.ok.length?`<div class="ck-grp"><h4>✅ نقاط القوة</h4><div class="ck-ok">${r.ok.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div></div>`:"");
+    $$("ckRes").hidden=false;const arc=$$("ckArc");arc.style.strokeDashoffset=327;requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=327-327*sc/100;document.querySelectorAll(".ck-bar u").forEach(u=>u.style.width=u.style.getPropertyValue("--w"))}));
     const t0=performance.now(),tick=t=>{const p=Math.min(1,(t-t0)/1100);$$("ckNum").textContent=Math.round(sc*p);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
     $$("ckRes").scrollIntoView({behavior:"smooth",block:"start"})}
   F.addEventListener("change",async()=>{const f=F.files[0];if(!f)return;$$("ckDrop").hidden=true;$$("ckRes").hidden=true;$$("ckBusy").hidden=false;
     try{if(f.size>15e6)throw new Error("big");const L=await lib();const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let text="";
       for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let last=null;tc.items.forEach(it=>{if(last!==null&&Math.abs(it.transform[5]-last)>2)text+="\n";text+=it.str+(it.hasEOL?"\n":" ");last=it.transform[5]})}
-      const r=analyze(text,doc.numPages);$$("ckBusy").hidden=true;show(r,f.name)}
+      let imgs=0;try{const op=await (await doc.getPage(1)).getOperatorList();imgs=op.fnArray.filter(f=>f===L.OPS.paintImageXObject||f===L.OPS.paintInlineImageXObject).length}catch(_){}const r=analyze(text,doc.numPages,imgs);$$("ckBusy").hidden=true;show(r,f.name)}
     catch(e){$$("ckBusy").hidden=true;$$("ckDrop").hidden=false;alert(e.message==="big"?"الملف كبير جدًا، الحد 15 ميجا":"تعذّر قراءة الملف. تأكد أنه PDF سليم وغير محمي بكلمة مرور.")}finally{F.value=""}});
   $$("ckAgain").addEventListener("click",()=>{$$("ckRes").hidden=true;$$("ckDrop").hidden=false;F.click()});
   window.__ckAnalyze=analyze})();
