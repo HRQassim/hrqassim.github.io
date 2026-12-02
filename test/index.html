@@ -645,6 +645,26 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .b-join2 .jdots{display:none}
 .jt-ic{width:40px!important;height:40px!important;font-size:21px!important;border-radius:12px!important}
 .jt-t h3{margin:0 0 2px!important}
+
+/* CV checker */
+.b-ck{background:linear-gradient(125deg,#2A4466 0%,#35547D 55%,#5B91BD 100%)!important}
+.ck-hero .ck-ic{font-size:44px}
+.ck-drop{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0;padding:26px 16px;border:2px dashed #BFD0E2;border-radius:22px;background:#fff;text-align:center;cursor:pointer;color:#20324C;transition:border-color .2s,background .2s}
+.ck-drop:active{background:#F4F8FC;border-color:#5B91BD}.ck-up{font-size:34px}.ck-drop b{font-size:15.5px;font-weight:800}.ck-drop small{font-size:12px;color:#5B8C6E;font-weight:700}
+.ck-busy{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;color:#35547D;font-weight:700}.ck-busy i{width:20px;height:20px;border-radius:50%;border:3px solid #DCE6F0;border-top-color:#35547D;animation:ckSp 1s linear infinite}
+@keyframes ckSp{to{transform:rotate(360deg)}}
+.ck-score{display:flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:16px;margin:12px 0 10px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.ck-ring{position:relative;flex:none;width:104px;height:104px}.ck-ring svg{width:104px;height:104px;transform:rotate(-90deg)}.ck-ring circle{fill:none;stroke-width:10}.ck-ring .bg{stroke:#EDF1F6}.ck-ring .fg{stroke:var(--ck,#35547D);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ck-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ck-ring b{font-size:30px;font-weight:800;color:#20324C;line-height:1}.ck-ring small{font-size:11px;color:#83898F}
+.ck-sum{flex:1;min-width:0}.ck-sum h3{margin:0;font-size:17px;color:#20324C}.ck-sum p{margin:2px 0 8px;font-size:12px;color:#83898F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-cnt{display:flex;flex-wrap:wrap;gap:6px}.ck-cnt span{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.c-r{background:#FDECEC;color:#C0392B}.c-o{background:#FFF3E2;color:#B76E00}.c-g{background:#E7F6EE;color:#1E9E57}
+.ck-grp{margin-top:12px}.ck-grp h4{margin:0 0 6px;font-size:13.5px;color:#35547D}
+.ck-it{display:flex;gap:10px;background:#fff;border-radius:16px;padding:11px 13px;margin-bottom:7px;box-shadow:0 2px 10px rgba(32,50,76,.04);animation:rowIn .35s cubic-bezier(.2,.8,.2,1) both}
+.ck-it .d{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px}.ck-it.r .d{background:#E5484D}.ck-it.o .d{background:#F5A524}.ck-it.g .d{background:#30A46C}
+.ck-it b{display:block;font-size:13.5px;color:#20324C}.ck-it p{margin:2px 0 0;font-size:12.5px;color:#5B6B80;line-height:1.7}
+.ck-ok{display:flex;flex-wrap:wrap;gap:6px}.ck-ok span{background:#E7F6EE;color:#1E7A48;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px}
+.ck-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}.ck-again{font:inherit;font-weight:800;font-size:14px;border:1px solid #D5DEE8;background:#fff;color:#35547D;border-radius:999px;padding:12px;cursor:pointer}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
@@ -691,6 +711,12 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
 
   <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
+  <a class="b b-join2 b-ck" href="#cvcheck">
+    <i class="jg"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i>
+    <span class="jt-ic">🔍</span>
+    <div class="jt-t"><h3>فاحص السيرة الذاتية</h3><p>اكتشف أخطاء سيرتك خلال ثواني</p></div>
+    <span class="jt-btn">افحص الآن <b>‹</b></span>
+  </a>
   <a class="b b-join2" href="#join">
     <i class="jg"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="jt-ic">🤝</span>
@@ -813,6 +839,30 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <ol class="jn-steps"><li><b>عبّ النموذج</b><span>بياناتك الأساسية ومجال عملك</span></li><li><b>نراجع طلبك</b><span>يوصلنا طلبك ونتحقق منه</span></li><li><b>يوصلك رابط الانضمام</b><span>نرسله لك على جوالك</span></li></ol>
   <a class="btn jn-go" id="joinGo" href="https://docs.google.com/forms/d/e/1FAIpQLSc8EYh4ey2URMCh-kJC51qRsmjei3T29BiSlNS4Klf_oF_x-w/viewform" target="_blank" rel="noopener"><span>عبّ نموذج الانضمام</span><span class="ar">‹</span></a>
   <p class="hint">بياناتك تُستخدم لمراجعة طلب الانضمام فقط، ولا تُنشر.</p>
+</main>
+</div>
+
+<div id="cvchkView" class="view">
+<main class="hub">
+  <div class="jn-hero ck-hero">
+    <a href="#" class="jn-back">→ الرئيسية</a>
+    <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i>
+    <div class="jn-logo ck-ic">🔍</div>
+    <span class="jn-tag">مجاني وفوري</span>
+    <h2>فاحص السيرة الذاتية</h2>
+    <p>ارفع سيرتك واكتشف الأخطاء والنواقص خلال ثواني</p>
+    <div class="jn-bar"></div>
+  </div>
+  <label class="ck-drop" id="ckDrop"><input type="file" id="ckFile" accept="application/pdf,.pdf" hidden>
+    <span class="ck-up">📄</span><b>اختر ملف السيرة (PDF)</b><small>🔒 الملف يُقرأ داخل جهازك فقط ولا يُرفع لأي مكان</small></label>
+  <div class="ck-busy" id="ckBusy" hidden><i></i><span>جاري قراءة السيرة…</span></div>
+  <div id="ckRes" hidden>
+    <div class="ck-score"><div class="ck-ring" id="ckRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="ckArc"/></svg><div><b id="ckNum">0</b><small>من 100</small></div></div>
+      <div class="ck-sum"><h3 id="ckGrade"></h3><p id="ckFile2"></p><div class="ck-cnt" id="ckCnt"></div></div></div>
+    <div id="ckList"></div>
+    <div class="ck-cta"><a class="jn-go" href="https://docs.google.com/forms/d/e/1FAIpQLSc2BrqpWQVnxNkavJZphEGLqJ5ANGIOMhYWfqLPfLU2A9bjaQ/viewform" target="_blank" rel="noopener"><span>أضف سيرتك لبنك السير</span><span class="ar">‹</span></a><button type="button" class="ck-again" id="ckAgain">افحص ملف آخر</button></div>
+    <p class="hint">الفحص آلي بقواعد ثابتة ويكشف الأخطاء الشكلية والنواقص الشائعة، ولا يغني عن مراجعة مختص لصياغة المحتوى.</p>
+  </div>
 </main>
 </div>
 
@@ -1289,6 +1339,7 @@ function route(){
   else if(h==="jobs")v="jobsView";
   else if(h==="hrsys")v="hrsysView";
   else if(h==="join")v="joinView";
+  else if(h==="cvcheck")v="cvchkView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1608,6 +1659,62 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
 (function(){const o=document.getElementById("cvtOpen"),sh=document.getElementById("cvSheet");if(!o||!sh)return;
   o.addEventListener("click",()=>{sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
   window.addEventListener("hashchange",()=>{sh.hidden=true})})();
+
+(function(){const F=document.getElementById("ckFile");if(!F)return;const $$=id=>document.getElementById(id);
+  const LIB=(location.pathname.includes("/test/")?"../":"")+"lib/pdfjs/";let pdfjs=null;
+  async function lib(){if(pdfjs)return pdfjs;pdfjs=await import(new URL(LIB+"pdf.min.mjs",location.href).href);pdfjs.GlobalWorkerOptions.workerSrc=new URL(LIB+"pdf.worker.min.mjs",location.href).href;return pdfjs}
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm=t=>t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[ً-ْـ]/g,"");
+  function analyze(text,pages){const T=norm(text),flat=T.replace(/\s+/g," "),low=flat.toLowerCase(),words=flat.split(" ").filter(w=>/[\p{L}\d]/u.test(w)).length;
+    const R=[],ok=[];const add=(lv,t,d)=>R.push({lv,t,d});const compact=flat.replace(/\s+/g,"");const has=re=>re.test(flat),hasC=re=>re.test(flat)||new RegExp(re.source.replace(/ /g,""),re.flags).test(compact);
+    if(flat.replace(/\s/g,"").length<150){add("r","السيرة صورة وما فيها نص مقروء","أنظمة التوظيف (ATS) ما تقدر تقرأ سيرتك. صدّرها من Word أو Canva كملف PDF نصي بدل الصورة أو المسح الضوئي.");return {R,ok,words,pages,img:true}}
+    const digits=flat.replace(/[\s\-().]/g,"");
+    if(/(?:\+?966|00966|0)?5\d{8}/.test(digits))ok.push("رقم الجوال");else add("r","رقم الجوال غير موجود أو صيغته غير واضحة","اكتب رقمك بصيغة سعودية واضحة مثل 05XXXXXXXX أو ‎+9665XXXXXXXX.");
+    const em=flat.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+    if(!em)add("r","البريد الإلكتروني غير موجود","أضف بريدًا إلكترونيًا مهنيًا، ويفضّل أن يكون باسمك.");
+    else if(/(love|princess|cute|angel|queen|king|baby|girl|boy|star|cool|sweet|lover|prince|7ob|hob)/i.test(em[0].split("@")[0]))add("o","البريد الإلكتروني غير مهني","البريد «"+em[0]+"» لا يناسب السيرة. أنشئ بريدًا باسمك مثل name.family@gmail.com.");else ok.push("البريد الإلكتروني");
+    if(/linkedin\.com\/in\//i.test(flat)||/linkedin/i.test(flat))ok.push("رابط لينكدإن");else add("o","رابط لينكدإن غير موجود","أضف رابط حسابك في لينكدإن، فأغلب مسؤولي التوظيف يراجعونه.");
+    const S=[["نبذة مختصرة",/(نبذة|ملخص|الملف الشخصي|الهدف الوظيفي|الهدف المهني|نبذه|summary|profile|objective|about me)/i,"o","أضف نبذة من سطرين أو ثلاثة أعلى السيرة توضح تخصصك وخبرتك وما تبحث عنه."],
+      ["الخبرات العملية",/(الخبرات|الخبرة|خبرات|الخبره|التدريب التعاوني|experience|employment|work history|internship)/i,"r","أضف قسم الخبرات (أو التدريب التعاوني لحديثي التخرج) بالمسمى والجهة والفترة وأبرز المهام."],
+      ["التعليم",/(التعليم|المؤهلات|المؤهل|المؤهل العلمي|الدراسة|education|qualification|bachelor|بكالوريوس|دبلوم|ماجستير)/i,"r","أضف قسم التعليم: المؤهل والتخصص والجامعة وسنة التخرج."],
+      ["المهارات",/(المهارات|مهارات|skills)/i,"o","أضف قسم المهارات: 6 إلى 10 مهارات مرتبطة بالوظيفة المستهدفة."]];
+    S.forEach(([n,re,lv,d])=>{if(hasC(re))ok.push("قسم "+n);else add(lv,"قسم «"+n+"» غير موجود",d)});
+    if(hasC(/(الشهادات|الدورات|الدورات التدريبية|certificat|courses|training)/i))ok.push("الدورات والشهادات");else add("g","ما فيه قسم للدورات والشهادات","إذا عندك دورات أو شهادات مهنية أضفها، تعطي سيرتك قوة إضافية.");
+    if(pages>3)add("r","السيرة طويلة جدًا ("+pages+" صفحات)","الأفضل صفحة أو صفحتين. اختصر المهام القديمة وركّز على آخر 10 سنوات.");else if(pages>2)add("o","السيرة 3 صفحات","حاول تختصرها لصفحتين بالكثير.");else ok.push("طول مناسب ("+pages+(pages==1?" صفحة)":" صفحات)"));
+    if(words<120)add("o","المحتوى قليل جدًا","سيرتك فيها "+words+" كلمة تقريبًا. أضف تفاصيل المهام والإنجازات والمهارات.");
+    const ids=(digits.match(/(?<!\d)[12]\d{9}(?!\d)/g)||[]);
+    if(ids.length)add("r","يبدو أن السيرة فيها رقم هوية أو إقامة","لا تضع رقم الهوية في السيرة نهائيًا، حماية لبياناتك.");
+    const P=[];if(has(/(الحالة الاجتماعية|الحاله الاجتماعيه|متزوج|متزوجة|أعزب|عزباء|marital|married|single)/i))P.push("الحالة الاجتماعية");
+    if(has(/(تاريخ الميلاد|العمر|date of birth|birth date|\bdob\b|\bage\b)/i))P.push("العمر أو تاريخ الميلاد");
+    if(has(/(الديانة|الديانه|religion)/i))P.push("الديانة");
+    if(P.length)add("o","بيانات شخصية ما تحتاجها السيرة","احذف: "+P.join("، ")+". هذي البيانات ما تفيد التقييم وتأخذ مساحة.");
+    const nums=(flat.match(/\d+(?:[.,]\d+)?\s?%|%\s?\d+|\d{2,}(?=\s?(?:موظف|عميل|مشروع|ريال|ألف|مليون|employees|clients|projects|sar|k\b))/gi)||[]).length;
+    if(nums>=2)ok.push("أرقام وإنجازات ملموسة");else add("o","ما فيه أرقام أو إنجازات ملموسة","حوّل المهام لإنجازات بأرقام، مثل: «خفّضت مدة التوظيف 30%» أو «أدرت ملفات 250 موظف».");
+    const weak=(flat.match(/(مسؤول عن|مسئول عن|المسؤول عن|responsible for|duties included|worked on|helped with)/gi)||[]).length;
+    if(weak>=2)add("o","عبارات ضعيفة مثل «مسؤول عن»","تكررت "+weak+" مرات. ابدأ بأفعال قوية: أدرت، طوّرت، حقّقت، نفّذت / Managed, Led, Achieved.");
+    if(has(/(المراجع عند الطلب|المعرفون عند الطلب|references available|references upon request|available upon request)/i))add("g","عبارة «المراجع عند الطلب»","احذفها، فهي معروفة ضمنيًا وتأخذ سطرًا بلا فائدة.");
+    const me=(flat.match(/(^|\s)(أنا|انا)(\s|$)/g)||[]).length;if(me>=3)add("g","تكرار ضمير «أنا»","تكرر "+me+" مرات. اكتب بصيغة مختصرة بدون ضمير المتكلم.");
+    const yrs=(flat.match(/(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)/g)||[]).map(Number);const now=new Date().getFullYear();
+    if(yrs.some(y=>y>now+1))add("o","فيه تاريخ في المستقبل","راجع التواريخ، فيه سنة بعد "+now+".");
+    if(yrs.length>=4){const f=yrs.slice(0,Math.ceil(yrs.length/2)),a=f[0],z=f[f.length-1];if(z-a>=3)add("g","ترتيب الخبرات قد يكون من الأقدم للأحدث","الأفضل تبدأ بالأحدث ثم الأقدم.");}
+    const longS=flat.split(/[.!؟?\n•●▪■◦·]/).filter(x=>x.trim().split(/\s+/).length>40).length;if(longS)add("g","فيه جمل طويلة جدًا","قسّم الجمل الطويلة لنقاط قصيرة (سطر أو سطرين لكل نقطة).");
+    return {R,ok,words,pages}}
+  function show(r,name){const W={r:15,o:7,g:2};let sc=r.img?20:Math.max(10,100-r.R.reduce((a,x)=>a+W[x.lv],0));
+    const c=k=>r.R.filter(x=>x.lv===k).length,col=sc>=85?"#30A46C":sc>=65?"#5B91BD":sc>=45?"#F5A524":"#E5484D";
+    $$("ckRing").style.setProperty("--ck",col);$$("ckGrade").textContent=sc>=85?"سيرة ممتازة 👏":sc>=65?"سيرة جيدة، تحتاج لمسات":sc>=45?"تحتاج تحسينات":"تحتاج إعادة بناء";
+    $$("ckFile2").textContent=name;$$("ckCnt").innerHTML=(c("r")?`<span class="c-r">${c("r")} ضروري</span>`:"")+(c("o")?`<span class="c-o">${c("o")} مهم</span>`:"")+(c("g")?`<span class="c-g">${c("g")} تحسين</span>`:"");
+    const grp=(k,h)=>{const L=r.R.filter(x=>x.lv===k);return L.length?`<div class="ck-grp"><h4>${h}</h4>${L.map((x,i)=>`<div class="ck-it ${k}" style="animation-delay:${i*60}ms"><i class="d"></i><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div></div>`).join("")}</div>`:""};
+    $$("ckList").innerHTML=grp("r","🔴 يحتاج إصلاح")+grp("o","🟠 مهم تعدّله")+grp("g","🟢 تحسينات إضافية")+(r.ok.length?`<div class="ck-grp"><h4>✅ نقاط القوة</h4><div class="ck-ok">${r.ok.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div></div>`:"");
+    $$("ckRes").hidden=false;let n=0;const arc=$$("ckArc");arc.style.strokeDashoffset=327;requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=327-327*sc/100}));
+    const t0=performance.now(),tick=t=>{const p=Math.min(1,(t-t0)/1100);$$("ckNum").textContent=Math.round(sc*p);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+    $$("ckRes").scrollIntoView({behavior:"smooth",block:"start"})}
+  F.addEventListener("change",async()=>{const f=F.files[0];if(!f)return;$$("ckDrop").hidden=true;$$("ckRes").hidden=true;$$("ckBusy").hidden=false;
+    try{if(f.size>15e6)throw new Error("big");const L=await lib();const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let text="";
+      for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let last=null;tc.items.forEach(it=>{if(last!==null&&Math.abs(it.transform[5]-last)>2)text+="\n";text+=it.str+(it.hasEOL?"\n":" ");last=it.transform[5]})}
+      const r=analyze(text,doc.numPages);$$("ckBusy").hidden=true;show(r,f.name)}
+    catch(e){$$("ckBusy").hidden=true;$$("ckDrop").hidden=false;alert(e.message==="big"?"الملف كبير جدًا، الحد 15 ميجا":"تعذّر قراءة الملف. تأكد أنه PDF سليم وغير محمي بكلمة مرور.")}finally{F.value=""}});
+  $$("ckAgain").addEventListener("click",()=>{$$("ckRes").hidden=true;$$("ckDrop").hidden=false;F.click()});
+  window.__ckAnalyze=analyze})();
 
 route();
 
