@@ -1830,8 +1830,8 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
       (lg.length?`<h2>${H.g}</h2><p>${lg.map(esc).join(" • ")}</p>`:"")+`</div>`}
   function txt(){const H=HD[D.lang],L=D.lang,o=[D.name,D.title,[D.city,D.phone,D.email,D.li].filter(Boolean).join(" | ")];
     if(D.sum.trim())o.push(H.s,D.sum.trim());const ex=D.exp.filter(x=>x.r||x.o||x.b);if(ex.length){o.push(H.e);ex.forEach(x=>{o.push(`${x.r} — ${x.o} ${[fm(x.f),x.cur?H.now:fm(x.t)].filter(Boolean).join(" – ")}`);if(x.c)o.push(x.c);lines(x.b).forEach(l=>o.push("• "+l))})}
-    const ed=D.edu.filter(x=>x.g||x.s);if(ed.length){o.push(H.d);ed.forEach(x=>o.push(`${x.g} — ${x.s} ${x.y}`))}const ce=lines(D.cert);if(ce.length){o.push(H.t);ce.forEach(l=>o.push("• "+l))}
-    const sk=[...D.sk.map(i=>SK[i]&&SK[i][L==="ar"?0:1]).filter(Boolean),...D.skx];if(sk.length){o.push(H.k);sk.forEach(s=>o.push("• "+s))}const lg=lines(D.lg);if(lg.length){o.push(H.g);lg.forEach(l=>o.push("• "+l))}return o.join("\n")}
+    const ed=D.edu.filter(x=>x.g||x.s);if(ed.length){o.push(H.d);ed.forEach(x=>o.push(`${x.g} — ${x.s} ${x.y}`))}const ce=lines(D.cert);if(ce.length){o.push(H.t);ce.forEach(l=>o.push(l))}
+    const sk=[...D.sk.map(i=>SK[i]&&SK[i][L==="ar"?0:1]).filter(Boolean),...D.skx];if(sk.length){o.push(H.k);o.push(sk.join("، "))}const lg=lines(D.lg);if(lg.length){o.push(H.g);lg.forEach(l=>o.push(l))}return o.join("\n")}
   B.addEventListener("input",e=>{const t=e.target;if(t.dataset.k){D[t.dataset.k]=t.value;if(t.dataset.k==="sum")wc()}else if(t.dataset.a){const x=D[t.dataset.a][+t.dataset.i];x[t.dataset.f]=t.value;if(t.dataset.f==="b"){const z=$$("mkTip"+t.dataset.i);if(z)z.innerHTML=tip(x)}}save()});
   B.addEventListener("change",e=>{const t=e.target;if(t.dataset.cur!==undefined){D.exp[+t.dataset.cur].cur=t.checked;save();step()}});
   B.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
