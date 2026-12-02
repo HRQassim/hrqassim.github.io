@@ -685,6 +685,71 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 @media (prefers-reduced-motion:reduce){.sc-beam,.sc-ok,.b-scan::before{animation:none!important}.sc-ok{opacity:1;transform:none}}
 .ck-cta{display:flex;flex-direction:column;gap:8px;margin-top:14px}.ck-again{font:inherit;font-weight:800;font-size:14px;border:1px solid #D5DEE8;background:#fff;color:#35547D;border-radius:999px;padding:12px;cursor:pointer}
 .jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
+/* CV maker */
+.b-mk{grid-column:span 2;position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:row!important;align-items:center;gap:14px!important;padding:13px 16px!important;min-height:73px;text-decoration:none;color:#20324C!important;background:linear-gradient(120deg,#EEF4FA 0%,#FFFFFF 70%)!important;border:1px solid #DCE6F0;box-shadow:0 8px 22px rgba(32,50,76,.07)}
+.b-mk::before{content:"";position:absolute;z-index:-1;width:120px;height:120px;border-radius:50%;right:-40px;top:-70px;border:14px solid rgba(91,145,189,.08);animation:dcB 17s ease-in-out infinite}
+.mk-doc{position:relative;flex:none;width:44px;height:54px;border-radius:8px;background:#fff;border:1px solid #D5DFEA;box-shadow:0 5px 12px rgba(32,50,76,.10);padding:8px 7px;display:flex;flex-direction:column;gap:5px}
+.mk-doc i{display:block;height:3.5px;border-radius:3px;background:#9DB7D3;width:0;animation:mkW 4.2s ease-in-out infinite}
+.mk-doc i:nth-child(2){background:#DCE5EF;animation-delay:.5s}.mk-doc i:nth-child(3){background:#DCE5EF;animation-delay:1s}.mk-doc i:nth-child(4){background:#DCE5EF;animation-delay:1.5s}
+@keyframes mkW{0%{width:0}25%,85%{width:var(--w,100%)}100%{width:0}}
+.mk-doc i:nth-child(1){--w:70%}.mk-doc i:nth-child(3){--w:85%}.mk-doc i:nth-child(4){--w:55%}
+.mk-pen{position:absolute;left:-8px;bottom:-6px;font-size:17px;animation:mkP 4.2s ease-in-out infinite}
+@keyframes mkP{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(6px,-14px) rotate(-8deg)}60%{transform:translate(2px,-6px) rotate(4deg)}}
+.mk-t{flex:1;min-width:0}.mk-t h3{margin:0 0 1px;font-size:15.5px;font-weight:800;color:#20324C}.mk-t p{margin:0;font-size:11.5px;color:#5B6B80}
+.mk-lg{flex:none;display:flex;gap:4px}.mk-lg span{font-size:10px;font-weight:800;color:#35547D;background:#fff;border:1px solid #DCE6F0;border-radius:7px;padding:2px 6px}
+@media (prefers-reduced-motion:reduce){.mk-doc i,.mk-pen,.b-mk::before{animation:none!important}.mk-doc i{width:var(--w,100%)}}
+.mk-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;background:#fff;border-radius:18px;padding:8px 8px 8px 14px;box-shadow:0 2px 10px rgba(32,50,76,.04)}
+.mk-lang span{font-size:13px;font-weight:800;color:#35547D;padding-inline-start:6px}
+.mk-lang div{display:flex;background:#EEF3F8;border-radius:999px;padding:3px}
+.mk-lang button{font:inherit;font-size:13px;font-weight:800;border:0;background:transparent;color:#5B6B80;border-radius:999px;padding:7px 16px;cursor:pointer}
+.mk-lang button.on{background:#20324C;color:#fff;box-shadow:0 3px 10px rgba(32,50,76,.2)}
+.mk-steps{display:flex;gap:4px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.mk-steps::-webkit-scrollbar{display:none}
+.mk-steps button{flex:1 0 auto;font:inherit;font-size:11.5px;font-weight:700;border:0;background:#fff;color:#83898F;border-radius:12px;padding:8px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mk-steps button b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#EEF3F8;color:#83898F}
+.mk-steps button.on{color:#20324C}.mk-steps button.on b{background:#20324C;color:#fff}.mk-steps button.dn b{background:#E7F6EE;color:#1E9E57}
+.mk-card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.mk-card h3{margin:0 0 4px;font-size:16px;color:#20324C}.mk-card .sub{margin:0 0 12px;font-size:12px;color:#83898F;line-height:1.7}
+.mk-f{display:block;margin-bottom:10px}.mk-f>span{display:block;font-size:12px;font-weight:700;color:#35547D;margin-bottom:4px}
+.mk-f input,.mk-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;color:#20324C;background:#F6F9FC;border:1px solid #E1E8F0;border-radius:12px;padding:10px 12px;outline:none}
+.mk-f textarea{min-height:96px;resize:vertical;line-height:1.8}
+.mk-f input:focus,.mk-f textarea:focus{border-color:#5B91BD;background:#fff;box-shadow:0 0 0 3px rgba(91,145,189,.15)}
+.mk-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#35547D;font-weight:700;margin:-2px 0 10px}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.mk-chips button{font:inherit;font-size:12px;font-weight:700;border:1px solid #DCE6F0;background:#fff;color:#35547D;border-radius:999px;padding:5px 11px;cursor:pointer}
+.mk-chips button.on{background:#20324C;border-color:#20324C;color:#fff}
+.mk-chips.vb button{background:#EEF4FA;border-color:transparent}
+.mk-tip{font-size:12px;line-height:1.7;border-radius:12px;padding:8px 11px;margin:-4px 0 10px;background:#FFF6E8;color:#9A5B00}.mk-tip.g{background:#E7F6EE;color:#1E7A48}
+.mk-item{border:1px solid #E6EDF4;border-radius:16px;padding:12px 12px 2px;margin-bottom:10px;position:relative}
+.mk-item h4{margin:0 0 8px;font-size:13px;color:#5B91BD}
+.mk-del{position:absolute;top:8px;left:8px;font:inherit;font-size:11.5px;font-weight:700;border:0;background:#FDECEC;color:#C0392B;border-radius:999px;padding:3px 10px;cursor:pointer}
+.mk-add{width:100%;font:inherit;font-size:13.5px;font-weight:800;border:1.5px dashed #BFD0E2;background:#F8FBFE;color:#35547D;border-radius:14px;padding:11px;cursor:pointer;margin-bottom:6px}
+.mk-row{display:flex;gap:6px}.mk-row input{flex:1}.mk-row button{font:inherit;font-weight:800;border:0;background:#35547D;color:#fff;border-radius:12px;padding:0 14px;cursor:pointer}
+.mk-nav{display:flex;gap:8px;margin:12px 0}
+.mk-nav button{flex:1;font:inherit;font-size:14.5px;font-weight:800;border-radius:999px;padding:13px;cursor:pointer}
+.mk-prev{border:1px solid #D5DEE8;background:#fff;color:#35547D}.mk-next{border:0;background:linear-gradient(135deg,#35547D,#5B91BD);color:#fff;box-shadow:0 8px 20px rgba(53,84,125,.25)}
+.mk-nav button[hidden]{display:none}
+.mk-paper{background:#fff;border:1px solid #E6EDF4;border-radius:10px;padding:18px 16px;box-shadow:0 6px 20px rgba(32,50,76,.08);margin-bottom:12px;overflow:hidden}
+.mk-act{display:grid;gap:8px}.mk-act button,.mk-act a{font:inherit;font-size:14px;font-weight:800;border-radius:999px;padding:13px;cursor:pointer;text-align:center;text-decoration:none}
+.mk-dl{border:0;background:#20324C;color:#fff}.mk-ck{border:1px solid #BFD0E2;background:#EEF4FA;color:#20324C}
+.mk-clr{border:0!important;background:none!important;color:#C0392B!important;font-size:12.5px!important;padding:6px!important}
+/* the CV itself (preview + print) */
+.cv{font-family:Cairo,sans-serif;color:#1d2430;font-size:11px;line-height:1.65}
+.cv h1{margin:0;font-size:20px;font-weight:800;color:#20324C;line-height:1.3}
+.cv .cv-ti{font-size:12.5px;font-weight:700;color:#35547D;margin:2px 0 4px}
+.cv .cv-co{font-size:10.5px;color:#444;word-break:break-word}
+.cv h2{font-size:12.5px;font-weight:800;color:#20324C;margin:12px 0 5px;padding-bottom:3px;border-bottom:1.5px solid #20324C;text-transform:uppercase;letter-spacing:.2px}
+.cv p{margin:0}.cv ul{margin:3px 0 0;padding-inline-start:16px}.cv li{margin:1px 0}
+.cv .cv-j{display:flex;justify-content:space-between;gap:8px;margin-top:7px}.cv .cv-j b{font-weight:800}.cv .cv-j span{flex:none;color:#555;font-size:10.5px}
+.cv .cv-o{color:#35547D;font-weight:600}
+.mk-print{display:none}
+@media print{@page{size:A4;margin:14mm 15mm}
+  html,body{background:#fff!important}
+  body>*:not(#mkPrint){display:none!important}
+  #mkPrint{display:block!important}
+  #mkPrint .cv{font-size:10.5pt}#mkPrint .cv h1{font-size:19pt}#mkPrint .cv h2{font-size:11.5pt}#mkPrint .cv .cv-ti{font-size:12pt}#mkPrint .cv .cv-co,#mkPrint .cv .cv-j span{font-size:9.5pt}
+  .cv-j,.cv li{break-inside:avoid}.cv h2{break-after:avoid}}
+.mk-cta{display:block;text-align:center;font-size:13px;font-weight:800;color:#35547D;text-decoration:none;margin:-4px 0 12px}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -727,6 +792,11 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="sc-t"><span class="sc-tag">جديد · فحص ذكي</span><h3>فاحص السيرة الذاتية</h3><p>ارفع سيرتك واكتشف الأخطاء خلال ثواني</p>
       <div class="sc-ch"><span>ATS</span><span>الإنجازات</span><span>الإملاء</span></div></div>
     <span class="sc-go">‹</span>
+  </a>
+  <a class="b b-mk" href="#cvbuild">
+    <div class="mk-doc" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mk-pen">✏️</span></div>
+    <div class="mk-t"><h3>صانع السيرة الذاتية</h3><p>سيرة جاهزة لأنظمة ATS خلال دقائق</p></div>
+    <div class="mk-lg"><span>ع</span><span>EN</span></div>
   </a>
   <a class="b b-mag" href="#magazine" data-new="2026-11-30"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>9</b> أعداد</p></a>
 
@@ -874,6 +944,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </div>
   <label class="ck-drop" id="ckDrop"><input type="file" id="ckFile" accept="application/pdf,.pdf" hidden>
     <span class="ck-up">📄</span><b>اختر ملف السيرة (PDF)</b><small>🔒 الملف يُقرأ داخل جهازك فقط ولا يُرفع لأي مكان</small></label>
+  <a class="mk-cta" href="#cvbuild">ما عندك سيرة؟ اصنعها الآن ✍️</a>
   <div class="ck-busy" id="ckBusy" hidden><i></i><span>جاري قراءة السيرة…</span></div>
   <div id="ckRes" hidden>
     <div class="ck-score"><div class="ck-ring" id="ckRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="ckArc"/></svg><div><b id="ckNum">0</b><small>من 100</small></div></div>
@@ -884,6 +955,26 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </div>
 </main>
 </div>
+
+<div id="cvbView" class="view">
+<main class="hub">
+  <div class="jn-hero ck-hero">
+    <a href="#" class="jn-back">→ الرئيسية</a>
+    <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i>
+    <div class="jn-logo ck-ic">✍️</div>
+    <span class="jn-tag">متوافق مع أنظمة ATS</span>
+    <h2>صانع السيرة الذاتية</h2>
+    <p>اكتب سيرتك خطوة بخطوة بالعربي أو الإنجليزي وحمّلها PDF</p>
+    <div class="jn-bar"></div>
+  </div>
+  <div class="mk-lang" id="mkLang"><span>لغة السيرة</span><div><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div></div>
+  <div class="mk-steps" id="mkSteps"></div>
+  <div class="mk-card" id="mkBody"></div>
+  <div class="mk-nav"><button type="button" class="mk-prev" id="mkPrev">السابق</button><button type="button" class="mk-next" id="mkNext">التالي</button></div>
+  <p class="hint">🔒 بياناتك تنحفظ في جهازك فقط ولا تُرسل لأي مكان.</p>
+</main>
+</div>
+<div id="mkPrint" class="mk-print" aria-hidden="true"></div>
 
 <div id="platView" class="view">
 <div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>دليل المنصات الحكومية</b></div>
@@ -1359,6 +1450,7 @@ function route(){
   else if(h==="hrsys")v="hrsysView";
   else if(h==="join")v="joinView";
   else if(h==="cvcheck")v="cvchkView";
+  else if(h==="cvbuild")v="cvbView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1797,6 +1889,7 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
     $$("ckRes").hidden=false;const arc=$$("ckArc");arc.style.strokeDashoffset=327;requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=327-327*sc/100;document.querySelectorAll(".ck-bar u").forEach(u=>u.style.width=u.style.getPropertyValue("--w"))}));
     const t0=performance.now(),tick=t=>{const p=Math.min(1,(t-t0)/1100);$$("ckNum").textContent=Math.round(sc*p);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
     $$("ckRes").scrollIntoView({behavior:"smooth",block:"start"})}
+  window.CK={analyze,show};
   F.addEventListener("change",async()=>{const f=F.files[0];if(!f)return;$$("ckDrop").hidden=true;$$("ckRes").hidden=true;$$("ckBusy").hidden=false;
     try{if(f.size>15e6)throw new Error("big");const L=await lib();const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let text="";
       for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let last=null;tc.items.forEach(it=>{if(last!==null&&Math.abs(it.transform[5]-last)>2)text+="\n";text+=it.str+(it.hasEOL?"\n":" ");last=it.transform[5]})}
@@ -1805,6 +1898,70 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
   $$("ckAgain").addEventListener("click",()=>{$$("ckRes").hidden=true;$$("ckDrop").hidden=false;F.click()});
   window.__ckAnalyze=analyze})();
 
+(function(){const B=document.getElementById("mkBody");if(!B)return;const $$=id=>document.getElementById(id);
+  const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const KEY="hrq_cvmaker";const blank=()=>({lang:"ar",name:"",title:"",phone:"",email:"",city:"",li:"",sum:"",exp:[{r:"",o:"",c:"",f:"",t:"",cur:false,b:""}],edu:[{g:"",s:"",y:""}],cert:"",sk:[],skx:[],lg:""});
+  let D=blank();try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")D=Object.assign(blank(),s)}catch(_){}
+  let tm=0;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(_){}},300)};
+  const STEPS=["البيانات","النبذة","الخبرات","التعليم","المهارات","المعاينة"];let st=0;
+  const SK=[["نظام العمل السعودي","Saudi Labor Law"],["منصة قوى","Qiwa"],["منصة مدد","Mudad"],["التأمينات الاجتماعية","GOSI"],["منصة مقيم","Muqeem"],["التوطين ونطاقات","Saudization & Nitaqat"],["إدارة الرواتب","Payroll Management"],["التوظيف والاستقطاب","Recruitment & Talent Acquisition"],["علاقات الموظفين","Employee Relations"],["إدارة الأداء","Performance Management"],["التدريب والتطوير","Training & Development"],["السياسات والإجراءات","HR Policies & Procedures"],["التعويضات والمزايا","Compensation & Benefits"],["الامتثال والحوكمة","Compliance"],["Jisr","Jisr"],["Oracle HCM","Oracle HCM"],["SAP SuccessFactors","SAP SuccessFactors"],["Microsoft Excel","Microsoft Excel"],["التواصل الفعال","Communication"],["حل المشكلات","Problem Solving"],["العمل الجماعي","Teamwork"],["إدارة الوقت","Time Management"]];
+  const VB={ar:["قدت","طوّرت","خفّضت","رفعت","أنجزت","نفّذت","أدرت","حسّنت","أطلقت","درّبت","أتمتت"],en:["Led","Developed","Reduced","Increased","Achieved","Implemented","Managed","Improved","Launched","Trained","Automated"]};
+  const MO={ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
+  const HD={ar:{s:"نبذة مختصرة",e:"الخبرات العملية",d:"التعليم",t:"الشهادات والدورات",k:"المهارات",g:"اللغات",now:"حتى الآن"},en:{s:"Professional Summary",e:"Work Experience",d:"Education",t:"Certifications",k:"Skills",g:"Languages",now:"Present"}};
+  const PH={ar:{name:"مثال: سارة محمد العتيبي",title:"مثال: أخصائي موارد بشرية",city:"مثال: بريدة، القصيم",r:"مثال: أخصائي موارد بشرية",o:"مثال: شركة ...",c:"مثال: الرياض",b:"اكتب كل إنجاز بسطر، مثال:\nخفّضت مدة التوظيف من 45 إلى 30 يومًا\nأدرت رواتب 350 موظفًا شهريًا بدون أخطاء",g:"مثال: بكالوريوس إدارة أعمال",s:"مثال: جامعة القصيم",cert:"كل شهادة بسطر، مثال:\nSHRM-CP — SHRM، 2024",lg:"كل لغة بسطر، مثال:\nالعربية — اللغة الأم\nالإنجليزية — جيد جدًا",skx:"مهارة أخرى…"},
+    en:{name:"e.g. Sarah Mohammed Alotaibi",title:"e.g. HR Specialist",city:"e.g. Buraydah, Qassim",r:"e.g. HR Specialist",o:"e.g. Company name",c:"e.g. Riyadh",b:"One achievement per line, e.g.\nReduced time-to-hire from 45 to 30 days\nManaged monthly payroll for 350 employees with zero errors",g:"e.g. Bachelor of Business Administration",s:"e.g. Qassim University",cert:"One per line, e.g.\nSHRM-CP — SHRM, 2024",lg:"One per line, e.g.\nArabic — Native\nEnglish — Very good",skx:"Another skill…"}};
+  const yrs=()=>{let m=null;D.exp.forEach(x=>{if(x.f&&(!m||x.f<m))m=x.f});if(!m)return 0;const a=new Date(m+"-01");return Math.max(1,Math.floor((Date.now()-a)/31557600000))};
+  const TPL={ar:[["أخصائي",n=>`أخصائي موارد بشرية بخبرة ${n} سنوات في التوظيف وشؤون الموظفين والرواتب، ملمّ بنظام العمل السعودي ومنصات قوى ومدد والتأمينات الاجتماعية. أسعى للمساهمة في رفع كفاءة العمليات وتحسين تجربة الموظف.`],["مشرف",n=>`مشرف موارد بشرية بخبرة ${n} سنوات في قيادة فرق التوظيف والرواتب وعلاقات الموظفين، وتطبيق السياسات بما يتوافق مع نظام العمل ومتطلبات التوطين. أركّز على تحسين الإجراءات ورفع مؤشرات الأداء.`],["مدير",n=>`مدير موارد بشرية بخبرة ${n} سنة في بناء استراتيجيات الموارد البشرية وإدارة المواهب والتعويضات والامتثال. قدت مشاريع تحول رقمي وتطوير هياكل تنظيمية، وأسعى لربط الموارد البشرية بأهداف المنشأة.`]],
+    en:[["Specialist",n=>`HR Specialist with ${n} years of experience in recruitment, employee affairs and payroll, well-versed in Saudi Labor Law and the Qiwa, Mudad and GOSI platforms. Seeking to improve operational efficiency and employee experience.`],["Supervisor",n=>`HR Supervisor with ${n} years of experience leading recruitment, payroll and employee relations teams, applying policies in line with Saudi Labor Law and Saudization requirements. Focused on process improvement and performance KPIs.`],["Manager",n=>`HR Manager with ${n} years of experience building HR strategy, talent management, compensation and compliance. Led digital transformation and organizational design projects, aligning HR with business goals.`]]};
+  const fm=v=>{if(!v)return"";const[y,m]=v.split("-");return MO[D.lang][(+m||1)-1]+" "+y};
+  const lines=s=>String(s||"").split(/\n+/).map(x=>x.replace(/^[\s•\-–*·]+/,"").trim()).filter(Boolean);
+  const F=(k,lab,type,ph,extra)=>`<label class="mk-f"><span>${lab}</span><input ${type?`type="${type}"`:""} dir="${type==="tel"||type==="email"||type==="url"?"ltr":"auto"}" data-k="${k}" value="${esc(D[k])}" placeholder="${esc(ph||"")}" ${extra||""}></label>`;
+  const AF=(a,i,f,lab,ph,type)=>`<label class="mk-f"><span>${lab}</span><input ${type?`type="${type}"`:""} dir="auto" data-a="${a}" data-i="${i}" data-f="${f}" value="${esc(D[a][i][f])}" placeholder="${esc(ph||"")}"></label>`;
+  function tip(x){const L=lines(x.b);if(!L.length)return"";const n=L.filter(l=>!/\d/.test(l.replace(/[٠-٩]/g,"0"))).length;return n?`<div class="mk-tip">💡 ${n} من ${L.length} إنجازات بدون أرقام — أضف نسبة أو عدد (مثل 30% أو 120 موظف) عشان تبرز.</div>`:`<div class="mk-tip g">✓ ممتاز، كل إنجازاتك فيها أرقام.</div>`}
+  function step(){const P=PH[D.lang];let h="";
+    if(st===0)h=`<h3>البيانات الأساسية</h3><p class="sub">لا تضف رقم الهوية أو العمر أو الحالة الاجتماعية أو صورة — أنظمة التوظيف ما تحتاجها.</p>${F("name","الاسم الكامل","",P.name)}${F("title","المسمى الوظيفي المستهدف","",P.title)}<div class="mk-2">${F("phone","الجوال","tel","05XXXXXXXX",'inputmode="tel"')}${F("city","المدينة","",P.city)}</div>${F("email","البريد الإلكتروني","email","name@email.com")}${F("li","رابط لينكدإن (اختياري)","url","linkedin.com/in/…")}`;
+    else if(st===1){const n=yrs()||3;h=`<h3>النبذة المختصرة</h3><p class="sub">2–4 أسطر تلخص خبرتك وتخصصك. اختر قالب وعدّله على كيفك:</p><div class="mk-chips">${TPL[D.lang].map((t,i)=>`<button type="button" data-tpl="${i}">${esc(t[0])}</button>`).join("")}</div><label class="mk-f"><span>النبذة</span><textarea dir="auto" data-k="sum" placeholder="${D.lang==="ar"?"اكتب نبذتك هنا…":"Write your summary…"}">${esc(D.sum)}</textarea></label><div class="mk-tip g" id="mkWc"></div>`}
+    else if(st===2)h=`<h3>الخبرات العملية</h3><p class="sub">ابدأ بالأحدث. اكتب كل إنجاز بسطر، وابدأه بفعل قوي ورقم يوضح الأثر.</p>`+D.exp.map((x,i)=>`<div class="mk-item"><h4>خبرة ${i+1}</h4>${D.exp.length>1?`<button type="button" class="mk-del" data-del="exp" data-i="${i}">حذف</button>`:""}${AF("exp",i,"r","المسمى",P.r)}<div class="mk-2">${AF("exp",i,"o","الجهة",P.o)}${AF("exp",i,"c","المدينة",P.c)}</div><div class="mk-2">${AF("exp",i,"f","من","","month")}${x.cur?`<label class="mk-f"><span>إلى</span><input disabled value="${HD[D.lang].now}"></label>`:AF("exp",i,"t","إلى","","month")}</div><label class="mk-chk"><input type="checkbox" data-cur="${i}" ${x.cur?"checked":""}> أعمل فيها حاليًا</label><div class="mk-chips vb">${VB[D.lang].map(v=>`<button type="button" data-vb="${i}">${v}</button>`).join("")}</div><label class="mk-f"><span>الإنجازات والمهام</span><textarea dir="auto" data-a="exp" data-i="${i}" data-f="b" placeholder="${esc(P.b)}">${esc(x.b)}</textarea></label><div id="mkTip${i}">${tip(x)}</div></div>`).join("")+`<button type="button" class="mk-add" data-add="exp">+ إضافة خبرة</button>`;
+    else if(st===3)h=`<h3>التعليم والشهادات</h3><p class="sub">اكتب المؤهل والجهة وسنة التخرج.</p>`+D.edu.map((x,i)=>`<div class="mk-item"><h4>مؤهل ${i+1}</h4>${D.edu.length>1?`<button type="button" class="mk-del" data-del="edu" data-i="${i}">حذف</button>`:""}${AF("edu",i,"g","المؤهل",P.g)}<div class="mk-2">${AF("edu",i,"s","الجامعة / الجهة",P.s)}${AF("edu",i,"y","سنة التخرج","2022")}</div></div>`).join("")+`<button type="button" class="mk-add" data-add="edu">+ إضافة مؤهل</button><label class="mk-f" style="margin-top:8px"><span>الشهادات والدورات (اختياري)</span><textarea dir="auto" data-k="cert" placeholder="${esc(P.cert)}">${esc(D.cert)}</textarea></label>`;
+    else if(st===4)h=`<h3>المهارات واللغات</h3><p class="sub">اختر 6–12 مهارة. الكلمات هذي هي اللي تبحث عنها أنظمة التوظيف.</p><div class="mk-chips" id="mkSk">${SK.map((s,i)=>`<button type="button" data-sk="${i}" class="${D.sk.includes(i)?"on":""}">${esc(s[D.lang==="ar"?0:1])}</button>`).join("")}${D.skx.map((s,i)=>`<button type="button" class="on" data-skx="${i}">${esc(s)} ✕</button>`).join("")}</div><div class="mk-row" style="margin-bottom:12px"><input class="mk-f" dir="auto" id="mkSkIn" placeholder="${esc(P.skx)}" style="font:inherit;font-size:14px;background:#F6F9FC;border:1px solid #E1E8F0;border-radius:12px;padding:10px 12px;margin:0"><button type="button" id="mkSkAdd">إضافة</button></div><div class="mk-tip g" id="mkSkN"></div><label class="mk-f"><span>اللغات</span><textarea dir="auto" data-k="lg" placeholder="${esc(P.lg)}" style="min-height:70px">${esc(D.lg)}</textarea></label>`;
+    else h=`<h3>المعاينة</h3><p class="sub">هذي سيرتك بقالب بسيط تقرأه أنظمة التوظيف. راجعها ثم حمّلها.</p><div class="mk-paper">${cv()}</div><div class="mk-act"><button type="button" class="mk-dl" id="mkDl">⬇️ تحميل PDF</button><p class="hint" style="text-align:center">من نافذة الطباعة اضغط زر المشاركة ثم «حفظ في الملفات».</p><button type="button" class="mk-ck" id="mkCk">🔍 افحص سيرتي الآن</button><a class="jn-go" href="https://docs.google.com/forms/d/e/1FAIpQLSc2BrqpWQVnxNkavJZphEGLqJ5ANGIOMhYWfqLPfLU2A9bjaQ/viewform" target="_blank" rel="noopener"><span>أضف سيرتك لبنك السير</span></a><button type="button" class="mk-clr" id="mkClr">مسح البيانات والبدء من جديد</button></div>`;
+    B.innerHTML=h;nav();if(st===1)wc();if(st===4)skn()}
+  function wc(){const n=String(D.sum).trim().split(/\s+/).filter(Boolean).length,e=$$("mkWc");if(!e)return;e.className="mk-tip"+(n>=25&&n<=90?" g":"");e.textContent=n?`${n} كلمة — ${n<25?"قصيرة، زِد تخصصك وأبرز أدواتك":n>90?"طويلة، اختصرها لـ 2–4 أسطر":"طول مناسب ✓"}`:"اختر قالب أو اكتب نبذتك"}
+  function skn(){const n=D.sk.length+D.skx.length,e=$$("mkSkN");if(!e)return;e.className="mk-tip"+(n>=6&&n<=14?" g":"");e.textContent=`${n} مهارة مختارة${n<6?" — أضف المزيد (6 على الأقل)":n>14?" — كثيرة، اختر الأهم":" ✓"}`}
+  function nav(){$$("mkSteps").innerHTML=STEPS.map((s,i)=>`<button type="button" data-st="${i}" class="${i===st?"on":i<st?"dn":""}"><b>${i<st?"✓":i+1}</b>${s}</button>`).join("");$$("mkPrev").hidden=st===0;$$("mkNext").hidden=st===STEPS.length-1;$$("mkNext").textContent=st===STEPS.length-2?"عرض السيرة ‹":"التالي ‹";$$("mkPrev").textContent="› السابق";
+    document.querySelectorAll("#mkLang button").forEach(b=>b.classList.toggle("on",b.dataset.l===D.lang))}
+  function cv(){const H=HD[D.lang],L=D.lang,dir=L==="ar"?"rtl":"ltr";const co=[D.city,D.phone&&`<span dir="ltr">${esc(D.phone)}</span>`,D.email&&`<span dir="ltr">${esc(D.email)}</span>`,D.li&&`<span dir="ltr">${esc(D.li)}</span>`].filter(Boolean).map(x=>x.startsWith("<span")?x:esc(x)).join(" | ");
+    const ex=D.exp.filter(x=>x.r||x.o||x.b),ed=D.edu.filter(x=>x.g||x.s),ce=lines(D.cert),lg=lines(D.lg),sk=[...D.sk.map(i=>SK[i]&&SK[i][L==="ar"?0:1]).filter(Boolean),...D.skx];
+    return `<div class="cv" dir="${dir}" lang="${L}"><h1>${esc(D.name||(L==="ar"?"اسمك الكامل":"Your Name"))}</h1>${D.title?`<div class="cv-ti">${esc(D.title)}</div>`:""}${co?`<div class="cv-co">${co}</div>`:""}`+
+      (D.sum.trim()?`<h2>${H.s}</h2><p>${esc(D.sum.trim())}</p>`:"")+
+      (ex.length?`<h2>${H.e}</h2>`+ex.map(x=>`<div class="cv-j"><b>${esc(x.r)}${x.o?` — <span class="cv-o">${esc(x.o)}</span>`:""}</b><span>${[fm(x.f),x.cur?H.now:fm(x.t)].filter(Boolean).join(" – ")}</span></div>${x.c?`<div style="color:#555;font-size:.95em">${esc(x.c)}</div>`:""}${lines(x.b).length?`<ul>${lines(x.b).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}`).join(""):"")+
+      (ed.length?`<h2>${H.d}</h2>`+ed.map(x=>`<div class="cv-j"><b>${esc(x.g)}${x.s?` — <span class="cv-o">${esc(x.s)}</span>`:""}</b><span>${esc(x.y)}</span></div>`).join(""):"")+
+      (ce.length?`<h2>${H.t}</h2><ul>${ce.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+
+      (sk.length?`<h2>${H.k}</h2><p>${sk.map(esc).join(" • ")}</p>`:"")+
+      (lg.length?`<h2>${H.g}</h2><p>${lg.map(esc).join(" • ")}</p>`:"")+`</div>`}
+  function txt(){const H=HD[D.lang],L=D.lang,o=[D.name,D.title,[D.city,D.phone,D.email,D.li].filter(Boolean).join(" | ")];
+    if(D.sum.trim())o.push(H.s,D.sum.trim());const ex=D.exp.filter(x=>x.r||x.o||x.b);if(ex.length){o.push(H.e);ex.forEach(x=>{o.push(`${x.r} — ${x.o} ${[fm(x.f),x.cur?H.now:fm(x.t)].filter(Boolean).join(" – ")}`);if(x.c)o.push(x.c);lines(x.b).forEach(l=>o.push("• "+l))})}
+    const ed=D.edu.filter(x=>x.g||x.s);if(ed.length){o.push(H.d);ed.forEach(x=>o.push(`${x.g} — ${x.s} ${x.y}`))}const ce=lines(D.cert);if(ce.length){o.push(H.t);ce.forEach(l=>o.push("• "+l))}
+    const sk=[...D.sk.map(i=>SK[i]&&SK[i][L==="ar"?0:1]).filter(Boolean),...D.skx];if(sk.length){o.push(H.k);sk.forEach(s=>o.push("• "+s))}const lg=lines(D.lg);if(lg.length){o.push(H.g);lg.forEach(l=>o.push("• "+l))}return o.join("\n")}
+  B.addEventListener("input",e=>{const t=e.target;if(t.dataset.k){D[t.dataset.k]=t.value;if(t.dataset.k==="sum")wc()}else if(t.dataset.a){const x=D[t.dataset.a][+t.dataset.i];x[t.dataset.f]=t.value;if(t.dataset.f==="b"){const z=$$("mkTip"+t.dataset.i);if(z)z.innerHTML=tip(x)}}save()});
+  B.addEventListener("change",e=>{const t=e.target;if(t.dataset.cur!==undefined){D.exp[+t.dataset.cur].cur=t.checked;save();step()}});
+  B.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+    if(t.dataset.tpl!==undefined){D.sum=TPL[D.lang][+t.dataset.tpl][1](yrs()||3);save();step();return}
+    if(t.dataset.vb!==undefined){const i=+t.dataset.vb,ta=B.querySelector(`textarea[data-a="exp"][data-i="${i}"]`),x=D.exp[i];x.b=(x.b&&!x.b.endsWith("\n")?x.b+"\n":x.b||"")+t.textContent+" ";if(ta){ta.value=x.b;ta.focus();ta.setSelectionRange(x.b.length,x.b.length)}const z=$$("mkTip"+i);if(z)z.innerHTML=tip(x);save();return}
+    if(t.dataset.add){D[t.dataset.add].push(t.dataset.add==="exp"?{r:"",o:"",c:"",f:"",t:"",cur:false,b:""}:{g:"",s:"",y:""});save();step();return}
+    if(t.dataset.del){D[t.dataset.del].splice(+t.dataset.i,1);save();step();return}
+    if(t.dataset.sk!==undefined){const i=+t.dataset.sk,k=D.sk.indexOf(i);k<0?D.sk.push(i):D.sk.splice(k,1);t.classList.toggle("on");save();skn();return}
+    if(t.dataset.skx!==undefined){D.skx.splice(+t.dataset.skx,1);save();step();return}
+    if(t.id==="mkSkAdd"){const v=$$("mkSkIn").value.trim();if(v&&!D.skx.includes(v)){D.skx.push(v);save();step()}return}
+    if(t.id==="mkDl"){const p=$$("mkPrint");p.innerHTML=cv();const ot=document.title;document.title=(D.name||"CV").replace(/[\\/:*?"<>|]/g,"")+(D.lang==="ar"?" - السيرة الذاتية":" - CV");setTimeout(()=>{window.print();setTimeout(()=>{document.title=ot},1500)},50);return}
+    if(t.id==="mkCk"){if(!window.CK)return;const r=window.CK.analyze(txt(),1,0);location.hash="cvcheck";setTimeout(()=>{$$("ckDrop").hidden=true;window.CK.show(r,D.lang==="ar"?"سيرتك من الصانع":"Your CV")},60);return}
+    if(t.id==="mkClr"){if(confirm("تبي تمسح كل البيانات؟")){D=blank();try{localStorage.removeItem(KEY)}catch(_){}st=0;step()}return}});
+  B.addEventListener("keydown",e=>{if(e.target.id==="mkSkIn"&&e.key==="Enter"){e.preventDefault();$$("mkSkAdd").click()}});
+  $$("mkSteps").addEventListener("click",e=>{const t=e.target.closest("button");if(t){st=+t.dataset.st;step();scrollTo({top:$$("mkLang").offsetTop-10,behavior:"smooth"})}});
+  $$("mkPrev").addEventListener("click",()=>{if(st>0){st--;step();scrollTo({top:$$("mkLang").offsetTop-10,behavior:"smooth"})}});
+  $$("mkNext").addEventListener("click",()=>{if(st<STEPS.length-1){st++;step();scrollTo({top:$$("mkLang").offsetTop-10,behavior:"smooth"})}});
+  $$("mkLang").addEventListener("click",e=>{const t=e.target.closest("button[data-l]");if(!t||t.dataset.l===D.lang)return;D.lang=t.dataset.l;save();step()});
+  step()})();
 route();
 
 </script>
