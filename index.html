@@ -722,6 +722,17 @@ footer{background:transparent}
 .cvx-i b{display:block;font-size:12.5px;font-weight:800;white-space:nowrap}.cvx-i small{display:block;font-size:10.5px;color:#83898F;white-space:nowrap}
 .cvs .cvx{margin:2px 0 12px}.cvs .cvx-i{background:#F7F9FC}
 .cvs .jn-go{margin:0}
+.b-jobs{background:#20324C!important}
+.jb-top{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}.jb-top p{margin:0;font-size:13px;color:#4A5563;line-height:1.8}.jb-add{text-align:center;border-radius:14px;padding:10px;text-decoration:none!important;color:#fff!important}
+.jb-f{display:flex;gap:8px;margin-bottom:10px}.jb-f input,.jb-f select{font:inherit;font-size:13px;border:1px solid #D5DEE8;border-radius:12px;padding:9px 12px;background:#fff;color:#20324C}.jb-f input{flex:1;min-width:0}
+.jb{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.jb h3{margin:0;font-size:16px;color:#20324C}.jb .co{font-size:13px;color:#5B6B80;margin-top:2px}
+.jb .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jb .tg span{background:#EAF1F8;color:#35547D;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.jb .tg span.sal{background:#E6F4EC;color:#2E7D5B}.jb .tg span.demo{background:#FBF3E2;color:#9A6A12}
+.jb details{margin-top:8px}.jb summary{cursor:pointer;font-size:12.5px;color:#5B91BD;font-weight:700}.jb details p{margin:6px 0;font-size:13px;color:#4A5563;line-height:1.8}.jb details ul{margin:0;padding-inline-start:18px;font-size:13px;color:#4A5563;line-height:1.8}
+.jb .ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}.jb .ft small{font-size:11.5px;color:#83898F}.jb .ft a{background:#20324C;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800}
+.jb-rules{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-top:6px;font-size:12.5px;color:#4A5563;line-height:1.9}.jb-rules b{color:#20324C;font-size:13.5px}.jb-rules ul{margin:4px 0;padding-inline-start:18px}.jb-rules small{color:#83898F}
+.jb-empty{text-align:center;color:#83898F;font-size:13px;padding:30px 0}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -786,6 +797,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="jt-t"><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
     <span class="jt-btn">انضم الآن <b>‹</b></span>
   </a>
+  <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
 
   <section class="b b-calc">
@@ -872,6 +884,17 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <script type="application/json" id="tpldata">[{"id": "salary-letter", "t": "خطاب تعريف بالراتب", "c": "خطابات"}, {"id": "experience", "t": "شهادة خبرة", "c": "خطابات"}, {"id": "offer", "t": "عرض وظيفي", "c": "التوظيف"}, {"id": "joining", "t": "نموذج مباشرة عمل", "c": "التوظيف"}, {"id": "leave-request", "t": "نموذج طلب إجازة", "c": "الإجازات"}, {"id": "return-leave", "t": "نموذج مباشرة بعد إجازة", "c": "الإجازات"}, {"id": "attention", "t": "لفت نظر", "c": "الانضباط"}, {"id": "warning", "t": "إنذار كتابي", "c": "الانضباط"}, {"id": "investigation-call", "t": "استدعاء للتحقيق", "c": "الانضباط"}, {"id": "investigation-record", "t": "محضر تحقيق إداري", "c": "الانضباط"}, {"id": "resignation", "t": "نموذج استقالة", "c": "إنهاء الخدمة"}, {"id": "clearance", "t": "نموذج إخلاء طرف", "c": "إنهاء الخدمة"}]</script>
   <div id="tplList" class="declist tpl-g"></div>
   <p class="hint">نماذج استرشادية قابلة للتعديل. حمّل نسخة Word وعدّلها بشعار منشأتك وبياناتها، وراجعها مع لائحة تنظيم العمل المعتمدة في منشأتك.</p>
+</main>
+</div>
+
+<div id="jobsView" class="view">
+<div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>الفرص الوظيفية</b></div>
+<main class="hub">
+  <script type="application/json" id="jobdata">[{"id": "6:36:15 م 2026/12/03", "t": "أخصائي تطبيقات التوصيل", "co": "شركة ريفي للتصنيع", "sector": "خاص", "city": "بريدة", "loc": "المليداء", "type": "دوام كامل", "n": "1", "edu": "بكالوريوس", "major": "التسويق", "exp": "سنتين", "gender": "أنثى", "sal": "5,500", "close": "2026-12-20", "desc": "إدارة وتشغيل حسابات الشركة على مختلف منصات التوصيل، ومتابعة المنتجات والأسعار والعروض الترويجية، والعمل على تحسين ظهور المنتجات وأدائها داخل التطبيقات. كما يتولى متابعة وتحليل المبيعات ومؤشرات الأداء، والتنسيق مع مسؤولي المنصات لإدارة الحملات والعروض، وتطوير فرص البيع بما يسهم في زيادة المبيعات والإيرادات عبر قنوات التوصيل الرقمية.", "skills": "إدارة وتشغيل تطبيقات التوصيل.\nإدارة الحملات والعروض الترويجية.\nتحليل المبيعات ومؤشرات الأداء.\nإدارة المنتجات والأسعار داخل التطبيقات.\nالتفاوض والتواصل مع منصات التوصيل.\nتحليل المنافسين والسوق.\nإعداد التقارير ومتابعة النتائج.\nمهارات حل المشكلات والمتابعة والتنظيم.", "apply": "", "posted": "2026-12-03"}, {"id": "6:37:14 م 2026/12/03", "t": "محاسب مبيعات عملاء", "co": "شركة ريفي للتصنيع", "sector": "خاص", "city": "بريدة", "loc": "المليداء", "type": "دوام كامل", "n": "1", "edu": "بكالوريوس", "major": "محاسبة", "exp": "2 - 3 سنوات", "gender": "ذكر", "sal": "6,000", "close": "2026-12-20", "desc": "متابعة وإدارة الحسابات المالية للعملاء، ومراجعة الفواتير والمبيعات والتحصيلات، والتأكد من صحة الأرصدة ومطابقتها مع السجلات المحاسبية. كما يتولى متابعة حسابات العملاء ومصادقاتهم، ومراجعة المديونيات والتحصيلات النقدية والإلكترونية، ومعالجة الفروقات المحاسبية، وإعداد التقارير الدورية لضمان دقة العمليات المالية وسلامة الحسابات.", "skills": "الإلمام بالمبادئ المحاسبية ومعرفة المدين والدائن.\nإعداد وتسجيل القيود اليومية والترحيل المحاسبي.\nإدارة حسابات العملاء والذمم المدينة والدائنة.\nمطابقة أرصدة العملاء ومتابعة المديونيات والتحصيلات.\nمطابقة المبيعات والفواتير والإيداعات البنكية.\nإعداد التسويات البنكية والمطابقات المالية.\nاكتشاف الفروقات المحاسبية ومعالجتها.\nإعداد التقارير المالية وتحليل الحسابات.", "apply": "", "posted": "2026-12-03"}]</script>
+  <div class="jb-top"><p>فرص وظيفية في المنطقة، تُنشر بعد مراجعة واعتماد إدارة التمكين والتوظيف.</p><a class="btn jb-add" id="jbAdd" href="https://docs.google.com/forms/d/1oM256BIuqyH5qvF0yKHvDIdio0fiETfc4fYQ_O3gHUk/viewform" target="_blank" rel="noopener">+ أضف فرصة وظيفية</a></div>
+  <div class="jb-f"><input id="jbQ" type="search" placeholder="ابحث بالمسمى أو الشركة"><select id="jbCity"><option value="">كل المدن</option></select></div>
+  <div id="jbList"></div>
+  <div class="jb-rules"><b>📌 ضوابط النشر</b><ul><li>التأكد من صحة الفرصة ومصداقيتها قبل إرسالها.</li><li>إرفاق رابط التقديم المباشر أو وسيلة التواصل الرسمية.</li><li>إبلاغ إدارة التمكين والتوظيف فور إغلاق الشاغر.</li><li>التعاون مع الإدارة في متابعة الترشيحات ونتائجها.</li></ul><small>✒️ إدارة التمكين والتوظيف</small></div>
 </main>
 </div>
 
@@ -1384,6 +1407,7 @@ function route(){
   else if(h==="platforms")v="platView";
   else if(h==="join")v="joinView";
   else if(h==="cvcheck")v="cvchkView";
+  else if(h==="jobs")v="jobsView";
   else if(h==="cvbuild")v="cvbView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1854,6 +1878,20 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
 (function(){const o=document.getElementById("addOpen"),sh=document.getElementById("addSheet");if(!o||!sh)return;
   o.addEventListener("click",e=>{e.preventDefault();sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
   window.addEventListener("hashchange",()=>{sh.hidden=true})})();
+(function(){if(!$("jbList"))return;const today=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+  const J=JSON.parse(document.getElementById("jobdata").textContent).filter(j=>!j.close||j.close>=today).sort((a,b)=>b.posted.localeCompare(a.posted));
+  const e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ago=d=>{const n=Math.round((Date.parse(today)-Date.parse(d))/864e5);return n<=0?"اليوم":n===1?"أمس":"منذ "+n+" أيام"};
+  [...new Set(J.map(j=>j.city))].forEach(c=>$("jbCity").insertAdjacentHTML("beforeend",`<option>${e(c)}</option>`));
+  const draw=()=>{const q=$("jbQ").value.trim(),c=$("jbCity").value;const L=J.filter(j=>(!c||j.city===c)&&(!q||(j.t+" "+j.co).includes(q)));
+    $("jbList").innerHTML=L.length?L.map(j=>{const url=/^https?:\/\/\S+\.\S+/.test(j.apply||"")?j.apply:"",ask="https://wa.me/966552655676?text="+encodeURIComponent("استفسار عن فرصة: "+j.t+" — "+j.co);
+      const info=[["المؤهل",j.edu],["التخصص",j.major],["الخبرة",j.exp],["الجنس",j.gender],["عدد الشواغر",j.n],["مقر العمل",j.loc],["القطاع",j.sector]].filter(x=>x[1]&&x[1]!=="غير محدد");
+      return `<div class="jb"><h3>${e(j.t)}</h3><div class="co">${e(j.co)}</div>
+      <div class="tg"><span>📍 ${e(j.city)}</span>${j.type?`<span>${e(j.type)}</span>`:""}${j.exp&&j.exp!=="غير محدد"?`<span>${e(j.exp)}</span>`:""}${j.sal?`<span class="sal">${e(j.sal)} ريال</span>`:""}${j.demo?`<span class="demo">مثال للتجربة</span>`:""}</div>
+      <details><summary>التفاصيل والمتطلبات</summary>${info.length?`<ul>${info.map(x=>`<li><b>${x[0]}:</b> ${e(x[1])}</li>`).join("")}</ul>`:""}${j.desc?`<p><b>المهام:</b> ${e(j.desc)}</p>`:""}${j.skills?`<p><b>المهارات:</b> ${e(j.skills)}</p>`:""}</details>
+      <div class="ft"><small>${ago(j.posted)}${j.close?` · آخر موعد ${e(j.close)}`:""}</small>${url?`<a href="${e(url)}" target="_blank" rel="noopener">قدّم الآن</a>`:`<a href="${ask}" target="_blank" rel="noopener">استفسر عن الفرصة</a>`}</div></div>`}).join(""):`<div class="jb-empty">لا توجد فرص مطابقة حاليًا</div>`};
+  $("jbQ").addEventListener("input",draw);$("jbCity").addEventListener("change",draw);
+  draw()})();
 route();
 
 </script>
