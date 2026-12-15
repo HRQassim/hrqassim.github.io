@@ -2037,10 +2037,10 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
     $$("ckRes").scrollIntoView({behavior:"smooth",block:"start"})}
   window.CK={analyze,show};
   F.addEventListener("change",async()=>{const f=F.files[0];if(!f)return;$$("ckDrop").hidden=true;$$("ckRes").hidden=true;$$("ckBusy").hidden=false;
-    try{if(f.size>15e6)throw new Error("big");const L=await lib();const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let text="";
+    try{if(f.size>15e6)throw new Error("big");const buf=new Uint8Array(await f.arrayBuffer());const head=new TextDecoder("latin1").decode(buf.slice(0,1024));if(!head.includes("%PDF"))throw new Error("notpdf");const L=await lib();const doc=await L.getDocument({data:buf,isEvalSupported:false}).promise;let text="";
       for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let last=null;tc.items.forEach(it=>{if(last!==null&&Math.abs(it.transform[5]-last)>2)text+="\n";text+=it.str+(it.hasEOL?"\n":" ");last=it.transform[5]})}
       let imgs=0;try{const op=await (await doc.getPage(1)).getOperatorList();imgs=op.fnArray.filter(f=>f===L.OPS.paintImageXObject||f===L.OPS.paintInlineImageXObject).length}catch(_){}const r=analyze(text,doc.numPages,imgs);$$("ckBusy").hidden=true;show(r,f.name)}
-    catch(e){$$("ckBusy").hidden=true;$$("ckDrop").hidden=false;alert(e.message==="big"?"الملف كبير جدًا، الحد 15 ميجا":"تعذّر قراءة الملف. تأكد أنه PDF سليم وغير محمي بكلمة مرور.")}finally{F.value=""}});
+    catch(e){$$("ckBusy").hidden=true;$$("ckDrop").hidden=false;const nm=(e&&e.name)||"";alert(e.message==="big"?"الملف كبير جدًا، الحد 15 ميجا":e.message==="notpdf"?"الملف المختار مو PDF (يمكن ملف Word أو صورة). احفظ السيرة بصيغة PDF وارفعها من جديد.":nm==="PasswordException"?"الملف محمي بكلمة مرور. احفظ نسخة بدون كلمة مرور وارفعها.":"تعذّر قراءة الملف. تأكد أنه PDF سليم.\n(رمز الخطأ: "+(nm||"Error")+" — "+String((e&&e.message)||"").slice(0,80)+")")}finally{F.value=""}});
   $$("ckAgain").addEventListener("click",()=>{$$("ckRes").hidden=true;$$("ckDrop").hidden=false;F.click()});
   window.__ckAnalyze=analyze})();
 
