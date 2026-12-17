@@ -526,6 +526,8 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .jb-top{background:#FBFCFE;border-radius:22px;padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}.jb-top p{margin:0;font-size:13px;color:#4A5563;line-height:1.8}.jb-add{text-align:center;border-radius:14px;padding:10px;text-decoration:none!important;color:#fff!important}
 .jb-f{display:flex;gap:8px;margin-bottom:10px}.jb-f input,.jb-f select{font:inherit;font-size:13px;border:1px solid #D5DEE8;border-radius:12px;padding:9px 12px;background:#fff;color:#20324C}.jb-f input{flex:1;min-width:0}
 .jb{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(32,50,76,.05)}
+.jb{position:relative}.jb h3{padding-left:38px}.jb-sh{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:0;background:#EEF3F8;color:#35547D;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.jb-sh svg{width:16px;height:16px}.jb-sh:active{transform:scale(.92)}
+.jb.flash{animation:jbFlash 2.2s ease}@keyframes jbFlash{0%,40%{box-shadow:0 0 0 3px #5B91BD}100%{box-shadow:0 4px 16px rgba(32,50,76,.05)}}
 .jb h3{margin:0;font-size:16px;color:#20324C}.jb .co{font-size:13px;color:#5B6B80;margin-top:2px}
 .jb .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.jb .tg span{background:#EAF1F8;color:#35547D;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
 .jb .tg span.sal{background:#E6F4EC;color:#2E7D5B}.jb .tg span.demo{background:#FBF3E2;color:#9A6A12}
@@ -1581,7 +1583,7 @@ function route(){
   else if(h==="insurance")v="insView";
   else if(h==="templates")v="tplView";
   else if(h==="platforms")v="platView";
-  else if(h==="jobs")v="jobsView";
+  else if(h==="jobs"||h.startsWith("job-"))v="jobsView";
   else if(h==="hrsys")v="hrsysView";
   else if(h==="join")v="joinView";
   else if(h==="cvcheck")v="cvchkView";
@@ -1594,6 +1596,7 @@ function route(){
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v));
   if(v==="bankView"&&CATS.some(c=>c.id===h)&&state.cat!==h){state.cat=h;state.page=1;render()}
   scrollTo(0,0);
+  if(h.startsWith("job-")&&window.jobFocus)setTimeout(()=>jobFocus(h.slice(4)),350);
 }
 window.addEventListener("hashchange",route);
 function calcOT(){
@@ -1879,6 +1882,7 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
     $("slRes").innerHTML=`<table class="sl-t"><tr><td>الراتب الأساسي</td><td>${f(B)}</td></tr><tr><td>بدل السكن</td><td>${f(H)}</td></tr><tr><td>بدل النقل</td><td>${f(Tr)}</td></tr>${o?`<tr><td>بدلات أخرى</td><td>${f(o)}</td></tr>`:""}<tr class="tot"><td>الإجمالي</td><td>${f(T)}</td></tr></table>
     <div class="sl-h">التأمينات الاجتماعية (على ${f(base)})</div><table class="sl-t"><tr><td>استقطاع الموظف${sa?` (${ann+0.75}%)`:""}</td><td>${f(empD)}</td></tr><tr class="tot"><td>صافي الراتب للموظف</td><td>${f(T-empD)}</td></tr><tr><td>اشتراك صاحب العمل (${sa?ann+2.75:2}%)</td><td>${f(erC)}</td></tr><tr class="tot"><td>التكلفة الشهرية على المنشأة</td><td>${f(T+erC)}</td></tr></table>`};
   ["slTotal","slH","slT","slO","slNat","slSys"].forEach(i=>{$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});calc()})();
+function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 (function(){if(!$("jbList"))return;const today=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
   const J=JSON.parse(document.getElementById("jobdata").textContent).filter(j=>!j.close||j.close>=today).sort((a,b)=>b.posted.localeCompare(a.posted));
   const e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1887,11 +1891,17 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
   const draw=()=>{const q=$("jbQ").value.trim(),c=$("jbCity").value;const L=J.filter(j=>(!c||j.city===c)&&(!q||(j.t+" "+j.co).includes(q)));
     $("jbList").innerHTML=L.length?L.map(j=>{const url=/^https?:\/\/\S+\.\S+/.test(j.apply||"")?j.apply:"",msg="السلام عليكم، بخصوص وظيفة: "+j.t+" — "+j.co+" (من موقع مجتمع محترفي الموارد البشرية)",wa=/^9665\d{8}$/.test(j.wa||"")?"https://wa.me/"+j.wa+"?text="+encodeURIComponent(msg):"",em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(j.em||"")?"mailto:"+j.em+"?subject="+encodeURIComponent("التقديم على وظيفة: "+j.t)+"&body="+encodeURIComponent(msg+"\n\nمرفق سيرتي الذاتية."):"";
       const info=[["المؤهل",j.edu],["التخصص",j.major],["الخبرة",j.exp],["الجنس",j.gender],["عدد الشواغر",j.n],["مقر العمل",j.loc],["القطاع",j.sector]].filter(x=>x[1]&&x[1]!=="غير محدد");
-      return `<div class="jb"><h3>${e(j.t)}</h3><div class="co">${e(j.co)}</div>
+      return `<div class="jb" data-j="${jid(j)}"><button class="jb-sh" type="button" aria-label="مشاركة الوظيفة" data-j="${jid(j)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><h3>${e(j.t)}</h3><div class="co">${e(j.co)}</div>
       <div class="tg"><span>📍 ${e(j.city)}</span>${j.type?`<span>${e(j.type)}</span>`:""}${j.exp&&j.exp!=="غير محدد"?`<span>${e(j.exp)}</span>`:""}${j.sal?`<span class="sal">${e(j.sal)} ريال</span>`:""}${j.demo?`<span class="demo">مثال للتجربة</span>`:""}</div>
       <details><summary>التفاصيل والمتطلبات</summary>${info.length?`<ul>${info.map(x=>`<li><b>${x[0]}:</b> ${e(x[1])}</li>`).join("")}</ul>`:""}${j.desc?`<p><b>المهام:</b> ${e(j.desc)}</p>`:""}${j.skills?`<p><b>المهارات:</b> ${e(j.skills)}</p>`:""}</details>
       <div class="ft"><small>${ago(j.posted)}${j.close?` · آخر موعد ${e(j.close)}`:""}</small><span class="jb-ct">${url?`<a href="${e(url)}" target="_blank" rel="noopener">قدّم الآن</a>`:""}${wa?`<a class="wa" href="${e(wa)}" target="_blank" rel="noopener">💬 واتساب</a>`:""}${em?`<a class="em" href="${e(em)}">✉️ إيميل</a>`:""}</span></div></div>`}).join(""):`<div class="jb-empty">لا توجد فرص مطابقة حاليًا</div>`};
   $("jbQ").addEventListener("input",draw);$("jbCity").addEventListener("change",draw);
+  $("jbList").addEventListener("click",async ev=>{const b=ev.target.closest(".jb-sh");if(!b)return;const j=J.find(x=>jid(x)===b.dataset.j);if(!j)return;
+    const url=location.origin+location.pathname+"#job-"+jid(j),text="فرصة وظيفية: "+j.t+" — "+j.co+(j.city?" ("+j.city+")":"");
+    try{if(navigator.share){await navigator.share({title:j.t,text,url});return}}catch(err){if(err&&err.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(text+"\n"+url);toast("تم نسخ رابط الوظيفة ✓")}catch(_){prompt("انسخ رابط الوظيفة:",url)}});
+  window.jobFocus=id=>{$("jbQ").value="";$("jbCity").value="";draw();const c=document.querySelector('.jb[data-j="'+id+'"]');
+    if(!c){toast("هذي الوظيفة انتهى موعدها أو تم إغلاقها");return}c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")};
   draw()})();
 (function(){if(!$("ctList"))return;const D=JSON.parse($("certdata").textContent),e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const C=[["","الكل"],["hr","الموارد البشرية"],["fin","المالية والمحاسبة"],["pm","إدارة المشاريع"],["scm","سلاسل الإمداد"],["qhse","الجودة والسلامة"],["it","التقنية"]];let cat="";
