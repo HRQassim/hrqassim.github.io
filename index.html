@@ -2041,7 +2041,8 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
     const sh=$("wkShare");if(sh)sh.onclick=async()=>{const url=location.origin+location.pathname+"#week",text="سؤال الأسبوع من مجتمع محترفي الموارد البشرية:\n"+cur.q+"\nجاوب هنا 👇";
       try{if(navigator.share){await navigator.share({title:"سؤال الأسبوع",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
       try{await navigator.clipboard.writeText(text+"\n"+url);toast("تم نسخ رابط السؤال ✓")}catch(_){prompt("انسخ الرابط:",url)}}}
-  $("wkCard").addEventListener("click",ev=>{const b=ev.target.closest(".wk-o");if(!b||b.disabled)return;sv(b.dataset.i);draw(b.dataset.i)});
+  $("wkCard").addEventListener("click",ev=>{const b=ev.target.closest(".wk-o");if(!b||b.disabled)return;sv(b.dataset.i);draw(b.dataset.i);
+    try{if(typeof gtag==="function"&&!location.pathname.startsWith("/test/"))gtag("event",+b.dataset.i===cur.c?"wk_correct":"wk_wrong",{week:cur.d})}catch(_){}});
   draw(ld());
   const old=live.slice(1);if(old.length){$("wkArcBox").hidden=false;$("wkArc").innerHTML=old.map(w=>`<div class="wk-ai"><b>${x(w.q)}</b><span>✅ ${x(w.o[w.c])} — ${x(w.art)}</span></div>`).join("")}
 })();
