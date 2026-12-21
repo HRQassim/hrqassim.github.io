@@ -786,6 +786,29 @@ footer{background:transparent}
 .dl-st{position:relative;align-self:flex-start;font-size:11.5px;font-weight:800;color:#0B4F4B;background:#E9C46A;border-radius:8px;padding:3px 9px}.dl-st.s{display:block;text-align:center;background:#FFF6E0;color:#7A5A00;margin:6px 0 4px}
 .dl-ft{display:block;text-align:center;font-size:10.5px;color:#8A9896;margin-top:12px}
 .tpl-req{display:block;margin:14px auto 6px;max-width:520px;text-align:center;background:#20324C;color:#fff;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;text-decoration:none}
+
+/* weekly question */
+.b-wk{grid-column:1/-1;position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:row!important;align-items:center;gap:14px!important;padding:14px 16px!important;min-height:84px;text-decoration:none;color:#fff!important;background:linear-gradient(125deg,#35547D 0%,#4A77A3 60%,#5B91BD 100%)!important;box-shadow:0 10px 26px rgba(53,84,125,.25)}
+.wk-q{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;animation:wkp 2.6s ease-in-out infinite}
+@keyframes wkp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.wk-t{flex:1;min-width:0}.wk-tg{display:inline-block;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 9px;margin-bottom:4px}
+.b-wk h3{margin:0;font-size:15px!important;color:#fff!important;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b-wk p{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.8)!important}
+.wk-go{flex:none;font-size:13px;font-weight:800;background:#fff;color:#35547D;border-radius:999px;padding:7px 13px}
+.wk-card{background:#fff;border-radius:22px;padding:20px 18px;margin:16px 0;box-shadow:0 6px 22px rgba(32,50,76,.07)}
+.wk-card h3{margin:0 0 14px;font-size:18px;line-height:1.7;color:#20324C}
+.wk-o{display:block;width:100%;text-align:right;font:inherit;font-size:15px;font-weight:700;color:#20324C;background:#EEF3F8;border:2px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.wk-o:active{transform:scale(.99)}.wk-o.ok{background:#E3F4E8;border-color:#2E9E5B;color:#1E6B3D}.wk-o.no{background:#FBEAEA;border-color:#D24B4B;color:#9B2C2C}
+.wk-o:disabled{cursor:default}.wk-o.dim{opacity:.55}
+.wk-res{margin-top:12px;border-radius:16px;background:#F5F8FC;padding:14px 16px;line-height:1.9;font-size:14.5px;color:#20324C}
+.wk-res b.v{font-size:16px}.wk-ref{margin-top:8px;font-size:13px;color:#5B6B80}.wk-ref a{color:#35547D;font-weight:700}
+.wk-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wk-act a,.wk-act button{flex:1;min-width:130px;text-align:center;font:inherit;font-size:13.5px;font-weight:800;border-radius:12px;padding:10px;border:0;cursor:pointer;text-decoration:none}
+.wk-sh{background:#20324C;color:#fff}.wk-tl{background:#EEF3F8;color:#35547D}
+.wk-next{margin-top:10px;text-align:center;font-size:12.5px;color:#83898F}
+.wk-arc{background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px}.wk-arc summary{font-weight:800;color:#35547D;cursor:pointer}
+.wk-ai{border-top:1px solid #E7ECF2;padding:10px 0}.wk-ai b{display:block;color:#20324C}.wk-ai span{font-size:13.5px;color:#4A5A70}
+.wk-ask{display:block;text-align:center;background:#EEF3F8;color:#35547D;font-weight:800;border-radius:14px;padding:12px;text-decoration:none;font-size:14px}
+@media (min-width:760px){.bento>.b-wk{grid-column:1/5!important;grid-row:11!important}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -835,6 +858,11 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="mk-doc" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mk-pen">✏️</span></div>
     <div class="mk-t"><h3>صانع السيرة الذاتية</h3><p>سيرة جاهزة لأنظمة ATS خلال دقائق</p></div>
     <div class="mk-lg"><span>ع</span><span>EN</span></div>
+  </a>
+  <a class="b b-wk" href="#week">
+    <span class="wk-q" aria-hidden="true">؟</span>
+    <div class="wk-t"><span class="wk-tg">سؤال الأسبوع · يتجدد كل أحد</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p></div>
+    <span class="wk-go">جاوب ‹</span>
   </a>
   <a class="b b-mag" href="#magazine" data-new="2026-12-15"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>10</b> أعداد</p></a>
 
@@ -946,6 +974,23 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 </main>
 </div>
 
+<div id="weekView" class="view">
+<main class="hub">
+  <div class="jn-hero">
+    <a href="#" class="jn-back">→ الرئيسية</a>
+    <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i>
+    <div class="jn-logo">❓</div>
+    <span class="jn-tag" id="wkWhen">سؤال الأسبوع</span>
+    <h2>سؤال الأسبوع</h2>
+    <p>سؤال من نظام العمل كل أسبوع، جاوب وشوف الجواب مع رقم المادة ومصدرها الرسمي</p>
+    <div class="jn-bar"></div>
+  </div>
+  <div class="wk-card" id="wkCard"></div>
+  <details class="wk-arc" id="wkArcBox" hidden><summary>الأسئلة السابقة</summary><div id="wkArc"></div></details>
+  <a class="wk-ask" href="https://wa.me/966552655676?text=%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%3A%20" target="_blank" rel="noopener">💬 عندك سؤال تبيه ينزل الأسبوع الجاي؟ أرسله لنا</a>
+</main>
+</div>
+<script type="application/json" id="wkdata">[{"d": "2026-12-20", "q": "قدّم موظف استقالته وما رديت عليها. متى تعتبر مقبولة نظامًا؟", "o": ["بعد 15 يوم", "بعد 30 يوم", "بعد 60 يوم", "ما تُقبل إلا بموافقة مكتوبة"], "c": 1, "a": "تعتبر الاستقالة مقبولة إذا مضى 30 يومًا من تقديمها بدون رد من صاحب العمل. ويجوز تأجيل القبول حتى 60 يومًا إذا اقتضت مصلحة العمل، بشرط يكون التأجيل مكتوب ومسبب قبل انتهاء الثلاثين يوم.", "art": "المادة 79 مكرر", "s": "amd"}, {"d": "2026-12-27", "q": "كيف ينحسب أجر ساعة العمل الإضافي؟", "o": ["أجر الساعة فقط", "أجر الساعة + 25% من الأجر الأساسي", "أجر الساعة + 50% من الأجر الأساسي", "ضعف أجر الساعة"], "c": 2, "a": "يُدفع للعامل عن الساعة الإضافية أجر الساعة مضافًا إليه 50% من أجره الأساسي. ويجوز بموافقة العامل احتساب يوم إجازة تعويضية مدفوعة بدل الأجر الإضافي.", "art": "المادة 107", "s": "amd", "tool": ["حاسبة العمل الإضافي", "overtime"]}, {"d": "2027-01-03", "q": "كم الحد الأقصى لفترة التجربة؟", "o": ["90 يوم", "120 يوم", "180 يوم", "سنة كاملة"], "c": 2, "a": "الحد الأقصى لفترة التجربة 180 يومًا، بشرط النص عليها صراحة في العقد. ولا يدخل في حسابها إجازة العيدين واليوم الوطني ويوم التأسيس والإجازة المرضية.", "art": "المادة 53 واللائحة التنفيذية", "s": "guide"}, {"d": "2027-01-10", "q": "انولد للموظف مولود، كم يوم إجازة بأجر كامل؟", "o": ["يوم واحد", "3 أيام", "5 أيام", "أسبوع"], "c": 1, "a": "للعامل إجازة بأجر كامل لمدة 3 أيام عند ولادة مولود له، ويستخدمها خلال 7 أيام من تاريخ الولادة.", "art": "المادة 113", "s": "amd"}, {"d": "2027-01-17", "q": "موظف أمضى 5 سنوات متصلة عند صاحب العمل. كم إجازته السنوية؟", "o": ["21 يوم", "25 يوم", "30 يوم", "35 يوم"], "c": 2, "a": "الإجازة السنوية 21 يومًا على الأقل، وتزيد إلى 30 يومًا إذا أمضى العامل 5 سنوات متصلة عند صاحب العمل.", "art": "المادة 109", "s": "law", "tool": ["حاسبة الإجازات", "leave"]}, {"d": "2027-01-24", "q": "عقد غير محدد المدة والأجر شهري: كم يوم إشعار يعطيه صاحب العمل للموظف قبل الإنهاء؟", "o": ["30 يوم", "45 يوم", "60 يوم", "90 يوم"], "c": 2, "a": "إذا كان الأجر شهريًا: صاحب العمل يشعر العامل قبل 60 يومًا على الأقل، والعامل يشعر صاحب العمل قبل 30 يومًا على الأقل.", "art": "المادة 75", "s": "amd"}, {"d": "2027-01-31", "q": "صاحب العمل أقرض الموظف مبلغ. كم أقصى نسبة يقدر يستردها من راتبه شهريًا؟", "o": ["5%", "10%", "25%", "50%"], "c": 1, "a": "استرداد قروض صاحب العمل بحد أقصى 10% من الأجر. وفي جميع الأحوال لا يزيد مجموع الحسم على نصف الأجر المستحق إلا بإذن المحكمة العمالية.", "art": "المادتان 92 و93", "s": "law"}, {"d": "2027-02-07", "q": "موظف استقال بعد 3 سنوات خدمة. كم يستحق من مكافأة نهاية الخدمة؟", "o": ["ما يستحق شي", "ثلث المكافأة", "ثلثا المكافأة", "المكافأة كاملة"], "c": 1, "a": "عند الاستقالة: أقل من سنتين لا شيء، ومن سنتين إلى أقل من 5 سنوات ثلث المكافأة، ومن 5 إلى أقل من 10 ثلثا المكافأة، و10 سنوات فأكثر كاملة.", "art": "المادة 85", "s": "law", "tool": ["حاسبة نهاية الخدمة", "eos"]}]</script>
 <div id="jobsView" class="view">
 <div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>الفرص الوظيفية</b></div>
 <main class="hub">
@@ -1467,6 +1512,7 @@ function route(){
   else if(h==="join")v="joinView";
   else if(h==="cvcheck")v="cvchkView";
   else if(h==="jobs"||h.startsWith("job-"))v="jobsView";
+  else if(h==="week")v="weekView";
   else if(h==="cvbuild")v="cvbView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -1969,6 +2015,33 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
   window.jobFocus=id=>{$("jbQ").value="";$("jbCity").value="";draw();const c=/^[0-9a-z]{1,13}$/.test(id)?document.querySelector('.jb[data-j="'+id+'"]'):null;
     if(!c){toast("هذي الوظيفة انتهى موعدها أو تم إغلاقها");return}c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")};
   draw()})();
+(function(){const box=document.getElementById("wkdata");if(!box)return;
+  const W=JSON.parse(box.textContent),$=id=>document.getElementById(id),x=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const SR={law:["نظام العمل","https://www.hrsd.gov.sa/sites/default/files/2025-11/labor-law.pdf"],amd:["دليل تعديلات نظام العمل 2025","https://www.hrsd.gov.sa/"],guide:["دليل استفسارات تعديلات 2025","https://www.hrsd.gov.sa/"],reg:["اللائحة التنفيذية","https://www.hrsd.gov.sa/"]};
+  try{if(typeof SRC==="object")for(const k in SR)if(SRC[k])SR[k]=SRC[k]}catch(_){}
+  const now=new Date(),td=new Date(now.getTime()+(now.getTimezoneOffset()+180)*60000).toISOString().slice(0,10);
+  const live=W.filter(w=>w.d<=td).sort((a,b)=>a.d<b.d?1:-1),cur=live[0];
+  if(!cur){const t=document.querySelector(".b-wk");if(t)t.hidden=true;return}
+  $("wkTile").textContent=cur.q;
+  const nx=new Date(cur.d+"T00:00:00+03:00");nx.setDate(nx.getDate()+7);const left=Math.max(1,Math.ceil((nx-now)/864e5));
+  const key="wk:"+cur.d,ld=()=>{try{return localStorage.getItem(key)}catch(_){return null}},sv=v=>{try{localStorage.setItem(key,v)}catch(_){}};
+  const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],dd=s=>{const d=new Date(s+"T12:00:00+03:00");return d.getDate()+" "+MON[d.getMonth()]};
+  $("wkWhen").textContent="أسبوع "+dd(cur.d);
+  function draw(pick){const sr=SR[cur.s]||SR.law;
+    let h=`<h3>${x(cur.q)}</h3>`+cur.o.map((o,i)=>`<button class="wk-o${pick==null?"":i===cur.c?" ok":i===+pick?" no":" dim"}" data-i="${i}"${pick==null?"":" disabled"}>${x(o)}</button>`).join("");
+    if(pick!=null){const right=+pick===cur.c;
+      h+=`<div class="wk-res"><b class="v">${right?"✅ إجابة صحيحة!":"❌ الإجابة الصحيحة: "+x(cur.o[cur.c])}</b><br>${x(cur.a)}<div class="wk-ref">📌 ${x(cur.art)} · المصدر: <a href="${x(sr[1])}" target="_blank" rel="noopener">${x(sr[0])}</a></div></div>
+      <div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button>${cur.tool?`<a class="wk-tl" href="#${x(cur.tool[1])}">🧮 ${x(cur.tool[0])}</a>`:""}</div>`}
+    h+=`<div class="wk-next">سؤال جديد بعد ${left===1?"يوم":left===2?"يومين":left+" أيام"}</div>`;
+    $("wkCard").innerHTML=h;
+    const sh=$("wkShare");if(sh)sh.onclick=async()=>{const url=location.origin+location.pathname+"#week",text="سؤال الأسبوع من مجتمع محترفي الموارد البشرية:\n"+cur.q+"\nجاوب هنا 👇";
+      try{if(navigator.share){await navigator.share({title:"سؤال الأسبوع",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+      try{await navigator.clipboard.writeText(text+"\n"+url);toast("تم نسخ رابط السؤال ✓")}catch(_){prompt("انسخ الرابط:",url)}}}
+  $("wkCard").addEventListener("click",ev=>{const b=ev.target.closest(".wk-o");if(!b||b.disabled)return;sv(b.dataset.i);draw(b.dataset.i)});
+  draw(ld());
+  const old=live.slice(1);if(old.length){$("wkArcBox").hidden=false;$("wkArc").innerHTML=old.map(w=>`<div class="wk-ai"><b>${x(w.q)}</b><span>✅ ${x(w.o[w.c])} — ${x(w.art)}</span></div>`).join("")}
+})();
+
 route();
 
 </script>
