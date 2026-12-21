@@ -102,7 +102,7 @@ if C0 is not None and C1 is not None:
     cv_gone = [r for i, r in C0.items() if i not in C1]
 
 extra = json.load(open(a.extra, encoding="utf-8")) if a.extra else {}
-joins = extra.get("joins", []); pending = extra.get("pending", []); notes = extra.get("notes", [])
+joins = extra.get("joins", []); pending = extra.get("pending", []); notes = extra.get("notes", []); quiz = extra.get("quiz")
 
 # ---- page
 e = lambda s: html.escape(str(s if s is not None else ""))
@@ -152,6 +152,15 @@ ib = ""
 if ins_new: ib += sub("أرقام أُضيفت", len(ins_new)) + table(["الاسم", "الشركة", "الجوال"], [[x.get("n"), x.get("c"), x.get("p")] for x in ins_new])
 if ins_gone: ib += sub("أرقام انشالت", len(ins_gone)) + table(["الاسم", "الشركة", "الجوال"], [[x.get("n"), x.get("c"), x.get("p")] for x in ins_gone])
 sec("🩺", "دليل التأمين الطبي", ib)
+
+# weekly question: the question that ran this week and how many answered (from the answers sheet)
+qz = ""
+if quiz:
+    c, w = int(quiz.get("correct", 0)), int(quiz.get("wrong", 0)); n = c + w
+    pct = f"{round(100 * c / n)}%" if n else "—"
+    qz = (f'<p class="note"><b>السؤال:</b> {e(quiz.get("q", ""))}<br><b>الإجابة الصحيحة:</b> {e(quiz.get("a", ""))}</p>' +
+          table(["عدد اللي جاوبوا", "إجابات صحيحة", "إجابات خاطئة", "نسبة الصح"], [[n, c, w, pct]]))
+sec("❓", "سؤال الأسبوع", qz)
 
 ob = ""
 if tpl_new: ob += sub("نماذج جديدة", len(tpl_new)) + table(["النموذج", "القسم"], [[t["t"], t.get("c")] for t in tpl_new])
