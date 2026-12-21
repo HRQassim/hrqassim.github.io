@@ -739,16 +739,16 @@ footer{background:transparent}
 /* desktop layout v2 */
 @media (min-width:760px){
 .bento>.b-scan{grid-column:1/3!important;grid-row:3!important}.bento>.b-mk{grid-column:3/5!important;grid-row:3!important}
-.bento>.b-ad{grid-column:1/3!important;grid-row:4/6!important}
-.bento>.b-mag{grid-column:3/4!important;grid-row:4!important}.bento>.b-jd{grid-column:4/5!important;grid-row:4!important}
-.bento>.b-dec{grid-column:3/4!important;grid-row:5!important}.bento>.b-soon{grid-column:4/5!important;grid-row:5!important}
-.bento>.b-join2{grid-column:1/3!important;grid-row:6!important}
-.bento>.b-jobs{grid-column:1/3!important;grid-row:7!important}
-.bento>.b-ins:not(.b-jobs){grid-column:1/3!important;grid-row:8!important}
-.bento>.b-calc{grid-column:3/5!important;grid-row:6/9!important}
-.bento>.b-mini{grid-column:1/5!important;grid-row:9!important}
-.bento>.b-links{grid-column:1/5!important;grid-row:10!important}
-.bento>.b-ai{grid-column:1/5!important;grid-row:11!important}
+.bento>.b-ad{grid-column:1/3!important;grid-row:5/7!important}
+.bento>.b-mag{grid-column:3/4!important;grid-row:5!important}.bento>.b-jd{grid-column:4/5!important;grid-row:5!important}
+.bento>.b-dec{grid-column:3/4!important;grid-row:6!important}.bento>.b-soon{grid-column:4/5!important;grid-row:6!important}
+.bento>.b-join2{grid-column:1/3!important;grid-row:7!important}
+.bento>.b-jobs{grid-column:1/3!important;grid-row:8!important}
+.bento>.b-ins:not(.b-jobs){grid-column:1/3!important;grid-row:9!important}
+.bento>.b-calc{grid-column:3/5!important;grid-row:7/10!important}
+.bento>.b-mini{grid-column:1/5!important;grid-row:10!important}
+.bento>.b-links{grid-column:1/5!important;grid-row:11!important}
+.bento>.b-ai{grid-column:1/5!important;grid-row:12!important}
 }
 /* deal ad (Sanad) */
 .ad.deal{background:linear-gradient(150deg,#0B4F4B 0%,#126B64 55%,#1C8A80 100%);justify-content:space-between;padding:18px 18px 34px;overflow:hidden}
@@ -794,7 +794,11 @@ footer{background:transparent}
 .wk-t{flex:1;min-width:0}.wk-tg{display:inline-block;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 9px;margin-bottom:4px}
 .b-wk h3{margin:0;font-size:15px!important;color:#fff!important;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .b-wk p{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.8)!important}
-.wk-go{flex:none;font-size:13px;font-weight:800;background:#fff;color:#35547D;border-radius:999px;padding:7px 13px}
+.wk-go{flex:none;font-size:13px;font-weight:800;background:#fff;color:#35547D;border-radius:999px;padding:7px 13px;animation:wkg 2.8s ease-in-out infinite}
+@keyframes wkg{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.b-wk:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;background-position:130% 0;animation:wks 6s ease-in-out infinite}
+@keyframes wks{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.wk-go,.b-wk:after,.wk-q{animation:none}}
 .wk-card{background:#fff;border-radius:22px;padding:20px 18px;margin:16px 0;box-shadow:0 6px 22px rgba(32,50,76,.07)}
 .wk-card h3{margin:0 0 14px;font-size:18px;line-height:1.7;color:#20324C}
 .wk-o{display:block;width:100%;text-align:right;font:inherit;font-size:15px;font-weight:700;color:#20324C;background:#EEF3F8;border:2px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
@@ -808,7 +812,7 @@ footer{background:transparent}
 .wk-arc{background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:14px}.wk-arc summary{font-weight:800;color:#35547D;cursor:pointer}
 .wk-ai{border-top:1px solid #E7ECF2;padding:10px 0}.wk-ai b{display:block;color:#20324C}.wk-ai span{font-size:13.5px;color:#4A5A70}
 .wk-ask{display:block;text-align:center;background:#EEF3F8;color:#35547D;font-weight:800;border-radius:14px;padding:12px;text-decoration:none;font-size:14px}
-@media (min-width:760px){.bento>.b-wk{grid-column:1/5!important;grid-row:11!important}}
+@media (min-width:760px){.bento>.b-wk{grid-column:1/5!important;grid-row:4!important}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -841,6 +845,11 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="sw sw3"><b id="stJd">0</b><span>وصف وظيفي</span></div>
   </section>
 
+  <a class="b b-wk" href="#week">
+    <span class="wk-q" aria-hidden="true">؟</span>
+    <div class="wk-t"><span class="wk-tg">سؤال الأسبوع</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p></div>
+    <span class="wk-go">جاوب ‹</span>
+  </a>
   <section class="b b-ad" id="adBox">
     <div class="b-pattern" aria-hidden="true"></div>
     <div class="ad-track" id="adTrack"></div>
@@ -858,11 +867,6 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="mk-doc" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mk-pen">✏️</span></div>
     <div class="mk-t"><h3>صانع السيرة الذاتية</h3><p>سيرة جاهزة لأنظمة ATS خلال دقائق</p></div>
     <div class="mk-lg"><span>ع</span><span>EN</span></div>
-  </a>
-  <a class="b b-wk" href="#week">
-    <span class="wk-q" aria-hidden="true">؟</span>
-    <div class="wk-t"><span class="wk-tg">سؤال الأسبوع · يتجدد كل أحد</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p></div>
-    <span class="wk-go">جاوب ‹</span>
   </a>
   <a class="b b-mag" href="#magazine" data-new="2026-12-15"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>10</b> أعداد</p></a>
 
