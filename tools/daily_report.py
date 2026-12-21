@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily report (PDF, Arabic) of everything that changed on hrqassim.github.io in one day.
+"""Daily or weekly report (PDF, Arabic) of everything that changed on hrqassim.github.io (--days 7 = the week ending --date).
 
   python3 -I tools/daily_report.py --date 2026-12-21 --out /home/claude/work/report.pdf [--extra extra.json]
 
@@ -15,11 +15,12 @@ The PDF holds personal data (names, phones): keep it OUTSIDE the repo and never 
 import argparse, base64, datetime as dt, html, json, os, re, subprocess, sys
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--date"); ap.add_argument("--out", required=True); ap.add_argument("--extra")
+ap.add_argument("--date"); ap.add_argument("--days", type=int, default=1); ap.add_argument("--out", required=True); ap.add_argument("--extra")
 a = ap.parse_args()
 TZ = dt.timezone(dt.timedelta(hours=3))
 day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(TZ).date()
-start = dt.datetime.combine(day, dt.time(0), TZ); end = start + dt.timedelta(days=1)
+first = day - dt.timedelta(days=a.days - 1)
+start = dt.datetime.combine(first, dt.time(0), TZ); end = dt.datetime.combine(day, dt.time(0), TZ) + dt.timedelta(days=1)
 
 def git(*args): return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
 def rev_before(t):  # last commit before t
@@ -97,7 +98,7 @@ CAT = {"hr": "الموارد البشرية", "marketing": "التسويق", "fi
 cv_new = cv_ren = cv_gone = []
 if C0 is not None and C1 is not None:
     cv_new = [r for i, r in C1.items() if i not in C0]
-    cv_ren = [r for i, r in C1.items() if i in C0 and r.get("added") == today and C0[i].get("added") != today]
+    cv_ren = [r for i, r in C1.items() if i in C0 and r.get("added") != C0[i].get("added") and (r.get("added") or "") >= first.isoformat()]
     cv_gone = [r for i, r in C0.items() if i not in C1]
 
 extra = json.load(open(a.extra, encoding="utf-8")) if a.extra else {}
@@ -163,7 +164,10 @@ kpis = [("سير جديدة", len(cv_new) if C1 is not None else max(0, n1 - n0)
         ("طلبات انضمام", len(joins) or joins_n), ("إجمالي السير", n1), ("وظائف مفتوحة", len(jobs_open))]
 logo = base64.b64encode(open("assets/logo-full-white.png", "rb").read()).decode()
 font = os.path.abspath("tools/fonts/Cairo.ttf")
-empty = '<div class="empty">ما فيه تحديثات على الموقع اليوم ✨</div>' if not sections else ""
+WEEK = a.days > 1
+TITLE = "التقرير الأسبوعي" if WEEK else "التقرير اليومي"
+PERIOD = (f"من {first.day} {MON[first.month-1]}" + (f" {first.year}" if first.year != day.year else "") + f" إلى {dlabel(day)}") if WEEK else f"{DAYS[day.weekday()]} {dlabel(day)}"
+empty = f'<div class="empty">ما فيه تحديثات على الموقع {"هذا الأسبوع" if WEEK else "اليوم"} ✨</div>' if not sections else ""
 doc = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cairo;src:url("file://{font}");font-weight:200 1000}}
 @page{{size:A4;margin:14mm 0 14mm}}@page:first{{margin-top:0}}*{{box-sizing:border-box}}
@@ -174,14 +178,14 @@ body{{margin:0;font-family:Cairo;color:#20324C;background:#fff;font-size:11.5pt;
 .kpis{{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}}
 .k{{background:#EEF3F8;border-radius:14px;padding:10px 8px;text-align:center}}.k b{{display:block;font-size:22pt;font-weight:800;line-height:1.2}}.k span{{font-size:10pt;color:#5B6B80}}
 section{{margin-bottom:16px;break-inside:auto}}h2{{font-size:14pt;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #5B91BD;display:flex;align-items:center;gap:8px}}
-.ic{{font-size:13pt}}h3{{font-size:11.5pt;margin:10px 0 6px;color:#35547D}}h3 b{{background:#20324C;color:#fff;border-radius:999px;padding:0 9px;font-size:10pt;margin-right:4px}}
+.ic{{font-size:13pt}}h3{{font-size:11.5pt;margin:10px 0 6px;color:#35547D;break-after:avoid}}h2{{break-after:avoid}}h3 b{{background:#20324C;color:#fff;border-radius:999px;padding:0 9px;font-size:10pt;margin-right:4px}}
 table{{width:100%;border-collapse:collapse;font-size:10.5pt}}th{{background:#20324C;color:#fff;font-weight:700;padding:6px 8px;text-align:right}}
 td{{padding:6px 8px;border-bottom:1px solid #E1E7EF;vertical-align:top}}tbody tr:nth-child(even) td{{background:#F7F9FC}}tr{{break-inside:avoid}}
 .note{{background:#F7F9FC;border-radius:10px;padding:8px 12px;margin:4px 0}}ul{{margin:4px 0;padding-right:20px}}li{{margin:3px 0}}
 .empty{{text-align:center;font-size:15pt;color:#5B6B80;background:#F7F9FC;border-radius:16px;padding:40px}}
 .ft{{margin:24px 36px 0;padding-top:10px;font-size:9pt;color:#83898F;display:flex;justify-content:space-between;border-top:1px solid #E1E7EF}}
 </style></head><body>
-<div class="hd"><div><h1>التقرير اليومي</h1><p>{DAYS[day.weekday()]} {dlabel(day)} · تحديثات موقع مجتمع محترفي الموارد البشرية</p></div><img src="data:image/png;base64,{logo}"></div>
+<div class="hd"><div><h1>{TITLE}</h1><p>{PERIOD} · تحديثات موقع مجتمع محترفي الموارد البشرية</p></div><img src="data:image/png;base64,{logo}"></div>
 <div class="wrap"><div class="kpis">{"".join(f'<div class="k"><b>{v}</b><span>{t}</span></div>' for t, v in kpis)}</div>{empty}{"".join(sections)}</div>
 <div class="ft"><span>hrqassim.github.io</span><span>أُعدّ تلقائيًا · سرّي، فيه بيانات شخصية</span></div>
 </body></html>"""
