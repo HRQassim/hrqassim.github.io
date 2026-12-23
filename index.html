@@ -1083,12 +1083,15 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 <div class="subbar"><a href="#" class="back">→ الرئيسية</a><b>حاسبة الإجازات</b></div>
 <main class="hub">
   <div class="calc">
-    <label>مدة الخدمة<select id="lvYears"><option value="0">أقل من 5 سنوات</option><option value="5">5 سنوات فأكثر</option></select></label>
-    <label>الرصيد السنوي حسب سياسة المنشأة (يوم)<input id="lvAnnual" type="number" inputmode="numeric" placeholder="مثال: 30"></label>
-    <label>أيام مرحّلة من سنوات سابقة<input id="lvCarry" type="number" inputmode="decimal" placeholder="0"></label>
-    <label>الأيام المستخدمة<input id="lvUsed" type="number" inputmode="decimal" placeholder="0"></label>
-    <div class="res" id="lvRes">أدخل البيانات لعرض النتيجة</div>
-    <p class="hint">الحد الأدنى النظامي للإجازة السنوية 21 يومًا، و30 يومًا لمن أمضى 5 سنوات متصلة لدى صاحب العمل (المادة 109). وللمنشأة أن تمنح أكثر من ذلك حسب سياستها. إذا تركت الرصيد السنوي فارغًا، تُحسب على الحد الأدنى النظامي. النتيجة تقديرية.</p>
+    <label>تاريخ المباشرة<input id="lvStart" type="date"></label>
+    <label>الاحتساب حتى<input id="lvTo" type="date"></label>
+    <label>طريقة الحساب<select id="lvMode"><option value="all">كل المدة من المباشرة</option><option value="year">سنة العقد الحالية + المرحّل</option></select></label>
+    <label>الرصيد السنوي حسب سياسة المنشأة (يوم)<input id="lvAnnual" type="number" inputmode="decimal" placeholder="اتركه فارغ للحد النظامي"></label>
+    <label id="lvCw" hidden>أيام مرحّلة من سنوات سابقة<input id="lvCarry" type="number" inputmode="decimal" placeholder="0"></label>
+    <label><span id="lvUl">الأيام المستخدمة من المباشرة</span><input id="lvUsed" type="number" inputmode="decimal" placeholder="0"></label>
+    <label>الأجر الشهري (اختياري)<input id="lvWage" type="number" inputmode="decimal" placeholder="لحساب بدل الإجازة"></label>
+    <div class="res" id="lvRes" aria-live="polite">أدخل تاريخ المباشرة</div>
+    <p class="hint">الحد الأدنى للإجازة السنوية 21 يومًا، و30 يومًا بعد 5 سنوات متصلة (المادة 109). وللعامل أجر الأيام المستحقة إذا ترك العمل قبل استعمالها، ومنها كسر السنة (المادة 111). البدل = الأجر الشهري ÷ 30 × الأيام. لا تحتسب الإجازة بدون أجر أو انقطاع الخدمة. النتيجة تقديرية.</p>
   </div>
 </main>
 </div>
@@ -1739,13 +1742,28 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
   const PL=JSON.parse(document.getElementById("platdata").textContent);
   $("platList").innerHTML=PL.map(p=>`<div class="plat"><div class="h"><h3>${esc(p.n)}</h3><a href="${esc(p.u)}" target="_blank" rel="noopener">فتح المنصة ‹</a></div><p>${esc(p.d)}</p><ul>${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
   // leave
-  function lv(){const y=+$("lvYears").value,av=$("lvAnnual").value,c=parseFloat($("lvCarry").value)||0,u=parseFloat($("lvUsed").value)||0;
-    const legal=y>=5?30:21,ann=av===""?legal:parseFloat(av);
-    if(!(ann>=legal)){$("lvRes").innerHTML=`الرصيد السنوي غير نظامي<b>${f(ann||0)} يوم</b><small>الحد الأدنى النظامي ${legal} يومًا${y>=5?" لمن أمضى 5 سنوات فأكثر":""} (المادة 109)، ولا يجوز أن تقل سياسة المنشأة عنه</small>`;return}
-    if(av===""&&!c&&!u){$("lvRes").innerHTML="أدخل البيانات لعرض النتيجة";return}
-    const bal=ann+c-u;
-    $("lvRes").innerHTML=`الرصيد المتبقي<b>${f(bal)} يوم</b><small>الرصيد السنوي ${f(ann)}${av===""?" (الحد الأدنى النظامي)":""}${c?` + مرحّل ${f(c)}`:""} − مستخدم ${f(u)}</small>`}
-  ["lvYears","lvAnnual","lvCarry","lvUsed"].forEach(id=>$(id).addEventListener(id==="lvYears"?"change":"input",lv));
+  const lvP=v=>{const[y,m,d]=v.split("-").map(Number);return Date.UTC(y,m-1,d)};
+  const lvY=(t,n)=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear()+n,d.getUTCMonth(),d.getUTCDate())};
+  const lvF=n=>(Math.round(n*100)/100).toLocaleString("en-US");
+  $("lvTo").value=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+  function lv(){const year=$("lvMode").value==="year",out=t=>{$("lvRes").innerHTML=t};
+    $("lvCw").hidden=!year;$("lvUl").textContent=year?"الأيام المستخدمة في سنة العقد الحالية":"الأيام المستخدمة من المباشرة";
+    if(!$("lvStart").value||!$("lvTo").value)return out("أدخل تاريخ المباشرة");
+    const D=864e5,st=lvP($("lvStart").value),end=lvP($("lvTo").value)+D;
+    if(st>=end)return out("تاريخ المباشرة بعد تاريخ الاحتساب");
+    if(end-st>60*365.25*D)return out("تأكد من تاريخ المباشرة");
+    const a=parseFloat($("lvAnnual").value)||0,c=year?Math.max(0,parseFloat($("lvCarry").value)||0):0,u=Math.max(0,parseFloat($("lvUsed").value)||0),w=Math.max(0,parseFloat($("lvWage").value)||0);
+    let rows=[];
+    for(let i=0;lvY(st,i)<end;i++){const from=lvY(st,i),to=lvY(st,i+1),r=Math.max(a,i<5?21:30);rows.push([i+1,r,r*(Math.min(to,end)-from)/(to-from),i<5?21:30])}
+    if(year)rows=rows.slice(-1);
+    const earned=rows.reduce((x,r)=>x+r[2],0),bal=earned+c-u;
+    let h=`الرصيد المتبقي<b>${lvF(bal)} يوم</b><small>المستحق ${lvF(earned)}${c?`، المرحّل ${lvF(c)}`:""}، المستخدم ${lvF(u)}</small>`;
+    if(bal<0)h+=`<small>تجاوز الرصيد بـ ${lvF(-bal)} يوم</small>`;
+    else if(w)h+=`<small>بدل الإجازة التقديري: ${lvF(w/30*bal)} ريال</small>`;
+    if(a&&rows.some(r=>a<r[3]))h+=`<small>تنبيه: رصيد المنشأة أقل من الحد النظامي، فحُسب على النظامي (المادة 109)</small>`;
+    h+=rows.map(r=>`<small>السنة ${r[0]}: استحقاق ${lvF(r[1])}، المستحق ${lvF(r[2])}</small>`).join("");
+    out(h)}
+  ["lvStart","lvTo","lvMode","lvAnnual","lvCarry","lvUsed","lvWage"].forEach(id=>$(id).addEventListener("input",lv));
   // gosi
   const qd=new URLSearchParams(location.search).get("d"),today=(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd))?qd:new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
   const newRate=()=>today>="2028-07-01"?11:today>="2027-07-01"?10.5:today>="2026-07-01"?10:today>="2025-07-01"?9.5:9;
