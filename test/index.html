@@ -919,6 +919,36 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .sw-cal .clt-in span{display:block;font-size:12px;font-weight:700;color:#BFD6EC;margin-top:3px}
 .clt-dots{display:flex;gap:4px;font-style:normal}.clt-dots i{width:5px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);transition:all .3s}.clt-dots i.on{width:14px;background:#fff}
 @media (prefers-reduced-motion:reduce){.clt-in{transition:none}}
+
+.sw-cal{position:relative;isolation:isolate;transition:transform .25s ease}.sw-cal:active{transform:scale(.98)}
+.clt-o{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;font-style:normal}
+.clt-o.o1{width:150px;height:150px;left:-40px;top:-60px;background:radial-gradient(circle,rgba(91,145,189,.55),transparent 70%);animation:cltF 9s ease-in-out infinite}
+.clt-o.o2{width:110px;height:110px;left:35%;bottom:-60px;background:radial-gradient(circle,rgba(131,180,220,.35),transparent 70%);animation:cltF 11s ease-in-out infinite reverse}
+@keyframes cltF{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,12px)}}
+.clt-shine{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);background-size:250% 100%;animation:cltS 7s ease-in-out infinite}
+@keyframes cltS{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+.clt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sw-cal small{display:flex;align-items:center;gap:7px}
+.clt-live{width:8px;height:8px;border-radius:50%;background:#6FD39A;box-shadow:0 0 0 0 rgba(111,211,154,.7);animation:cltP 1.8s infinite;font-style:normal}
+@keyframes cltP{70%{box-shadow:0 0 0 7px rgba(111,211,154,0)}100%{box-shadow:0 0 0 0 rgba(111,211,154,0)}}
+.clt-all{font-size:11px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
+.clt-row{display:flex;align-items:center;gap:12px;margin:4px 0 2px;perspective:500px}
+.clt-pg{flex:none;width:58px;border-radius:14px;background:#fff;color:#20324C;text-align:center;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.2);transform-origin:top center}
+.clt-pg em{display:block;height:9px;font-style:normal;background:#5B91BD}
+.clt-pg strong{display:block;font-size:22px;font-weight:900;line-height:1.15;padding-top:3px}
+.clt-pg span{display:block;font-size:10.5px;font-weight:800;color:#35547D;padding-bottom:5px}
+.clt-pg.hol em{background:#2E9E5B}.clt-pg.sau em{background:#D99A2B}.clt-pg.gosi em{background:#5B91BD}
+.clt-pg.flip{animation:cltFl .6s ease}
+@keyframes cltFl{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}55%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.clt-in{flex:1;min-width:0}
+.clt-tag{font-style:normal;display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-bottom:3px;background:rgba(255,255,255,.16);color:#fff}
+.clt-tag.hol{background:rgba(46,158,91,.35)}.clt-tag.sau{background:rgba(217,154,43,.38)}.clt-tag.gosi{background:rgba(91,145,189,.45)}
+.clt-urg{color:#FFD27A!important}
+.clt-foot{display:flex;align-items:center;gap:10px}
+.clt-bar{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;font-style:normal}
+.clt-bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.75);border-radius:9px;font-style:normal}
+.clt-bar i.run{width:100%;transition:width 4.2s linear}
+@media (prefers-reduced-motion:reduce){.clt-o,.clt-shine,.clt-live,.clt-pg.flip{animation:none}.clt-bar{display:none}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -946,7 +976,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
   <section class="b b-stats">
     <button class="st-srch srch-open" type="button" aria-label="بحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>ابحث عن نموذج، وظيفة، قرار، حاسبة…</span></button>
-    <a class="sw sw-cal" href="#calendar" id="clTile"><small>📅 تقويم الموارد البشرية</small><div class="clt-in" id="clTileIn"><b>…</b><span></span></div><i class="clt-dots" id="clTileDots"></i></a>
+    <a class="sw sw-cal" href="#calendar" id="clTile"><i class="clt-o o1"></i><i class="clt-o o2"></i><i class="clt-shine"></i><div class="clt-top"><small><i class="clt-live"></i>تقويم الموارد البشرية</small><span class="clt-all">كل المواعيد ‹</span></div><div class="clt-row"><div class="clt-pg" id="clTilePg"><em></em><strong>–</strong><span></span></div><div class="clt-in" id="clTileIn"><b>…</b><span></span></div></div><div class="clt-foot"><i class="clt-dots" id="clTileDots"></i><i class="clt-bar"><i id="clTileBar"></i></i></div></a>
   </section>
 
   <a class="b b-wk" href="#week">
@@ -2318,9 +2348,15 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
       const pm=m===1?12:m-1;ev.push({d:iso(yy,m,15),t:"آخر يوم لسداد اشتراكات التأمينات",s:"عن شهر "+MON[pm-1]+"، وبعده غرامة 2%",k:"gosi"})}
     up=ev.filter(e=>(e.e||e.d)>=today&&e.d<=end).sort((a,b)=>a.d<b.d?-1:1);
   }
-  if($("clTile")){const L=up.slice(0,10),box=$("clTileIn"),dots=$("clTileDots");let k=0;
-    const show=()=>{const e=L[k];if(!e)return;const a=dd(e.d);box.innerHTML=`<b>${x(e.t.replace(/^توطين: /,"توطين "))}</b><span>${a[0]} ${a[1]} · ${dl(e)}</span>`;dots.innerHTML=L.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("")};
-    show();if(L.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden)return;box.classList.add("out");setTimeout(()=>{k=(k+1)%L.length;show();box.classList.remove("out")},450)},4200);}
+  if($("clTile")){const L=up.slice(0,10),box=$("clTileIn"),pg=$("clTilePg"),dots=$("clTileDots"),bar=$("clTileBar");let k=0;
+    const KN={hol:"🎉 إجازة رسمية",sau:"🇸🇦 توطين",gosi:"🛡️ التأمينات"},RM=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show=first=>{const e=L[k];if(!e)return;const a=dd(e.d),n=days(today,e.d);
+      const paint=()=>{pg.className="clt-pg "+(e.k||"");pg.innerHTML=`<em></em><strong>${a[0]}</strong><span>${a[1]}</span>`};
+      if(first||!RM)paint();if(!first&&RM){pg.classList.add("flip");setTimeout(paint,270);setTimeout(()=>pg.classList.remove("flip"),620)}
+      box.innerHTML=`<i class="clt-tag ${x(e.k)}">${KN[e.k]||"📅 موعد"}</i><b>${x(e.t.replace(/^توطين: /,""))}</b><span class="${n<=7?"clt-urg":""}">${n<=7?"⏰ ":""}${dl(e)}</span>`;
+      dots.innerHTML=L.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("");
+      if(RM&&L.length>1){bar.classList.remove("run");void bar.offsetWidth;bar.classList.add("run")}};
+    show(true);if(L.length>1&&RM)setInterval(()=>{if(document.hidden)return;box.classList.add("out");setTimeout(()=>{k=(k+1)%L.length;show();box.classList.remove("out")},450)},4650);}
   if($("clList")){
     if(up.length){const n=up[0];$("clNext").innerHTML=`<div class="cl-cd"><strong>${Math.max(0,days(today,n.d))}</strong><em>يوم</em></div><small>أقرب موعد</small><b>${x(n.t)}</b><span>${x(rng(n))}</span>`}else $("clNext").hidden=true;
     $("clList").innerHTML=up.map((e,i)=>{const a=dd(e.d);return `<div class="cl-i ${x(e.k)}"><div class="cl-d"><strong>${a[0]}</strong><em>${a[1]}</em></div><div class="cl-b"><b>${x(e.t)}</b><span>${x(e.s)}${e.e?" · "+x(rng(e)):""}</span><div class="cl-row"><span class="cl-left">${dl(e)}</span>${e.go?`<a class="cl-add" href="${e.go}">التفاصيل</a>`:""}<button type="button" class="cl-add" data-i="${i}">📅 أضفه لتقويمي</button></div></div></div>`}).join("")||'<p class="cl-src">ما فيه مواعيد قادمة.</p>';
