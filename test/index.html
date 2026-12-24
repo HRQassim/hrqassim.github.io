@@ -1113,13 +1113,17 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-hl small{display:block;line-height:1.5}
 .ig-hl span{display:inline-block!important;margin-top:10px!important;position:static!important}
 
-.ig-fan{position:relative;height:118px;width:220px;margin:18px auto 4px}
+.ig-fan{position:relative;height:128px;width:220px;margin:20px auto 6px;touch-action:pan-y}
 .ig-fan img{position:absolute;top:6px;left:50%;width:78px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.ig-fan img:nth-child(1){transform:translateX(-50%) rotate(0deg);z-index:3}
-.ig-fan img:nth-child(2){transform:translateX(-112%) rotate(-11deg) translateY(8px);z-index:2;opacity:.92}
-.ig-fan img:nth-child(3){transform:translateX(12%) rotate(11deg) translateY(8px);z-index:1;opacity:.92}
-.ig-hero:hover .ig-fan img:nth-child(2){transform:translateX(-122%) rotate(-14deg) translateY(4px)}.ig-hero:hover .ig-fan img:nth-child(3){transform:translateX(22%) rotate(14deg) translateY(4px)}
-.ig-fan img{animation:igFan .7s cubic-bezier(.2,.8,.2,1) both}.ig-fan img:nth-child(2){animation-delay:.08s}.ig-fan img:nth-child(3){animation-delay:.16s}
+.ig-fan img{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.ig-fan img.c{transform:translateX(-50%) rotate(0deg) scale(1.08);z-index:3;opacity:1}
+.ig-fan img.l{transform:translateX(-118%) rotate(-11deg) translateY(10px);z-index:2;opacity:.85}
+.ig-fan img.r{transform:translateX(18%) rotate(11deg) translateY(10px);z-index:2;opacity:.85}
+.ig-fan img.h{transform:translateX(-50%) scale(.8) translateY(14px);z-index:1;opacity:0;pointer-events:none}
+.ig-fb{position:absolute;top:44px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:20px;font-weight:900;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ig-fb.nx{left:-30px}.ig-fb.pv{right:-30px}
+.ig-cap{margin-top:6px;min-height:52px}.ig-cap b{display:block;font-size:15px;line-height:1.5}.ig-cap span{display:block;font-size:12px;color:#BFD6EC;font-weight:600}
+.ig-cap i{display:flex;justify-content:center;gap:5px;margin-top:8px;font-style:normal}.ig-cap u{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.3);transition:all .3s}.ig-cap u.on{width:16px;background:#fff}
 @keyframes igFan{from{opacity:0;translate:0 14px}}
 .ig-trust{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#DDE7F2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 14px}
 @media (prefers-reduced-motion:reduce){.ig-fan img{animation:none;transition:none}}
@@ -1376,7 +1380,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <span class="jn-tag">تصاميم جاهزة للنشر</span>
     <h2>مكتبة الإنفوجرافيك</h2>
     <p>نظام العمل والحسابات والمواعيد بصورة وحدة، حمّلها وشاركها مع فريقك</p>
-    <div class="ig-fan" id="igFan" aria-hidden="true"></div><div class="ig-trust">✅ موثّقة بأرقام المواد والمصادر الرسمية</div>
+    <div class="ig-fan" id="igFan" role="group" aria-label="تصفح التصاميم"></div><div class="ig-cap" id="igCap"></div><div class="ig-trust">✅ موثّقة بأرقام المواد والمصادر الرسمية</div>
   </div>
   <div class="cf ig-f" id="igF"></div>
   <div class="ig-grid" id="igGrid"></div>
@@ -2856,7 +2860,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const base=location.pathname.startsWith("/test/")?"../infographics/":"infographics/";
   const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],fd=d=>{const t=new Date(d+"T12:00:00Z");return t.getUTCDate()+" "+MON[t.getUTCMonth()]+" "+t.getUTCFullYear()};
   const newest=D.reduce((a,g)=>g.d>a?g.d:a,"");let F="";
-  $("igFan").innerHTML=[...D].sort((a,b)=>a.d<b.d?1:-1).slice(0,3).map(g=>`<img src="${base}${x(g.id)}-t.jpg" alt="">`).join("");
+
   const used=[...new Set(D.map(g=>g.s))];
   $("igF").innerHTML=`<button type="button" class="on" data-f="">الكل</button>`+used.map(k=>`<button type="button" data-f="${k}">${S[k]||k}</button>`).join("");
   const card=(g,i,nw)=>`<button type="button" class="ig-c" title="${x(S[g.s]||"")}" data-id="${x(g.id)}" style="animation-delay:${Math.min(i,8)*40}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${nw?'<i class="nw">جديد</i>':""}<div><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`;
@@ -2873,6 +2877,15 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const open=id=>{const g=D.find(z=>z.id===id);if(!g)return;cur=g;$("igImg").src=base+g.id+".jpg";$("igImg").alt=g.t;$("igT").textContent=g.t;$("igS").textContent=S[g.s]||"";
     $("igGo").href=g.go||"#";$("igGo").textContent="🔗 "+(g.go_t||"الأداة المرتبطة");$("igGo").hidden=!g.go;$("igV").hidden=false;document.documentElement.style.overflow="hidden";
     try{gtag("event","ig_open",{ig:g.id})}catch(_){}};
+  const FL=[...D].sort((a,b)=>a.d<b.d?1:-1);let fi=0;
+  $("igFan").innerHTML=FL.map((g,i)=>`<img src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}" data-i="${i}" draggable="false">`).join("")+(FL.length>1?`<button type="button" class="ig-fb nx" aria-label="التالي">‹</button><button type="button" class="ig-fb pv" aria-label="السابق">›</button>`:"");
+  const fan=()=>{const n=FL.length;[...$("igFan").querySelectorAll("img")].forEach((im,i)=>{const r=((i-fi)%n+n)%n;im.className=r===0?"c":r===1?"l":r===n-1&&n>2?"r":"h"});
+    const g=FL[fi];$("igCap").innerHTML=g?`<b>${x(g.t)}</b><span>${x(S[g.s]||"")} · اضغط للفتح</span>${n>1?`<i>${FL.map((_,i)=>`<u class="${i===fi?"on":""}"></u>`).join("")}</i>`:""}`:""};
+  const step=d=>{if(FL.length<2)return;fi=(fi+d+FL.length)%FL.length;fan()};
+  $("igFan").addEventListener("click",e=>{if(e.target.closest(".nx")){step(1);return}if(e.target.closest(".pv")){step(-1);return}const im=e.target.closest("img");if(!im)return;const i=+im.dataset.i;if(i===fi)open(FL[i].id);else{fi=i;fan()}});
+  let tx=null;$("igFan").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+  $("igFan").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>35)step(dx>0?1:-1)},{passive:true});
+  fan();
   const close=()=>{$("igV").hidden=true;document.documentElement.style.overflow="";if(location.hash.startsWith("#info-"))history.replaceState(null,"","#info")};
   $("igGrid").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){const b=$("igF").querySelector(`[data-f="${m.dataset.more}"]`);if(b)b.click();window.scrollTo({top:$("igF").offsetTop-10,behavior:"smooth"});return}const c=e.target.closest(".ig-c,.ig-hl");if(c)open(c.dataset.id)});
   $("igGrid").addEventListener("keydown",e=>{const c=e.target.closest(".ig-hl");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(c.dataset.id)}});
