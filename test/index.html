@@ -1136,6 +1136,10 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-cap b{font-size:17px!important}.ig-cap span{font-size:13px!important}
 .ig-hero{padding-bottom:30px!important}
 .ig-hint{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
+
+.ig-ct{display:block;width:140px;height:4px;margin:10px auto 0;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;font-style:normal}
+.ig-ct s{display:block;height:100%;background:#fff;border-radius:9px;text-decoration:none;margin-right:0;transition:width .35s ease}
+.ig-cn{display:block;margin-top:5px;font-size:12px;font-weight:700;color:#C9D8E8}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -2889,7 +2893,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const FL=[...D].sort((a,b)=>a.d<b.d?1:-1);let fi=0;
   $("igFan").innerHTML=FL.map((g,i)=>`<img src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}" data-i="${i}" draggable="false">`).join("")+(FL.length>1?`<button type="button" class="ig-fb nx" aria-label="التالي">‹</button><button type="button" class="ig-fb pv" aria-label="السابق">›</button>`:"");
   const fan=()=>{const n=FL.length;[...$("igFan").querySelectorAll("img")].forEach((im,i)=>{const r=((i-fi)%n+n)%n;im.className=r===0?"c":r===1?"l":r===n-1&&n>2?"r":"h"});
-    const g=FL[fi];$("igCap").innerHTML=g?`<b>${x(g.t)}</b><span>${x(S[g.s]||"")} · اضغط للفتح</span>${n>1?`<i>${FL.map((_,i)=>`<u class="${i===fi?"on":""}"></u>`).join("")}</i>`:""}`:""};
+    const g=FL[fi];$("igCap").innerHTML=g?`<b>${x(g.t)}</b><span>${x(S[g.s]||"")} · اضغط للفتح</span>${n>1&&n<=8?`<i>${FL.map((_,i)=>`<u class="${i===fi?"on":""}"></u>`).join("")}</i>`:""}${n>8?`<em class="ig-ct"><s style="width:${(fi+1)/n*100}%"></s></em><small class="ig-cn">${fi+1} من ${n}</small>`:""}`:""};
   const step=d=>{if(FL.length<2)return;fi=(fi+d+FL.length)%FL.length;fan()};
   $("igFan").addEventListener("click",e=>{if(e.target.closest(".nx")){step(1);return}if(e.target.closest(".pv")){step(-1);return}const im=e.target.closest("img");if(!im)return;const i=+im.dataset.i;if(i===fi)open(FL[i].id);else{fi=i;fan()}});
   let tx=null;$("igFan").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
