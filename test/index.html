@@ -986,6 +986,70 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .cf button.on{background:#EEF3F8;border-color:#C9D8E8;color:#20324C}
 #calView[data-f="gosi"] .cl-i:not(.gosi),#calView[data-f="sau"] .cl-i:not(.sau),#calView[data-f="work"] .cl-i:not(.work),#calView[data-f="hol"] .cl-i:not(.hol){display:none}
 #calView[data-f="sau"] .cl-month,#calView[data-f="work"] .cl-month,#calView[data-f="hol"] .cl-month{display:none}
+
+/* exit path */
+.ex-hero .jn-logo{font-size:46px;line-height:1}
+.ex-steps{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6)}
+.ex-steps span{display:flex;align-items:center;gap:6px;transition:color .3s}.ex-steps span b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:12px;transition:all .3s}
+.ex-steps span.on{color:#fff}.ex-steps span.on b{background:#fff;color:#20324C;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.ex-steps span.done b{background:#9FC3E3;color:#20324C}.ex-steps i{width:18px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;font-style:normal}
+.ex-pane{animation:exIn .45s cubic-bezier(.2,.8,.2,1)}@keyframes exIn{from{opacity:0;transform:translateY(10px)}}
+.ex-h{font-size:16px;color:#20324C;margin:18px 4px 10px}
+.ex-cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-case{position:relative;text-align:right;font:inherit;border:0;background:#fff;border-radius:20px;padding:14px 14px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(32,50,76,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:4px;color:#20324C;overflow:hidden}
+.ex-case:active{transform:scale(.97)}
+.ex-case .ic{font-size:24px;line-height:1}.ex-case b{font-size:14.5px;line-height:1.45}.ex-case small{font-size:11.5px;color:#83898F;line-height:1.5}
+.ex-case em{position:absolute;top:12px;left:12px;font-style:normal;font-size:10.5px;font-weight:800;color:#35547D;background:#EEF3F8;border-radius:999px;padding:2px 8px}
+.ex-case.warn em{background:#FBEDEA;color:#A2482F}
+.ex-chg{width:100%;display:flex;align-items:center;gap:10px;font:inherit;text-align:right;border:0;background:#20324C;color:#fff;border-radius:18px;padding:12px 16px;margin:16px 0 12px;cursor:pointer}
+.ex-chg span{font-size:22px}.ex-chg b{flex:1;font-size:15px}.ex-chg small{font-size:12px;color:#BFD6EC;font-weight:700}
+.ex-form{display:grid;gap:12px}
+.ex-2{grid-template-columns:1fr 1fr!important}
+.ex-chk{display:flex!important;align-items:flex-start;gap:10px;background:#F3F6FA;border-radius:14px;padding:11px 12px;cursor:pointer}
+.ex-chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#35547D}.ex-chk span{font-size:13.5px;color:#20324C;line-height:1.6}
+.ex-more{background:#F8FAFC;border-radius:14px;padding:10px 12px}.ex-more summary{font-size:13.5px;font-weight:700;color:#35547D;cursor:pointer}.ex-more label{margin-top:10px}
+.ex-priv{font-size:12px;color:#83898F;margin:0;text-align:center}
+.ex-go{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:16px;padding:14px;background:linear-gradient(135deg,#20324C,#35547D);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(32,50,76,.25)}
+.ex-go:disabled{opacity:.45}
+.ex-total{position:relative;overflow:hidden;margin:16px 0 12px;border-radius:24px;padding:20px;color:#fff;background:linear-gradient(135deg,#20324C,#35547D);box-shadow:0 14px 30px rgba(32,50,76,.25)}
+.ex-total:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;left:-50px;top:-70px;background:radial-gradient(circle,rgba(159,195,227,.45),transparent 70%)}
+.ex-total small{position:relative;display:block;font-size:13px;color:#C9D8E8;font-weight:700}
+.ex-total strong{position:relative;display:block;font-size:40px;font-weight:900;line-height:1.2;letter-spacing:-.5px}.ex-total strong i{font-style:normal;font-size:17px;font-weight:700;margin-right:6px;color:#C9D8E8}
+.ex-total span{position:relative;display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px}
+.ex-card{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(32,50,76,.05)}
+.ex-card h4{margin:0 0 8px;font-size:15px;color:#20324C}
+.ex-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF2F6}.ex-row:first-child{border-top:0}
+.ex-row i{width:10px;height:10px;border-radius:3px;flex:none;font-style:normal}
+.ex-row div{flex:1;min-width:0}.ex-row b{display:block;font-size:14px;color:#20324C}.ex-row small{display:block;font-size:12px;color:#83898F;line-height:1.6}
+.ex-row strong{font-size:15px;color:#20324C;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex-row.zero strong{color:#B4BCC6;text-decoration:line-through}
+.ex-bar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#EEF2F6;margin-top:10px}.ex-bar i{display:block;height:100%;font-style:normal;transition:width .8s cubic-bezier(.2,.8,.2,1);width:0}
+.c-eos{background:#35547D}.c-lv{background:#9FC3E3}.c-nt{background:#E6CFA3}.c-77{background:#C7BCE3}
+.ex-r{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:#20324C;font-weight:700}
+.ex-r i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none;background:#E9F5EE;color:#2E7D4F}
+.ex-r.no{color:#9AA3AE;text-decoration:line-through}.ex-r.no i{background:#FBEDEA;color:#B4533A}
+.ex-r em{margin-right:auto;font-style:normal;font-size:11.5px;color:#35547D;background:#EEF3F8;border-radius:999px;padding:2px 9px;font-weight:800}
+.ex-tl{position:relative;padding-right:18px}.ex-tl:before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:2px;background:#E3E9F0;border-radius:2px}
+.ex-t{position:relative;padding:6px 0 10px}.ex-t:before{content:"";position:absolute;right:-17px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #9FC3E3}
+.ex-t.key:before{background:#35547D;border-color:#35547D}
+.ex-t b{display:block;font-size:14px;color:#20324C}.ex-t span{display:block;font-size:12.5px;color:#4A5A70;line-height:1.6}.ex-t small{font-size:12px;font-weight:800;color:#35547D}
+.ex-do{display:flex;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer;border-top:1px solid #EEF2F6}.ex-do:first-child{border-top:0}
+.ex-do input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#2E7D4F}.ex-do span{font-size:13.5px;color:#20324C;line-height:1.6;transition:color .2s}
+.ex-do input:checked+span{color:#9AA3AE;text-decoration:line-through}
+.ex-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.ex-acts button{font:inherit;font-size:14px;font-weight:800;border:0;border-radius:14px;padding:12px;background:#20324C;color:#fff;cursor:pointer}
+.ex-acts button:nth-child(2),.ex-acts button:nth-child(3){background:#EEF3F8;color:#20324C}
+.ex-acts button.ghost{background:transparent;color:#35547D;box-shadow:inset 0 0 0 1.5px #C9D8E8}
+.ex-note{font-size:12px;color:#83898F;line-height:1.8;margin:6px 4px 0}
+.ex-doc{display:none}
+@media print{body.ex-printing>*:not(#exDoc){display:none!important}body.ex-printing #exDoc{display:block!important;padding:4mm}body.ex-printing{background:#fff!important;padding:0!important;margin:0!important}@page{margin:14mm}}
+.ex-doc{font-family:Cairo,sans-serif;color:#1d2a3a;direction:rtl}
+.ex-doc .dh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #20324C;padding-bottom:10px;margin-bottom:18px}.ex-doc .dh b{font-size:18px}.ex-doc .dh span{font-size:12px;color:#666}
+.ex-doc h1{font-size:20px;text-align:center;margin:10px 0 18px}.ex-doc p{font-size:14px;line-height:2.1;margin:0 0 10px}
+.ex-doc table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}.ex-doc td,.ex-doc th{border:1px solid #cfd8e3;padding:8px 10px;text-align:right}.ex-doc th{background:#eef3f8}
+.ex-doc .sg{display:flex;justify-content:space-between;margin-top:46px;font-size:14px}.ex-doc .ft{margin-top:30px;font-size:11px;color:#777;border-top:1px solid #ddd;padding-top:8px}
+@media (min-width:760px){.ex-cases{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.ex-pane{animation:none}.ex-bar i{transition:none}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1075,7 +1139,8 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
 
   <section class="b b-mini">
-    <a href="#calendar"><span>📅</span><b>تقويم الموارد البشرية <em class="nw-s">جديد</em></b><i>‹</i></a>
+    <a href="#exit"><span>🧭</span><b>مسار إنهاء الخدمة <em class="nw-s">جديد</em></b><i>‹</i></a>
+    <a href="#calendar"><span>📅</span><b>تقويم الموارد البشرية</b><i>‹</i></a>
     <a href="#templates"><span>🗂️</span><b>نماذج الموارد البشرية</b><i>‹</i></a>
     <a href="#platforms"><span>🏛️</span><b>دليل المنصات الحكومية</b><i>‹</i></a>
     <a href="#hrsys"><span>🖥️</span><b>أنظمة الموارد البشرية</b><i>‹</i></a>
@@ -1227,6 +1292,63 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <div class="mk-nav"><button type="button" class="mk-prev" id="mkPrev">السابق</button><button type="button" class="mk-next" id="mkNext">التالي</button></div>
   <p class="hint">🔒 بياناتك تنحفظ في جهازك فقط ولا تُرسل لأي مكان.</p>
 </main>
+</div>
+<div id="exitView" class="view">
+<main class="hub">
+  <div class="jn-hero ex-hero">
+    <a href="#" class="jn-back">→ الرئيسية</a>
+    <i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i>
+    <div class="jn-logo">🧭</div>
+    <span class="jn-tag">من أول خطوة لآخر ورقة</span>
+    <h2>مسار إنهاء الخدمة</h2>
+    <p>اختر الحالة، أدخل البيانات، واستلم الحقوق والمستحقات والمواعيد والخطاب الجاهز في صفحة وحدة</p>
+    <div class="ex-steps" id="exSteps"><span class="on"><b>1</b>الحالة</span><i></i><span><b>2</b>البيانات</span><i></i><span><b>3</b>النتيجة</span></div>
+  </div>
+
+  <section class="ex-pane" id="exP1">
+    <h3 class="ex-h">وش صار مع الموظف؟</h3>
+    <div class="ex-cases" id="exCases"></div>
+  </section>
+
+  <section class="ex-pane" id="exP2" hidden>
+    <button type="button" class="ex-chg" id="exChg"></button>
+    <div class="calc ex-form">
+      <div class="otgrid ex-2">
+        <label>تاريخ المباشرة<input id="exStart" type="date"></label>
+        <label>تاريخ انتهاء العلاقة<input id="exEnd" type="date"></label>
+      </div>
+      <label>الأجر الشهري الأخير (الأساسي + البدلات الثابتة)<input id="exWage" type="number" inputmode="decimal" placeholder="مثال: 9000"></label>
+      <label>رصيد الإجازة السنوية غير المستخدم (أيام)<input id="exLeave" type="number" inputmode="decimal" placeholder="0"></label>
+      <label class="ex-only" data-for="resign">تاريخ تقديم الاستقالة<input id="exRes" type="date"></label>
+      <label class="ex-only" data-for="emp75 unfair">تاريخ تسليم الإشعار الكتابي<input id="exNoticeD" type="date"></label>
+      <label class="ex-chk ex-only" data-for="emp75 unfair"><input id="exNoNotice" type="checkbox"><span>لم يُلتزم بفترة الإشعار (60 يومًا من صاحب العمل)</span></label>
+      <label class="ex-chk ex-only" data-for="resign"><input id="ex87" type="checkbox"><span>موظفة خلال 6 أشهر من زواجها أو 3 أشهر من الوضع (المادة 87)</span></label>
+      <details class="ex-more"><summary>بيانات الخطاب (اختياري)</summary>
+        <label>اسم الموظف<input id="exName" type="text" autocomplete="off"></label>
+        <label>المسمى الوظيفي<input id="exTitle" type="text" autocomplete="off"></label>
+        <label>اسم المنشأة<input id="exCo" type="text" autocomplete="off"></label>
+      </details>
+      <p class="ex-priv">🔒 كل البيانات تبقى في جهازك، ما ينرسل منها شي.</p>
+      <button type="button" class="ex-go" id="exGo">اعرض النتيجة ‹</button>
+    </div>
+  </section>
+
+  <section class="ex-pane" id="exP3" hidden>
+    <div class="ex-total" id="exTotal"></div>
+    <div class="ex-card"><h4>💰 تفاصيل المستحقات</h4><div id="exRows"></div><div class="ex-bar" id="exBar"></div></div>
+    <div class="ex-card"><h4>📋 حقوق الموظف في هذه الحالة</h4><div id="exRights"></div></div>
+    <div class="ex-card"><h4>🗓️ المواعيد</h4><div class="ex-tl" id="exTl"></div></div>
+    <div class="ex-card"><h4>✅ قائمة إجراءات الموارد البشرية</h4><div id="exTodo"></div></div>
+    <div class="ex-acts">
+      <button type="button" id="exLetter">📄 الخطاب الجاهز</button>
+      <button type="button" id="exPrint">🧾 ملخص PDF</button>
+      <button type="button" id="exShare">💬 مشاركة</button>
+      <button type="button" id="exNew" class="ghost">↺ حالة جديدة</button>
+    </div>
+    <p class="ex-note" id="exNote"></p>
+  </section>
+</main>
+<div id="exDoc" class="ex-doc"></div>
 </div>
 <div id="calView" class="view">
 <main class="hub">
@@ -1788,6 +1910,7 @@ function route(){
   else if(h==="ask")v="askView";
   else if(h==="week")v="weekView";
   else if(h==="calendar")v="calView";
+  else if(h==="exit")v="exitView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
   else if(h==="gosi")v="gosiView";
@@ -2449,8 +2572,8 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     const I=[],P=(g,ic,t,sub,href,kw)=>I.push({g,ic,t,sub,href,k:N(t+" "+(sub||"")+" "+(kw||""))});
     const has=id=>!!document.getElementById(id);
     [["overtime","⏱️","حاسبة العمل الإضافي","اضافي ساعات اوفر تايم"],["eos","🧮","حاسبة مكافأة نهاية الخدمة","مكافاه نهايه خدمه استقاله"],["leave","🏖️","حاسبة الإجازات","اجازه سنويه رصيد بدل"],["gosi","🛡️","حاسبة التأمينات","تامينات اشتراك gosi"],["absence","⏰","حاسبة خصم الغياب","غياب خصم تاخير"],["saudization","🇸🇦","حاسبة التوطين","توطين نطاقات سعوده نسبه"],["salary","💵","حاسبة تقسيم الراتب","راتب سكن نقل اساسي صافي"],
-     ["bank","📄","بنك السير الذاتية","سير ذاتيه cv مرشحين"],["cvcheck","🔍","فاحص السيرة الذاتية","ats فحص سيره"],["cvbuild","✍️","صانع السيرة الذاتية","انشاء سيره cv"],["jobs","💼","الفرص الوظيفية","وظائف وظيفه توظيف"],["insurance","🩺","دليل مندوبي التأمين الطبي","تامين طبي مندوب"],["magazine","📰","مجلة المجتمع","مجله عدد"],["week","❓","سؤال الأسبوع","اختبار سؤال"],["join","🤝","انضم لمجتمعنا","انضمام قروب"],["templates","🗂️","نماذج الموارد البشرية","نماذج خطابات"],["jd","📋","الأوصاف الوظيفية","وصف وظيفي مهام"],["decisions","📜","قرارات التوطين","قرار توطين"],["platforms","🏛️","دليل المنصات الحكومية","قوى مدد مقيم"],["hrsys","🖥️","أنظمة الموارد البشرية","جسر نظام"],["calendar","📅","تقويم الموارد البشرية","مواعيد اجازات عيد يوم وطني تاسيس"],["ask","⚖️","المساعد النظامي","نظام العمل سؤال ماده"]]
-      .forEach(([h,ic,t,kw])=>{if(h==="calendar"||document.querySelector('a[href="#'+h+'"]'))P("الأدوات والأقسام",ic,t,"",'#'+h,kw)});
+     ["bank","📄","بنك السير الذاتية","سير ذاتيه cv مرشحين"],["cvcheck","🔍","فاحص السيرة الذاتية","ats فحص سيره"],["cvbuild","✍️","صانع السيرة الذاتية","انشاء سيره cv"],["jobs","💼","الفرص الوظيفية","وظائف وظيفه توظيف"],["insurance","🩺","دليل مندوبي التأمين الطبي","تامين طبي مندوب"],["magazine","📰","مجلة المجتمع","مجله عدد"],["week","❓","سؤال الأسبوع","اختبار سؤال"],["join","🤝","انضم لمجتمعنا","انضمام قروب"],["templates","🗂️","نماذج الموارد البشرية","نماذج خطابات"],["jd","📋","الأوصاف الوظيفية","وصف وظيفي مهام"],["decisions","📜","قرارات التوطين","قرار توطين"],["platforms","🏛️","دليل المنصات الحكومية","قوى مدد مقيم"],["hrsys","🖥️","أنظمة الموارد البشرية","جسر نظام"],["calendar","📅","تقويم الموارد البشرية","مواعيد اجازات عيد يوم وطني تاسيس"],["exit","🧭","مسار إنهاء الخدمة","استقاله فصل انهاء عقد مخالصه مستحقات مكافاه نهايه خدمه خطاب قبول استقاله اشعار"],["ask","⚖️","المساعد النظامي","نظام العمل سؤال ماده"]]
+      .forEach(([h,ic,t,kw])=>{if(h==="calendar"||h==="exit"||document.querySelector('a[href="#'+h+'"]'))P("الأدوات والأقسام",ic,t,"",'#'+h,kw)});
     J("tpldata").forEach(t=>P("النماذج","🗂️",t.t,t.c,"#templates"));
     J("jddata").forEach(t=>P("الأوصاف الوظيفية","📋",t.t,t.r?"يرتبط بـ "+t.r:"","#jd"));
     J("decdata").forEach(d=>P("قرارات التوطين","📜",d.t,(d.pct||"")+(d.start?" · "+d.start:""),"#decisions",(d.prof||[]).join(" ")));
@@ -2473,6 +2596,79 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()});
   }
 })();
+(function(){const $=id=>document.getElementById(id);if(!$("exitView"))return;
+  const x=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const C={
+    resign:{ic:"🚪",t:"الاستقالة",a:"م 79 مكرر",d:"الموظف قدّم استقالته"},
+    emp75:{ic:"🏢",t:"إنهاء من صاحب العمل بسبب مشروع",a:"م 75",d:"بإشعار كتابي قبل 60 يومًا"},
+    agree:{ic:"🤝",t:"إنهاء باتفاق الطرفين",a:"م 74",d:"بموافقة الموظف الكتابية"},
+    close:{ic:"🏭",t:"إغلاق المنشأة أو إنهاء النشاط",a:"م 74",d:"إغلاق نهائي، إنهاء النشاط، أو إفلاس"},
+    force:{ic:"🌪️",t:"قوة قاهرة",a:"م 74 · 87",d:"ظرف خارج عن إرادة الطرفين"},
+    retire:{ic:"🎓",t:"بلوغ سن التقاعد",a:"م 74",d:"وفق نظام التأمينات"},
+    a81:{ic:"⚖️",t:"ترك العمل لإخلال صاحب العمل",a:"م 81",d:"الموظف يحتفظ بكامل حقوقه"},
+    a80:{ic:"⛔",t:"فسخ العقد وفق المادة 80",a:"م 80",d:"بدون مكافأة ولا إشعار ولا تعويض",w:1},
+    prob:{ic:"⏳",t:"خلال فترة التجربة",a:"م 53",d:"إنهاء من أي طرف أثناء التجربة"},
+    unfair:{ic:"❗",t:"إنهاء بدون سبب مشروع",a:"م 77",d:"يستحق الموظف تعويضًا",w:1}};
+  let K=null;const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  const fmt=n=>Math.round(n).toLocaleString("en-US"),D=s=>s?new Date(s+"T12:00:00Z"):null,add=(d,n)=>{const t=new Date(d);t.setUTCDate(t.getUTCDate()+n);return t},
+    fd=d=>d?d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear():"—",iso=d=>d.toISOString().slice(0,10);
+  $("exCases").innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" class="ex-case${c.w?" warn":""}" data-k="${k}"><span class="ic">${c.ic}</span><em>${c.a}</em><b>${c.t}</b><small>${c.d}</small></button>`).join("");
+  const step=n=>{[1,2,3].forEach(i=>$("exP"+i).hidden=i!==n);[...$("exSteps").querySelectorAll("span")].forEach((s,i)=>{s.classList.toggle("on",i+1===n);s.classList.toggle("done",i+1<n)});document.getElementById("exitView").scrollIntoView({block:"start"});window.scrollTo({top:0,behavior:"smooth"})};
+  $("exEnd").value=new Date(Date.now()+10800000).toISOString().slice(0,10);
+  const chk=()=>{$("exGo").disabled=!($("exStart").value&&$("exEnd").value&&+$("exWage").value>0&&$("exEnd").value>$("exStart").value)};
+  ["exStart","exEnd","exWage"].forEach(i=>$(i).addEventListener("input",chk));chk();
+  $("exCases").addEventListener("click",e=>{const b=e.target.closest(".ex-case");if(!b)return;K=b.dataset.k;const c=C[K];
+    $("exChg").innerHTML=`<span>${c.ic}</span><b>${c.t}</b><small>تغيير ›</small>`;
+    document.querySelectorAll("#exP2 .ex-only").forEach(l=>l.hidden=!l.dataset.for.split(" ").includes(K));step(2)});
+  $("exChg").addEventListener("click",()=>step(1));
+  $("exNew").addEventListener("click",()=>step(1));
+  let R=null;
+  $("exGo").addEventListener("click",()=>{
+    const s=D($("exStart").value),e=D($("exEnd").value),w=+$("exWage").value,lv=Math.max(0,+$("exLeave").value||0),days=(e-s)/864e5,y=days/365;
+    const full=(Math.min(y,5)*.5+Math.max(y-5,0))*w;let f=1,fn="كاملة (المادة 84)";
+    if(K==="resign"){if($("ex87").checked){f=1;fn="كاملة (المادة 87)"}else{f=y<2?0:y<5?1/3:y<10?2/3:1;fn=y<2?"لا تستحق لخدمة أقل من سنتين (المادة 85)":y<5?"ثلث المكافأة (المادة 85)":y<10?"ثلثا المكافأة (المادة 85)":"كاملة (المادة 85)"}}
+    if(K==="force"){fn="كاملة (المادة 87)"}
+    if(K==="a80"||K==="prob"){f=0;fn=K==="a80"?"لا تستحق (المادة 80)":"لا تستحق خلال فترة التجربة (المادة 53)"}
+    const eos=full*f,lvc=w/30*lv,nt=((K==="emp75"||K==="unfair")&&$("exNoNotice").checked)?w*2:0,c77=K==="unfair"?Math.max(w/2*y,w*2):0;
+    const rows=[{c:"c-eos",b:"مكافأة نهاية الخدمة",s:fn+" · مدة الخدمة "+(Math.floor(y))+" سنة و"+Math.round((y%1)*12)+" شهر",v:eos},{c:"c-lv",b:"تعويض رصيد الإجازة",s:lv+" يوم × الأجر اليومي (المادة 111)",v:lvc}];
+    if(K==="emp75"||K==="unfair")rows.push({c:"c-nt",b:"تعويض فترة الإشعار",s:nt?"أجر 60 يومًا لعدم الالتزام بالإشعار (المادة 76)":"تم الالتزام بالإشعار",v:nt});
+    if(K==="unfair")rows.push({c:"c-77",b:"تعويض الإنهاء غير المشروع",s:"أجر 15 يومًا عن كل سنة، وبحد أدنى أجر شهرين (المادة 77)، ما لم يحدد العقد تعويضًا آخر",v:c77});
+    const tot=rows.reduce((a,r)=>a+r.v,0);
+    $("exTotal").innerHTML=`<small>إجمالي المستحقات التقديرية</small><strong><b id="exCount">0</b><i>ريال</i></strong><span>${C[K].ic} ${C[K].t} · ${C[K].a}</span>`;
+    $("exRows").innerHTML=rows.map(r=>`<div class="ex-row${r.v?"":" zero"}"><i class="${r.c}"></i><div><b>${r.b}</b><small>${x(r.s)}</small></div><strong>${fmt(r.v)}</strong></div>`).join("")+`<div class="ex-row"><i style="background:#cfd8e3"></i><div><b>الأجر المستحق حتى آخر يوم عمل</b><small>يُضاف حسب أيام الشهر الأخير</small></div><strong>+</strong></div>`;
+    $("exBar").innerHTML=rows.filter(r=>r.v).map(r=>`<i class="${r.c}" data-w="${tot?r.v/tot*100:0}"></i>`).join("");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$("exBar").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%")));
+    const el=$("exCount"),t0=performance.now(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tick=t=>{const p=RM?1:Math.min(1,(t-t0)/900),e2=1-Math.pow(1-p,3);el.textContent=fmt(tot*e2);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+    const rt=[[eos>0||f>0,"مكافأة نهاية الخدمة",K==="resign"?"م 85":K==="force"?"م 87":"م 84"],[1,"تعويض الإجازة","م 111"],[1,"شهادة خدمة مجانًا","م 64"],[1,"الأجور المستحقة",""]];
+    if(K==="emp75")rt.push([1,"إشعار كتابي قبل 60 يومًا أو أجرها","م 75 · 76"]);if(K==="unfair")rt.push([1,"تعويض الإنهاء غير المشروع","م 77"]);
+    if(K==="a80"||K==="prob")rt[0][0]=0;
+    $("exRights").innerHTML=rt.map(([ok,t,a])=>`<div class="ex-r${ok?"":" no"}"><i>${ok?"✓":"✕"}</i>${t}${a?`<em>${a}</em>`:""}</div>`).join("");
+    const tl=[];
+    if(K==="resign"&&$("exRes").value){const r=D($("exRes").value);tl.push([r,"تقديم الاستقالة","",1],[add(r,7),"آخر يوم للعدول عن الاستقالة","ما لم يقبلها صاحب العمل قبل ذلك (م 79 مكرر)"],[add(r,30),"تُعد مقبولة إذا لم يُرد عليها","ويجوز تأجيلها حتى 60 يومًا لمصلحة العمل بإشعار مكتوب مسبب"])}
+    if((K==="emp75"||K==="unfair")&&$("exNoticeD").value){const r=D($("exNoticeD").value);tl.push([r,"تسليم الإشعار الكتابي","",1],[add(r,60),"نهاية فترة الإشعار","60 يومًا من صاحب العمل (م 75)"])}
+    tl.push([e,"انتهاء العلاقة التعاقدية","",1],[add(e,7),"آخر موعد لتصفية المستحقات","خلال أسبوع على الأكثر من انتهاء العلاقة (م 88)",1]);
+    $("exTl").innerHTML=tl.sort((a,b)=>a[0]-b[0]).map(([d,b,s2,k])=>`<div class="ex-t${k?" key":""}"><small>${fd(d)}</small><b>${b}</b>${s2?`<span>${s2}</span>`:""}</div>`).join("");
+    const todo=[K==="resign"?"استلام الاستقالة كتابيًا والرد عليها":K==="emp75"||K==="unfair"?"تسليم الإشعار الكتابي للموظف وتوثيق استلامه":K==="agree"?"توقيع اتفاق الإنهاء مع موافقة الموظف الكتابية":K==="a80"?"التأكد من إتاحة الفرصة للموظف لإبداء أسباب اعتراضه (م 80)":"توثيق سبب انتهاء العلاقة",
+      "إخلاء الطرف واستلام العهد","توثيق إنهاء العقد في منصة قوى","استبعاد الموظف من التأمينات الاجتماعية","صرف المستحقات خلال أسبوع من انتهاء العلاقة (م 88)","تسليم شهادة الخدمة مجانًا (م 64)","توقيع المخالصة النهائية بعد الصرف"];
+    $("exTodo").innerHTML=todo.map(t=>`<label class="ex-do"><input type="checkbox"><span>${t}</span></label>`).join("");
+    $("exNote").textContent="النتيجة تقديرية للاسترشاد، والأجر المعتمد هو الأجر الفعلي الأخير (الأساسي وما يتقرر من زيادات). راجع نص النظام والعقد قبل الاعتماد.";
+    R={K,s,e,w,y,lv,rows,tot,eos,fn,name:$("exName").value.trim(),title:$("exTitle").value.trim(),co:$("exCo").value.trim()};step(3)});
+  const doc=html=>{const d=$("exDoc");if(d.parentNode!==document.body)document.body.appendChild(d);d.innerHTML=html;document.body.classList.add("ex-printing");setTimeout(()=>window.print(),60)};
+  addEventListener("afterprint",()=>document.body.classList.remove("ex-printing"));
+  const today=()=>fd(new Date(Date.now()+10800000));
+  const head=()=>`<div class="dh"><b>${x(R.co||"اسم المنشأة")}</b><span>التاريخ: ${today()}</span></div>`;
+  const foot=`<div class="ft">أُعد باستخدام مسار إنهاء الخدمة · مجتمع محترفي الموارد البشرية · hrqassim.github.io</div>`;
+  $("exPrint").addEventListener("click",()=>{if(!R)return;doc(head()+`<h1>ملخص مستحقات نهاية الخدمة</h1><table><tr><th>الموظف</th><td>${x(R.name||"—")}</td><th>المسمى</th><td>${x(R.title||"—")}</td></tr><tr><th>الحالة</th><td colspan="3">${C[R.K].t} (${C[R.K].a})</td></tr><tr><th>المباشرة</th><td>${fd(R.s)}</td><th>الانتهاء</th><td>${fd(R.e)}</td></tr><tr><th>الأجر الأخير</th><td>${fmt(R.w)} ريال</td><th>مدة الخدمة</th><td>${R.y.toFixed(2)} سنة</td></tr></table><table><tr><th>البند</th><th>الأساس</th><th>المبلغ (ريال)</th></tr>${R.rows.map(r=>`<tr><td>${r.b}</td><td>${x(r.s)}</td><td>${fmt(r.v)}</td></tr>`).join("")}<tr><th colspan="2">الإجمالي التقديري</th><th>${fmt(R.tot)}</th></tr></table><p style="font-size:12px;color:#666">يُضاف الأجر المستحق حتى آخر يوم عمل. المبالغ تقديرية وتخضع للمراجعة.</p><div class="sg"><span>إعداد: الموارد البشرية</span><span>اعتماد: ..................</span></div>`+foot)});
+  $("exLetter").addEventListener("click",()=>{if(!R)return;const n=x(R.name||"................"),t=x(R.title||"................"),co=x(R.co||"المنشأة");let h;
+    if(R.K==="resign")h=`<h1>خطاب قبول استقالة</h1><p>المكرم/ ${n} &nbsp; المحترم</p><p>السلام عليكم ورحمة الله وبركاته،</p><p>إشارةً إلى طلب الاستقالة المقدم منكم، نفيدكم بقبول استقالتكم من وظيفة (${t}) لدى ${co}، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.</p><p>نشكر لكم ما قدمتموه خلال فترة عملكم، ونتمنى لكم التوفيق.</p>`;
+    else if(R.K==="emp75"||R.K==="unfair")h=`<h1>إشعار إنهاء عقد عمل</h1><p>المكرم/ ${n} &nbsp; المحترم</p><p>السلام عليكم ورحمة الله وبركاته،</p><p>نشعركم بإنهاء عقد عملكم في وظيفة (${t}) لدى ${co} استنادًا إلى المادة (75) من نظام العمل، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.</p><p>السبب المشروع للإنهاء: ...................................................</p>`;
+    else h=`<h1>شهادة خدمة</h1><p>تشهد ${co} بأن السيد/ة ${n} عمل لديها بوظيفة (${t}) خلال الفترة من ${fd(R.s)} إلى ${fd(R.e)}، وقد أُعطيت له هذه الشهادة بناءً على طلبه دون أدنى مسؤولية على المنشأة.</p>`;
+    doc(head()+h+`<div class="sg"><span>المستلم: ..................</span><span>الموارد البشرية: ..................</span></div>`+foot)});
+  $("exShare").addEventListener("click",async()=>{if(!R)return;const t=`🧭 ملخص نهاية الخدمة\n${C[R.K].t} (${C[R.K].a})\n`+R.rows.map(r=>`• ${r.b}: ${fmt(r.v)} ريال`).join("\n")+`\nالإجمالي التقديري: ${fmt(R.tot)} ريال\n\nاحسبها بنفسك: https://hrqassim.github.io/#exit`;
+    try{if(navigator.share){await navigator.share({text:t});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(t)});
+})();
+
 route();
 
 </script>
