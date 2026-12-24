@@ -1061,6 +1061,16 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ex-pv-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px max(14px,env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
 .ex-pv-acts button{font:inherit;font-size:15px;font-weight:800;border:0;border-radius:14px;padding:13px;background:#fff;color:#20324C;cursor:pointer}
 .ex-pv-acts button.alt{background:rgba(255,255,255,.14);color:#fff}
+
+.ex-grp{display:grid;gap:10px;background:#F8FAFC;border-radius:16px;padding:12px}
+.ex-grp>b{font-size:14px;color:#20324C}.ex-grp>b small{font-size:11.5px;color:#83898F;font-weight:600}
+.ex-seg{display:grid;grid-template-columns:1fr 1fr;background:#E9EEF4;border-radius:12px;padding:3px;gap:3px}
+.ex-seg button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:9px;background:transparent;color:#4A5A70;cursor:pointer;transition:all .2s}
+.ex-seg button.on{background:#fff;color:#20324C;box-shadow:0 2px 6px rgba(32,50,76,.1)}
+.ex-row.ded strong{color:#B4533A}.ex-row.ded i{background:#F1C9BF}
+.ex-row.net{border-top:2px solid #20324C;margin-top:4px}.ex-row.net i{background:#20324C}.ex-row.net b{font-size:15px}.ex-row.net small{color:#35547D;font-weight:700}.ex-row.net strong{font-size:18px}
+.c-lm{background:#83898F}
+.ex-gr{position:relative;display:block;font-style:normal;font-size:12.5px;color:#C9D8E8;margin-top:2px}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1330,6 +1340,14 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
       </div>
       <label>الأجر الشهري الأخير (الأساسي + البدلات الثابتة)<input id="exWage" type="number" inputmode="decimal" placeholder="مثال: 9000"></label>
       <label>رصيد الإجازة السنوية غير المستخدم (أيام)<input id="exLeave" type="number" inputmode="decimal" placeholder="0"></label>
+      <div class="ex-grp"><b>💵 راتب الشهر الأخير</b>
+        <div class="ex-seg" id="exPaid"><button type="button" data-v="0" class="on">لم يُصرف</button><button type="button" data-v="1">تم صرفه</button></div>
+        <label id="exDaysL">أيام العمل في الشهر الأخير غير المدفوعة<input id="exDays" type="number" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <div class="ex-grp"><b>➖ الخصميات <small>(ديون ناشئة عن العمل · م 88)</small></b>
+        <div class="otgrid ex-2"><label>سلف وقروض<input id="exLoan" type="number" inputmode="decimal" placeholder="0"></label><label>عهد غير مسلّمة<input id="exAsset" type="number" inputmode="decimal" placeholder="0"></label></div>
+        <label>خصميات أخرى<input id="exOther" type="number" inputmode="decimal" placeholder="0"></label>
+      </div>
       <label class="ex-only" data-for="resign">تاريخ تقديم الاستقالة<input id="exRes" type="date"></label>
       <label class="ex-only" data-for="emp75 unfair">تاريخ تسليم الإشعار الكتابي<input id="exNoticeD" type="date"></label>
       <label class="ex-chk ex-only" data-for="emp75 unfair"><input id="exNoNotice" type="checkbox"><span>لم يُلتزم بفترة الإشعار (60 يومًا من صاحب العمل)</span></label>
@@ -2625,6 +2643,15 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     a80:{ic:"⛔",t:"فسخ العقد وفق المادة 80",a:"م 80",d:"بدون مكافأة ولا إشعار ولا تعويض",w:1},
     prob:{ic:"⏳",t:"خلال فترة التجربة",a:"م 53",d:"إنهاء من أي طرف أثناء التجربة"},
     unfair:{ic:"❗",t:"إنهاء بدون سبب مشروع",a:"م 77",d:"يستحق الموظف تعويضًا",w:1}};
+  const tafqeet=n=>{n=Math.round(n);if(!n)return "فقط صفر ريال لا غير";
+    const O=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"],
+      T=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"],Hh=["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة","تسعمائة"];
+    const u=k=>{const h=Math.floor(k/100),r=k%100,p=[];if(h)p.push(Hh[h]);if(r)p.push(r<20?O[r]:(r%10?O[r%10]+" و":"")+T[Math.floor(r/10)]);return p.join(" و")};
+    const sc=(k,one,two,pl,acc)=>k===1?one:k===2?two:k%100>=3&&k%100<=10?u(k)+" "+pl:(k%100>=11?u(k)+" "+acc:u(k)+" "+one);
+    const m=Math.floor(n/1e6),th=Math.floor(n%1e6/1000),r=n%1000,p=[];
+    if(m)p.push(sc(m,"مليون","مليونان","ملايين","مليونًا"));if(th)p.push(sc(th,"ألف","ألفان","آلاف","ألفًا"));if(r)p.push(u(r));
+    return "فقط "+p.join(" و")+" ريال سعودي لا غير"};
+  const HJ=(()=>{try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}catch(_){return null}})();
   let K=null;const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   const fmt=n=>Math.round(n).toLocaleString("en-US"),D=s=>s?new Date(s+"T12:00:00Z"):null,add=(d,n)=>{const t=new Date(d);t.setUTCDate(t.getUTCDate()+n);return t},
     fd=d=>d?d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear():"—",iso=d=>d.toISOString().slice(0,10);
@@ -2637,6 +2664,9 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     $("exChg").innerHTML=`<span>${c.ic}</span><b>${c.t}</b><small>تغيير ›</small>`;
     document.querySelectorAll("#exP2 .ex-only").forEach(l=>l.hidden=!l.dataset.for.split(" ").includes(K));step(2)});
   $("exChg").addEventListener("click",()=>step(1));
+  const syncDays=()=>{const v=$("exEnd").value;if(v&&!$("exDays").dataset.touched)$("exDays").value=+v.slice(8,10)};
+  $("exEnd").addEventListener("input",syncDays);$("exDays").addEventListener("input",()=>$("exDays").dataset.touched=1);syncDays();
+  $("exPaid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("exPaid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("exDaysL").hidden=b.dataset.v==="1"});
   $("exNew").addEventListener("click",()=>step(1));
   let R=null;
   $("exGo").addEventListener("click",()=>{
@@ -2649,10 +2679,13 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     const rows=[{c:"c-eos",b:"مكافأة نهاية الخدمة",s:fn+" · مدة الخدمة "+(Math.floor(y))+" سنة و"+Math.round((y%1)*12)+" شهر",v:eos},{c:"c-lv",b:"تعويض رصيد الإجازة",s:lv+" يوم × الأجر اليومي (المادة 111)",v:lvc}];
     if(K==="emp75"||K==="unfair")rows.push({c:"c-nt",b:"تعويض فترة الإشعار",s:nt?"أجر 60 يومًا لعدم الالتزام بالإشعار (المادة 76)":"تم الالتزام بالإشعار",v:nt});
     if(K==="unfair")rows.push({c:"c-77",b:"تعويض الإنهاء غير المشروع",s:"أجر 15 يومًا عن كل سنة، وبحد أدنى أجر شهرين (المادة 77)، ما لم يحدد العقد تعويضًا آخر",v:c77});
-    const tot=rows.reduce((a,r)=>a+r.v,0);
-    $("exTotal").innerHTML=`<small>إجمالي المستحقات التقديرية</small><strong><b id="exCount">0</b><i>ريال</i></strong><span>${C[K].ic} ${C[K].t} · ${C[K].a}</span>`;
-    $("exRows").innerHTML=rows.map(r=>`<div class="ex-row${r.v?"":" zero"}"><i class="${r.c}"></i><div><b>${r.b}</b><small>${x(r.s)}</small></div><strong>${fmt(r.v)}</strong></div>`).join("")+`<div class="ex-row"><i style="background:#cfd8e3"></i><div><b>الأجر المستحق حتى آخر يوم عمل</b><small>يُضاف حسب أيام الشهر الأخير</small></div><strong>+</strong></div>`;
-    $("exBar").innerHTML=rows.filter(r=>r.v).map(r=>`<i class="${r.c}" data-w="${tot?r.v/tot*100:0}"></i>`).join("");
+    const paid=$("exPaid").querySelector(".on").dataset.v==="1",ld=paid?0:Math.max(0,+$("exDays").value||0),lmw=w/30*ld;
+    rows.unshift({c:"c-lm",b:"أجر الشهر الأخير",s:paid?"تم صرفه":ld+" يوم عمل غير مدفوعة × الأجر اليومي",v:lmw});
+    const ded=[["سلف وقروض",+$("exLoan").value||0],["عهد غير مسلّمة",+$("exAsset").value||0],["خصميات أخرى",+$("exOther").value||0]].filter(d=>d[1]>0);
+    const gross=rows.reduce((a,r)=>a+r.v,0),dsum=ded.reduce((a,d)=>a+d[1],0),tot=Math.max(0,gross-dsum);
+    $("exTotal").innerHTML=`<small>${dsum?"صافي المستحقات بعد الخصميات":"إجمالي المستحقات التقديرية"}</small><strong><b id="exCount">0</b><i>ريال</i></strong>${dsum?`<em class="ex-gr">الإجمالي ${fmt(gross)} − خصميات ${fmt(dsum)}</em>`:""}<span>${C[K].ic} ${C[K].t} · ${C[K].a}</span>`;
+    $("exRows").innerHTML=rows.map(r=>`<div class="ex-row${r.v?"":" zero"}"><i class="${r.c}"></i><div><b>${r.b}</b><small>${x(r.s)}</small></div><strong>${fmt(r.v)}</strong></div>`).join("")+ded.map(d=>`<div class="ex-row ded"><i></i><div><b>${d[0]}</b><small>تُخصم من المستحقات (م 88)</small></div><strong dir="ltr">−${fmt(d[1])}</strong></div>`).join("")+`<div class="ex-row net"><i></i><div><b>${dsum?"الصافي":"الإجمالي"}</b><small>${tafqeet(tot)}</small></div><strong>${fmt(tot)}</strong></div>`;
+    $("exBar").innerHTML=rows.filter(r=>r.v).map(r=>`<i class="${r.c}" data-w="${gross?r.v/gross*100:0}"></i>`).join("");
     requestAnimationFrame(()=>requestAnimationFrame(()=>$("exBar").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%")));
     const el=$("exCount"),t0=performance.now(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tick=t=>{const p=RM?1:Math.min(1,(t-t0)/900),e2=1-Math.pow(1-p,3);el.textContent=fmt(tot*e2);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
@@ -2669,22 +2702,31 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
       "إخلاء الطرف واستلام العهد","توثيق إنهاء العقد في منصة قوى","استبعاد الموظف من التأمينات الاجتماعية","صرف المستحقات خلال أسبوع من انتهاء العلاقة (م 88)","تسليم شهادة الخدمة مجانًا (م 64)","توقيع المخالصة النهائية بعد الصرف"];
     $("exTodo").innerHTML=todo.map(t=>`<label class="ex-do"><input type="checkbox"><span>${t}</span></label>`).join("");
     $("exNote").textContent="النتيجة تقديرية للاسترشاد، والأجر المعتمد هو الأجر الفعلي الأخير (الأساسي وما يتقرر من زيادات). راجع نص النظام والعقد قبل الاعتماد.";
-    R={K,s,e,w,y,lv,rows,tot,eos,fn,name:$("exName").value.trim(),title:$("exTitle").value.trim(),co:$("exCo").value.trim()};step(3)});
+    R={K,s,e,w,y,lv,rows,tot,gross,ded,dsum,paid,ld,eos,fn,name:$("exName").value.trim(),title:$("exTitle").value.trim(),co:$("exCo").value.trim()};step(3)});
   /* ---- PDF: draw A4 on canvas (Arabic shaping native), embed JPEG in a minimal PDF ---- */
   const W=1240,H=1754,M=96,FF='"Cairo",system-ui,sans-serif';
   const wrap=(ctx,t,mw)=>{const out=[];String(t).split("\n").forEach(par=>{let line="";par.split(" ").forEach(wd=>{const tr=line?line+" "+wd:wd;if(ctx.measureText(tr).width>mw&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out};
-  const render=blocks=>{const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.direction="rtl";g.textBaseline="top";let y=M;const R0=W-M,L0=M;
+  const render=blocks=>{const c=document.createElement("canvas");c.width=W;c.height=H*1.6;const HH=c.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,HH);g.direction="rtl";g.textBaseline="top";let y=M;const R0=W-M,L0=M;
     const font=(sz,wt)=>g.font=`${wt||400} ${sz}px ${FF}`;
     blocks.forEach(b=>{
-      if(b.t==="head"){font(34,800);g.fillStyle="#20324C";g.textAlign="right";g.fillText(b.co,R0,y);font(22,500);g.fillStyle="#6B7785";g.textAlign="left";g.direction="ltr";g.fillText(b.date,L0,y+8);g.direction="rtl";y+=62;g.fillStyle="#20324C";g.fillRect(L0,y,R0-L0,5);y+=44}
+      if(b.t==="head"){g.fillStyle="#20324C";g.fillRect(0,0,W,150);g.fillStyle="#35547D";g.fillRect(0,150,W,8);font(38,800);g.fillStyle="#fff";g.textAlign="right";g.fillText(b.co,R0,52);
+          font(21,600);g.fillStyle="#C9D8E8";g.textAlign="left";g.fillText(b.date,L0,44);if(b.hj)g.fillText(b.hj,L0,80);y=206}
+      else if(b.t==="sec"){font(26,800);g.fillStyle="#35547D";g.textAlign="right";g.fillText(b.text,R0,y);y+=40;g.fillStyle="#E3E9F0";g.fillRect(L0,y,R0-L0,2);y+=18}
+      else if(b.t==="box"){font(26,600);const ln=wrap(g,b.sub,R0-L0-60),bh=96+ln.length*40;g.fillStyle="#EEF3F8";g.fillRect(L0,y,R0-L0,bh);g.fillStyle="#20324C";g.fillRect(R0-10,y,10,bh);
+          font(26,700);g.fillStyle="#35547D";g.textAlign="right";g.fillText(b.label,R0-30,y+20);font(40,900);g.fillStyle="#20324C";g.textAlign="left";g.direction="ltr";g.fillText(b.val,L0+28,y+12);g.direction="rtl";
+          font(24,600);g.fillStyle="#20324C";g.textAlign="right";ln.forEach((l,i)=>g.fillText(l,R0-30,y+72+i*40));y+=bh+30}
+      else if(b.t==="ack"){g.strokeStyle="#CFD8E3";g.lineWidth=2;font(24,500);const ln=wrap(g,b.text,R0-L0-48),bh=ln.length*44+150;g.strokeRect(L0,y,R0-L0,bh);font(26,800);g.fillStyle="#20324C";g.textAlign="right";g.fillText("إقرار واستلام",R0-24,y+20);
+          font(24,500);g.fillStyle="#1d2a3a";ln.forEach((l,i)=>g.fillText(l,R0-24,y+64+i*44));const yy=y+bh-52;font(23,600);g.fillText("الاسم: ............................",R0-24,yy);g.textAlign="center";g.fillText("التوقيع: ....................",W/2,yy);g.textAlign="left";g.fillText("التاريخ: ......../......../............",L0+24,yy);y+=bh+30}
       else if(b.t==="h1"){font(40,800);g.fillStyle="#20324C";g.textAlign="center";g.fillText(b.text,W/2,y);y+=84}
       else if(b.t==="p"){font(b.sz||27,b.wt||500);g.fillStyle=b.c||"#1d2a3a";g.textAlign="right";wrap(g,b.text,R0-L0).forEach(l=>{g.fillText(l,R0,y);y+=(b.sz||27)*1.95});y+=10}
       else if(b.t==="table"){const cw=b.w.map(f=>f*(R0-L0));b.rows.forEach((row,ri)=>{font(24,600);const lines=row.map((cell,ci)=>wrap(g,cell.v,cw[ci]-28));const rh=Math.max(...lines.map(l=>l.length))*38+26;let x=R0;
           row.forEach((cell,ci)=>{const w=cw[ci];if(cell.h){g.fillStyle="#EEF3F8";g.fillRect(x-w,y,w,rh)}g.strokeStyle="#CFD8E3";g.lineWidth=2;g.strokeRect(x-w,y,w,rh);font(24,cell.h?800:500);g.fillStyle="#1d2a3a";g.textAlign="right";lines[ci].forEach((l,li)=>g.fillText(l,x-14,y+14+li*38));x-=w});y+=rh});y+=26}
       else if(b.t==="sig"){y+=50;font(26,600);g.fillStyle="#1d2a3a";g.textAlign="right";g.fillText(b.r,R0,y);g.textAlign="left";g.fillText(b.l,L0,y);y+=70}
     });
-    font(19,500);g.fillStyle="#8A94A0";g.textAlign="center";g.fillStyle="#E3E9F0";g.fillRect(L0,H-M+10,R0-L0,2);g.fillStyle="#8A94A0";g.fillText("أُعد باستخدام مسار إنهاء الخدمة · مجتمع محترفي الموارد البشرية · hrqassim.github.io",W/2,H-M+26);
-    return c};
+    const need=Math.max(H,y+90),k=H/need,o=document.createElement("canvas");o.width=W;o.height=H;const q=o.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,W,H);if(blocks[0]&&blocks[0].t==="head"){q.fillStyle="#20324C";q.fillRect(0,0,W,150*k);q.fillStyle="#35547D";q.fillRect(0,150*k,W,8*k)}
+    q.drawImage(c,0,0,W,need,(W-W*k)/2,0,W*k,H);
+    q.direction="rtl";q.textBaseline="top";q.font=`500 19px ${FF}`;q.fillStyle="#E3E9F0";q.fillRect(M,H-58,W-2*M,2);q.fillStyle="#8A94A0";q.textAlign="center";q.fillText("أُعد باستخدام مسار إنهاء الخدمة · مجتمع محترفي الموارد البشرية · hrqassim.github.io",W/2,H-46);
+    return o};
   const pdfFromJpeg=(jpg,iw,ih)=>{const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);len+=u.length};
     const PW=595.28,PH=841.89,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
     push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
@@ -2709,12 +2751,19 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   $("exPvOpen").addEventListener("click",()=>PV&&pvSave());
   $("exPvShare").addEventListener("click",async()=>{if(!PV)return;try{if(navigator.canShare&&navigator.canShare({files:[PV.file]})){await navigator.share({files:[PV.file],title:PV.name});return}}catch(e){if(e&&e.name==="AbortError")return}pvSave()});
   const today=()=>fd(new Date(Date.now()+10800000));
-  const head=()=>({t:"head",co:R.co||"اسم المنشأة",date:"التاريخ: "+today()});
+  const head=()=>{const n=new Date(Date.now()+10800000);return {t:"head",co:R.co||"اسم المنشأة",date:today()+" م",hj:HJ?HJ.format(n).replace(/\s*هـ$/,"")+" هـ":""}};
   const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:""};
-  $("exPrint").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);try{await makePDF([head(),{t:"h1",text:"ملخص مستحقات نهاية الخدمة"},
-    {t:"table",w:[.2,.3,.2,.3],rows:[[{v:"الموظف",h:1},{v:R.name||"—"},{v:"المسمى",h:1},{v:R.title||"—"}],[{v:"الحالة",h:1},{v:C[R.K].t+" ("+C[R.K].a+")"},{v:"مدة الخدمة",h:1},{v:R.y.toFixed(2)+" سنة"}],[{v:"المباشرة",h:1},{v:fd(R.s)},{v:"الانتهاء",h:1},{v:fd(R.e)}],[{v:"الأجر الأخير",h:1},{v:fmt(R.w)+" ريال"},{v:"رصيد الإجازة",h:1},{v:R.lv+" يوم"}]]},
-    {t:"table",w:[.28,.5,.22],rows:[[{v:"البند",h:1},{v:"الأساس",h:1},{v:"المبلغ (ريال)",h:1}],...R.rows.map(r=>[{v:r.b},{v:r.s},{v:fmt(r.v)}]),[{v:"الإجمالي التقديري",h:1},{v:"",h:1},{v:fmt(R.tot),h:1}]]},
-    {t:"p",text:"يُضاف الأجر المستحق حتى آخر يوم عمل. المبالغ تقديرية وتخضع للمراجعة وفق نظام العمل والعقد.",sz:21,c:"#6B7785"},{t:"sig",r:"إعداد: الموارد البشرية",l:"اعتماد: ..................."}],"ملخص-المستحقات")}finally{busy(b,0)}});
+  $("exPrint").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);try{
+    const itemRows=R.rows.filter(r=>r.v||r.c==="c-eos").map(r=>[{v:r.b},{v:r.s},{v:fmt(r.v)}]),dedRows=R.ded.map(d=>[{v:d[0]},{v:"خصم دين ناشئ عن العمل (م 88)"},{v:"−"+fmt(d[1])}]);
+    await makePDF([head(),{t:"h1",text:"ملخص مستحقات نهاية الخدمة والمخالصة"},
+    {t:"sec",text:"بيانات الموظف"},
+    {t:"table",w:[.2,.3,.2,.3],rows:[[{v:"الموظف",h:1},{v:R.name||"—"},{v:"المسمى",h:1},{v:R.title||"—"}],[{v:"سبب الانتهاء",h:1},{v:C[R.K].t+" ("+C[R.K].a+")"},{v:"مدة الخدمة",h:1},{v:R.y.toFixed(2)+" سنة"}],[{v:"المباشرة",h:1},{v:fd(R.s)},{v:"الانتهاء",h:1},{v:fd(R.e)}],[{v:"الأجر الأخير",h:1},{v:fmt(R.w)+" ريال"},{v:"راتب آخر شهر",h:1},{v:R.paid?"تم صرفه":"لم يُصرف ("+R.ld+" يوم)"}]]},
+    {t:"sec",text:"المستحقات والخصميات"},
+    {t:"table",w:[.28,.5,.22],rows:[[{v:"البند",h:1},{v:"الأساس",h:1},{v:"المبلغ (ريال)",h:1}],...itemRows,...(R.dsum?[[{v:"إجمالي المستحقات",h:1},{v:"",h:1},{v:fmt(R.gross),h:1}],...dedRows]:[])]},
+    {t:"box",label:R.dsum?"صافي المستحقات":"إجمالي المستحقات",val:fmt(R.tot)+" ريال",sub:tafqeet(R.tot)},
+    {t:"sig",r:"إعداد: الموارد البشرية ...................",l:"الاعتماد والختم: ..................."},
+    {t:"ack",text:`أقر أنا الموقع أدناه/ ${R.name||"..............................."} بأنني استلمت من ${R.co||"المنشأة"} كامل مستحقاتي النظامية المبينة أعلاه بمبلغ وقدره (${fmt(R.tot)}) ريال، وهي ${tafqeet(R.tot).replace(/^فقط /,"")}، وأن ذمة المنشأة بريئة من أي مطالبة تتعلق بهذه المستحقات.`},
+    ],"ملخص-المستحقات")}finally{busy(b,0)}});
   $("exLetter").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);const n=R.name||"................",t=R.title||"................",co=R.co||"المنشأة";let bl,nm;
     if(R.K==="resign"){nm="خطاب-قبول-استقالة";bl=[{t:"h1",text:"خطاب قبول استقالة"},{t:"p",text:"المكرم/ "+n+"     المحترم",wt:700},{t:"p",text:"السلام عليكم ورحمة الله وبركاته،"},{t:"p",text:`إشارةً إلى طلب الاستقالة المقدم منكم، نفيدكم بقبول استقالتكم من وظيفة (${t}) لدى ${co}، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.`},{t:"p",text:"نشكر لكم ما قدمتموه خلال فترة عملكم، ونتمنى لكم التوفيق."}]}
     else if(R.K==="emp75"){nm="إشعار-إنهاء-عقد";bl=[{t:"h1",text:"إشعار إنهاء عقد عمل"},{t:"p",text:"المكرم/ "+n+"     المحترم",wt:700},{t:"p",text:"السلام عليكم ورحمة الله وبركاته،"},{t:"p",text:`نشعركم بإنهاء عقد عملكم في وظيفة (${t}) لدى ${co} استنادًا إلى المادة (75) من نظام العمل، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.`},{t:"p",text:"السبب المشروع للإنهاء: ..................................................................."}]}
