@@ -912,7 +912,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .hx-search{display:none!important}
 .st-srch{display:none}
 @media (min-width:760px){.b-srch{display:none!important}.b-stats{flex-wrap:wrap!important;row-gap:12px!important}.st-srch{flex:0 0 100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;color:#6B7785;text-align:right;cursor:pointer;padding:13px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(238,245,252,.65));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 6px 18px rgba(32,50,76,.07),inset 0 1px 0 #fff}.st-srch svg{width:18px;height:18px;flex:none;color:#5B91BD}}
-.sw-cal{flex:2;background:linear-gradient(135deg,#20324C,#35547D);color:#fff;margin-inline-start:-22px;padding-inline-start:36px!important;z-index:2;text-decoration:none;justify-content:space-between!important;gap:6px;overflow:hidden}
+.sw-cal{flex:1;margin-inline-start:0!important;padding-inline-start:20px!important;background:linear-gradient(135deg,#20324C,#35547D);color:#fff;margin-inline-start:-22px;padding-inline-start:36px!important;z-index:2;text-decoration:none;justify-content:space-between!important;gap:6px;overflow:hidden}
 .sw-cal small{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.75)}
 .clt-in{transition:opacity .45s ease,transform .45s ease}.clt-in.out{opacity:0;transform:translateY(6px)}
 .sw-cal .clt-in b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:800;line-height:1.45}
@@ -946,7 +946,6 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
   <section class="b b-stats">
     <button class="st-srch srch-open" type="button" aria-label="بحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>ابحث عن نموذج، وظيفة، قرار، حاسبة…</span></button>
-    <div class="sw sw1"><b id="stCv">0</b><span>سيرة ذاتية</span></div>
     <a class="sw sw-cal" href="#calendar" id="clTile"><small>📅 تقويم الموارد البشرية</small><div class="clt-in" id="clTileIn"><b>…</b><span></span></div><i class="clt-dots" id="clTileDots"></i></a>
   </section>
 
@@ -2319,7 +2318,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
       const pm=m===1?12:m-1;ev.push({d:iso(yy,m,15),t:"آخر يوم لسداد اشتراكات التأمينات",s:"عن شهر "+MON[pm-1]+"، وبعده غرامة 2%",k:"gosi"})}
     up=ev.filter(e=>(e.e||e.d)>=today&&e.d<=end).sort((a,b)=>a.d<b.d?-1:1);
   }
-  if($("clTile")){const L=up.slice(0,5),box=$("clTileIn"),dots=$("clTileDots");let k=0;
+  if($("clTile")){const L=up.slice(0,10),box=$("clTileIn"),dots=$("clTileDots");let k=0;
     const show=()=>{const e=L[k];if(!e)return;const a=dd(e.d);box.innerHTML=`<b>${x(e.t.replace(/^توطين: /,"توطين "))}</b><span>${a[0]} ${a[1]} · ${dl(e)}</span>`;dots.innerHTML=L.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("")};
     show();if(L.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden)return;box.classList.add("out");setTimeout(()=>{k=(k+1)%L.length;show();box.classList.remove("out")},450)},4200);}
   if($("clList")){
