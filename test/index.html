@@ -1080,7 +1080,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-c img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#20324C}
 .ig-c div{padding:9px 11px 11px}.ig-c b{display:block;font-size:13.5px;color:#20324C;line-height:1.5}.ig-c small{font-size:11.5px;color:#83898F;font-weight:600}
 .ig-c em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#35547D;background:#EEF3F8;border-radius:999px;padding:2px 8px;margin-bottom:4px}
-.ig-hero .jn-logo{font-size:46px;line-height:1}
+.ig-hero .jn-logo{display:none}
 .ig-c i.nw{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:800;background:#D9534F;color:#fff;border-radius:999px;padding:2px 8px}
 .ig-v{position:fixed;inset:0;z-index:300;background:rgba(20,30,46,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;animation:exIn .3s ease}.ig-v[hidden]{display:none}
 .ig-sb{font-size:11px!important;font-weight:800;background:rgba(255,255,255,.16)!important;border-radius:999px!important;padding:3px 10px!important;color:#fff}
@@ -1112,6 +1112,17 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-hl b{font-size:16.5px!important;line-height:1.45!important;margin:0 0 2px!important;display:block!important}
 .ig-hl small{display:block;line-height:1.5}
 .ig-hl span{display:inline-block!important;margin-top:10px!important;position:static!important}
+
+.ig-fan{position:relative;height:118px;width:220px;margin:18px auto 4px}
+.ig-fan img{position:absolute;top:6px;left:50%;width:78px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ig-fan img:nth-child(1){transform:translateX(-50%) rotate(0deg);z-index:3}
+.ig-fan img:nth-child(2){transform:translateX(-112%) rotate(-11deg) translateY(8px);z-index:2;opacity:.92}
+.ig-fan img:nth-child(3){transform:translateX(12%) rotate(11deg) translateY(8px);z-index:1;opacity:.92}
+.ig-hero:hover .ig-fan img:nth-child(2){transform:translateX(-122%) rotate(-14deg) translateY(4px)}.ig-hero:hover .ig-fan img:nth-child(3){transform:translateX(22%) rotate(14deg) translateY(4px)}
+.ig-fan img{animation:igFan .7s cubic-bezier(.2,.8,.2,1) both}.ig-fan img:nth-child(2){animation-delay:.08s}.ig-fan img:nth-child(3){animation-delay:.16s}
+@keyframes igFan{from{opacity:0;translate:0 14px}}
+.ig-trust{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#DDE7F2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 14px}
+@media (prefers-reduced-motion:reduce){.ig-fan img{animation:none;transition:none}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1365,7 +1376,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <span class="jn-tag">تصاميم جاهزة للنشر</span>
     <h2>مكتبة الإنفوجرافيك</h2>
     <p>نظام العمل والحسابات والمواعيد بصورة وحدة، حمّلها وشاركها مع فريقك</p>
-    <div class="ig-count"><b id="igN">0</b> تصميم</div>
+    <div class="ig-fan" id="igFan" aria-hidden="true"></div><div class="ig-trust">✅ موثّقة بأرقام المواد والمصادر الرسمية</div>
   </div>
   <div class="cf ig-f" id="igF"></div>
   <div class="ig-grid" id="igGrid"></div>
@@ -2845,7 +2856,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const base=location.pathname.startsWith("/test/")?"../infographics/":"infographics/";
   const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],fd=d=>{const t=new Date(d+"T12:00:00Z");return t.getUTCDate()+" "+MON[t.getUTCMonth()]+" "+t.getUTCFullYear()};
   const newest=D.reduce((a,g)=>g.d>a?g.d:a,"");let F="";
-  $("igN").textContent=D.length;
+  $("igFan").innerHTML=[...D].sort((a,b)=>a.d<b.d?1:-1).slice(0,3).map(g=>`<img src="${base}${x(g.id)}-t.jpg" alt="">`).join("");
   const used=[...new Set(D.map(g=>g.s))];
   $("igF").innerHTML=`<button type="button" class="on" data-f="">الكل</button>`+used.map(k=>`<button type="button" data-f="${k}">${S[k]||k}</button>`).join("");
   const card=(g,i,nw)=>`<button type="button" class="ig-c" title="${x(S[g.s]||"")}" data-id="${x(g.id)}" style="animation-delay:${Math.min(i,8)*40}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${nw?'<i class="nw">جديد</i>':""}<div><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`;
