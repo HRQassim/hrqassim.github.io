@@ -1090,6 +1090,19 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-acts button,.ig-acts a{font:inherit;font-size:14.5px;font-weight:800;border:0;border-radius:14px;padding:12px;background:#fff;color:#20324C;cursor:pointer;text-align:center;text-decoration:none}
 .ig-acts .alt{background:rgba(255,255,255,.14);color:#fff}.ig-acts a{grid-column:1/-1}
 @media (min-width:760px){.ig-grid{grid-template-columns:repeat(4,1fr)}}
+
+.ig-grid{grid-template-columns:repeat(3,1fr)!important;gap:9px!important}
+.ig-grid .ig-c div{padding:7px 8px 9px}.ig-grid .ig-c b{font-size:12px}.ig-grid .ig-c small{font-size:10.5px}
+.ig-hl{display:flex;gap:14px;align-items:center;width:100%;border:0;font:inherit;text-align:right;cursor:pointer;background:linear-gradient(135deg,#20324C,#35547D);color:#fff;border-radius:22px;padding:12px;margin-bottom:16px;box-shadow:0 12px 28px rgba(32,50,76,.22)}
+.ig-hl img{width:108px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.ig-hl div{flex:1;min-width:0;position:relative}.ig-hl .nw{position:static!important;display:inline-block;margin-bottom:6px}
+.ig-hl em{display:block;font-style:normal;font-size:12px;color:#BFD6EC;font-weight:700}.ig-hl b{display:block;font-size:17px;line-height:1.45;margin:2px 0}.ig-hl small{font-size:12px;color:#C9D8E8}
+.ig-hl span{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;background:#fff;color:#20324C;border-radius:999px;padding:5px 12px}
+#igGrid{min-width:0;max-width:100%}.ig-shelves{display:block;min-width:0}.ig-sh{margin-bottom:14px;min-width:0}.ig-shh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px}.ig-shh b{font-size:15px;color:#20324C}
+.ig-shh button{font:inherit;font-size:12.5px;font-weight:700;color:#35547D;background:none;border:0;cursor:pointer}
+.ig-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ig-row::-webkit-scrollbar{display:none}
+.ig-row .ig-c{flex:none;width:128px;scroll-snap-align:start}.ig-row .ig-c div{padding:7px 8px 9px}.ig-row .ig-c b{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ig-row .ig-c small{font-size:10.5px}
+@media (min-width:760px){.ig-grid{grid-template-columns:repeat(5,1fr)!important}.ig-row .ig-c{width:160px}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -2826,7 +2839,12 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   $("igN").textContent=D.length;
   const used=[...new Set(D.map(g=>g.s))];
   $("igF").innerHTML=`<button type="button" class="on" data-f="">الكل</button>`+used.map(k=>`<button type="button" data-f="${k}">${S[k]||k}</button>`).join("");
-  const draw=()=>{$("igGrid").innerHTML=D.filter(g=>!F||g.s===F).map((g,i)=>`<button type="button" class="ig-c" data-id="${x(g.id)}" style="animation-delay:${i*50}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${i===0&&!F?'<i class="nw">جديد</i>':""}<div><em>${x(S[g.s]||"")}</em><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`).join("")};
+  const card=(g,i,nw)=>`<button type="button" class="ig-c" data-id="${x(g.id)}" style="animation-delay:${Math.min(i,8)*40}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${nw?'<i class="nw">جديد</i>':""}<div><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`;
+  const draw=()=>{const L=[...D].sort((a,b)=>a.d<b.d?1:-1);
+    if(F){$("igGrid").className="ig-grid";$("igGrid").innerHTML=L.filter(g=>g.s===F).map((g,i)=>card(g,i)).join("");return}
+    $("igGrid").className="ig-shelves";const top=L[0];
+    $("igGrid").innerHTML=(top?`<button type="button" class="ig-hl" data-id="${x(top.id)}"><img src="${base}${x(top.id)}-t.jpg" alt=""><div><i class="nw">الأحدث</i><em>${x(S[top.s]||"")}</em><b>${x(top.t)}</b><small>${fd(top.d)}</small><span>اعرض التصميم ‹</span></div></button>`:"")+
+      used.map(k=>{const G=L.filter(g=>g.s===k);return `<section class="ig-sh"><div class="ig-shh"><b>${S[k]||k}</b><button type="button" data-more="${k}">الكل (${G.length}) ‹</button></div><div class="ig-row">${G.map((g,i)=>card(g,i)).join("")}</div></section>`}).join("")};
   draw();
   $("igF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;$("igF").querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));draw()});
   let cur=null;
@@ -2834,7 +2852,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     $("igGo").href=g.go||"#";$("igGo").textContent="🔗 "+(g.go_t||"الأداة المرتبطة");$("igGo").hidden=!g.go;$("igV").hidden=false;document.documentElement.style.overflow="hidden";
     try{gtag("event","ig_open",{ig:g.id})}catch(_){}};
   const close=()=>{$("igV").hidden=true;document.documentElement.style.overflow="";if(location.hash.startsWith("#info-"))history.replaceState(null,"","#info")};
-  $("igGrid").addEventListener("click",e=>{const c=e.target.closest(".ig-c");if(c)open(c.dataset.id)});
+  $("igGrid").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){const b=$("igF").querySelector(`[data-f="${m.dataset.more}"]`);if(b)b.click();window.scrollTo({top:$("igF").offsetTop-10,behavior:"smooth"});return}const c=e.target.closest(".ig-c,.ig-hl");if(c)open(c.dataset.id)});
   $("igX").addEventListener("click",close);$("igGo").addEventListener("click",()=>{$("igV").hidden=true;document.documentElement.style.overflow=""});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("igV").hidden)close()});
   const file=async()=>{const r=await fetch(base+cur.id+".jpg");const b=await r.blob();return new File([b],cur.t.replace(/\s+/g,"-")+".jpg",{type:"image/jpeg"})};
