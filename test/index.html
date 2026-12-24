@@ -1113,7 +1113,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-hl small{display:block;line-height:1.5}
 .ig-hl span{display:inline-block!important;margin-top:10px!important;position:static!important}
 
-.ig-fan{position:relative;height:128px;width:220px;margin:20px auto 6px;touch-action:pan-y}
+.ig-fan{position:relative;height:236px;width:300px;max-width:100%;margin:26px auto 10px;touch-action:pan-y}
 .ig-fan img{position:absolute;top:6px;left:50%;width:78px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .ig-fan img{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .ig-fan img.c{transform:translateX(-50%) rotate(0deg) scale(1.08);z-index:3;opacity:1}
@@ -1127,6 +1127,15 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 @keyframes igFan{from{opacity:0;translate:0 14px}}
 .ig-trust{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#DDE7F2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 14px}
 @media (prefers-reduced-motion:reduce){.ig-fan img{animation:none;transition:none}}
+
+.ig-fan img{width:150px!important;border-radius:14px!important;border-width:3px!important;top:4px!important}
+.ig-fan img.l{transform:translateX(-122%) rotate(-10deg) translateY(16px) scale(.9)!important}
+.ig-fan img.r{transform:translateX(22%) rotate(10deg) translateY(16px) scale(.9)!important}
+.ig-fan img.c{transform:translateX(-50%) scale(1.04)!important}
+.ig-fb{top:92px!important;width:40px!important;height:40px!important;font-size:22px!important}.ig-fb.nx{left:-38px!important}.ig-fb.pv{right:-38px!important}
+.ig-cap b{font-size:17px!important}.ig-cap span{font-size:13px!important}
+.ig-hero{padding-bottom:30px!important}
+.ig-hint{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1380,10 +1389,10 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <span class="jn-tag">تصاميم جاهزة للنشر</span>
     <h2>مكتبة الإنفوجرافيك</h2>
     <p>نظام العمل والحسابات والمواعيد بصورة وحدة، حمّلها وشاركها مع فريقك</p>
-    <div class="ig-fan" id="igFan" role="group" aria-label="تصفح التصاميم"></div><div class="ig-cap" id="igCap"></div><div class="ig-trust">✅ موثّقة بأرقام المواد والمصادر الرسمية</div>
+    <div class="ig-fan" id="igFan" role="group" aria-label="تصفح التصاميم"></div><div class="ig-cap" id="igCap"></div><div class="ig-trust">✅ موثّقة بأرقام المواد والمصادر الرسمية</div><span class="ig-hint">👆 اسحب للتنقل بين التصاميم</span>
   </div>
-  <div class="cf ig-f" id="igF"></div>
-  <div class="ig-grid" id="igGrid"></div>
+  <div id="igF" hidden></div>
+  <div id="igGrid" hidden></div>
 </main>
 <div class="ig-v" id="igV" hidden role="dialog" aria-modal="true" aria-label="عرض التصميم">
   <div class="ex-pv-top"><button type="button" id="igX" aria-label="إغلاق">✕</button><b id="igT"></b><span id="igS" class="ig-sb"></span></div>
