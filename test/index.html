@@ -2654,17 +2654,49 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     $("exTodo").innerHTML=todo.map(t=>`<label class="ex-do"><input type="checkbox"><span>${t}</span></label>`).join("");
     $("exNote").textContent="النتيجة تقديرية للاسترشاد، والأجر المعتمد هو الأجر الفعلي الأخير (الأساسي وما يتقرر من زيادات). راجع نص النظام والعقد قبل الاعتماد.";
     R={K,s,e,w,y,lv,rows,tot,eos,fn,name:$("exName").value.trim(),title:$("exTitle").value.trim(),co:$("exCo").value.trim()};step(3)});
-  const doc=html=>{const d=$("exDoc");if(d.parentNode!==document.body)document.body.appendChild(d);d.innerHTML=html;document.body.classList.add("ex-printing");setTimeout(()=>window.print(),60)};
-  addEventListener("afterprint",()=>document.body.classList.remove("ex-printing"));
+  /* ---- PDF: draw A4 on canvas (Arabic shaping native), embed JPEG in a minimal PDF ---- */
+  const W=1240,H=1754,M=96,FF='"Cairo",system-ui,sans-serif';
+  const wrap=(ctx,t,mw)=>{const out=[];String(t).split("\n").forEach(par=>{let line="";par.split(" ").forEach(wd=>{const tr=line?line+" "+wd:wd;if(ctx.measureText(tr).width>mw&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out};
+  const render=blocks=>{const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.direction="rtl";g.textBaseline="top";let y=M;const R0=W-M,L0=M;
+    const font=(sz,wt)=>g.font=`${wt||400} ${sz}px ${FF}`;
+    blocks.forEach(b=>{
+      if(b.t==="head"){font(34,800);g.fillStyle="#20324C";g.textAlign="right";g.fillText(b.co,R0,y);font(22,500);g.fillStyle="#6B7785";g.textAlign="left";g.direction="ltr";g.fillText(b.date,L0,y+8);g.direction="rtl";y+=62;g.fillStyle="#20324C";g.fillRect(L0,y,R0-L0,5);y+=44}
+      else if(b.t==="h1"){font(40,800);g.fillStyle="#20324C";g.textAlign="center";g.fillText(b.text,W/2,y);y+=84}
+      else if(b.t==="p"){font(b.sz||27,b.wt||500);g.fillStyle=b.c||"#1d2a3a";g.textAlign="right";wrap(g,b.text,R0-L0).forEach(l=>{g.fillText(l,R0,y);y+=(b.sz||27)*1.95});y+=10}
+      else if(b.t==="table"){const cw=b.w.map(f=>f*(R0-L0));b.rows.forEach((row,ri)=>{font(24,600);const lines=row.map((cell,ci)=>wrap(g,cell.v,cw[ci]-28));const rh=Math.max(...lines.map(l=>l.length))*38+26;let x=R0;
+          row.forEach((cell,ci)=>{const w=cw[ci];if(cell.h){g.fillStyle="#EEF3F8";g.fillRect(x-w,y,w,rh)}g.strokeStyle="#CFD8E3";g.lineWidth=2;g.strokeRect(x-w,y,w,rh);font(24,cell.h?800:500);g.fillStyle="#1d2a3a";g.textAlign="right";lines[ci].forEach((l,li)=>g.fillText(l,x-14,y+14+li*38));x-=w});y+=rh});y+=26}
+      else if(b.t==="sig"){y+=50;font(26,600);g.fillStyle="#1d2a3a";g.textAlign="right";g.fillText(b.r,R0,y);g.textAlign="left";g.fillText(b.l,L0,y);y+=70}
+    });
+    font(19,500);g.fillStyle="#8A94A0";g.textAlign="center";g.fillStyle="#E3E9F0";g.fillRect(L0,H-M+10,R0-L0,2);g.fillStyle="#8A94A0";g.fillText("أُعد باستخدام مسار إنهاء الخدمة · مجتمع محترفي الموارد البشرية · hrqassim.github.io",W/2,H-M+26);
+    return c};
+  const pdfFromJpeg=(jpg,iw,ih)=>{const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);len+=u.length};
+    const PW=595.28,PH=841.89,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+    push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    const obj=(n,body)=>{offs[n]=len;push(`${n} 0 obj\n`);body();push("\nendobj\n")};
+    obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+    obj(2,()=>push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+    obj(3,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+    obj(4,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);push(jpg);push("\nendstream")});
+    obj(5,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+    const x0=len;push("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+    push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x0}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})};
+  const makePDF=async(blocks,name)=>{try{await document.fonts.load('800 30px "Cairo"');await document.fonts.load('500 30px "Cairo"')}catch(_){}
+    const c=render(blocks),jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.92)),jpg=new Uint8Array(await jb.arrayBuffer());
+    const pdf=pdfFromJpeg(jpg,W,H),file=new File([pdf],name+".pdf",{type:"application/pdf"});window.__exLastPdf=pdf;
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+    const u=URL.createObjectURL(pdf),a=document.createElement("a");a.href=u;a.download=name+".pdf";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},60000)};
   const today=()=>fd(new Date(Date.now()+10800000));
-  const head=()=>`<div class="dh"><b>${x(R.co||"اسم المنشأة")}</b><span>التاريخ: ${today()}</span></div>`;
-  const foot=`<div class="ft">أُعد باستخدام مسار إنهاء الخدمة · مجتمع محترفي الموارد البشرية · hrqassim.github.io</div>`;
-  $("exPrint").addEventListener("click",()=>{if(!R)return;doc(head()+`<h1>ملخص مستحقات نهاية الخدمة</h1><table><tr><th>الموظف</th><td>${x(R.name||"—")}</td><th>المسمى</th><td>${x(R.title||"—")}</td></tr><tr><th>الحالة</th><td colspan="3">${C[R.K].t} (${C[R.K].a})</td></tr><tr><th>المباشرة</th><td>${fd(R.s)}</td><th>الانتهاء</th><td>${fd(R.e)}</td></tr><tr><th>الأجر الأخير</th><td>${fmt(R.w)} ريال</td><th>مدة الخدمة</th><td>${R.y.toFixed(2)} سنة</td></tr></table><table><tr><th>البند</th><th>الأساس</th><th>المبلغ (ريال)</th></tr>${R.rows.map(r=>`<tr><td>${r.b}</td><td>${x(r.s)}</td><td>${fmt(r.v)}</td></tr>`).join("")}<tr><th colspan="2">الإجمالي التقديري</th><th>${fmt(R.tot)}</th></tr></table><p style="font-size:12px;color:#666">يُضاف الأجر المستحق حتى آخر يوم عمل. المبالغ تقديرية وتخضع للمراجعة.</p><div class="sg"><span>إعداد: الموارد البشرية</span><span>اعتماد: ..................</span></div>`+foot)});
-  $("exLetter").addEventListener("click",()=>{if(!R)return;const n=x(R.name||"................"),t=x(R.title||"................"),co=x(R.co||"المنشأة");let h;
-    if(R.K==="resign")h=`<h1>خطاب قبول استقالة</h1><p>المكرم/ ${n} &nbsp; المحترم</p><p>السلام عليكم ورحمة الله وبركاته،</p><p>إشارةً إلى طلب الاستقالة المقدم منكم، نفيدكم بقبول استقالتكم من وظيفة (${t}) لدى ${co}، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.</p><p>نشكر لكم ما قدمتموه خلال فترة عملكم، ونتمنى لكم التوفيق.</p>`;
-    else if(R.K==="emp75")h=`<h1>إشعار إنهاء عقد عمل</h1><p>المكرم/ ${n} &nbsp; المحترم</p><p>السلام عليكم ورحمة الله وبركاته،</p><p>نشعركم بإنهاء عقد عملكم في وظيفة (${t}) لدى ${co} استنادًا إلى المادة (75) من نظام العمل، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.</p><p>السبب المشروع للإنهاء: ...................................................</p>`;
-    else h=`<h1>شهادة خدمة</h1><p>تشهد ${co} بأن السيد/ة ${n} عمل لديها بوظيفة (${t}) خلال الفترة من ${fd(R.s)} إلى ${fd(R.e)}، وقد أُعطيت له هذه الشهادة بناءً على طلبه دون أدنى مسؤولية على المنشأة.</p>`;
-    doc(head()+h+`<div class="sg"><span>المستلم: ..................</span><span>الموارد البشرية: ..................</span></div>`+foot)});
+  const head=()=>({t:"head",co:R.co||"اسم المنشأة",date:"التاريخ: "+today()});
+  const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:""};
+  $("exPrint").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);try{await makePDF([head(),{t:"h1",text:"ملخص مستحقات نهاية الخدمة"},
+    {t:"table",w:[.2,.3,.2,.3],rows:[[{v:"الموظف",h:1},{v:R.name||"—"},{v:"المسمى",h:1},{v:R.title||"—"}],[{v:"الحالة",h:1},{v:C[R.K].t+" ("+C[R.K].a+")"},{v:"مدة الخدمة",h:1},{v:R.y.toFixed(2)+" سنة"}],[{v:"المباشرة",h:1},{v:fd(R.s)},{v:"الانتهاء",h:1},{v:fd(R.e)}],[{v:"الأجر الأخير",h:1},{v:fmt(R.w)+" ريال"},{v:"رصيد الإجازة",h:1},{v:R.lv+" يوم"}]]},
+    {t:"table",w:[.28,.5,.22],rows:[[{v:"البند",h:1},{v:"الأساس",h:1},{v:"المبلغ (ريال)",h:1}],...R.rows.map(r=>[{v:r.b},{v:r.s},{v:fmt(r.v)}]),[{v:"الإجمالي التقديري",h:1},{v:"",h:1},{v:fmt(R.tot),h:1}]]},
+    {t:"p",text:"يُضاف الأجر المستحق حتى آخر يوم عمل. المبالغ تقديرية وتخضع للمراجعة وفق نظام العمل والعقد.",sz:21,c:"#6B7785"},{t:"sig",r:"إعداد: الموارد البشرية",l:"اعتماد: ..................."}],"ملخص-المستحقات")}finally{busy(b,0)}});
+  $("exLetter").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);const n=R.name||"................",t=R.title||"................",co=R.co||"المنشأة";let bl,nm;
+    if(R.K==="resign"){nm="خطاب-قبول-استقالة";bl=[{t:"h1",text:"خطاب قبول استقالة"},{t:"p",text:"المكرم/ "+n+"     المحترم",wt:700},{t:"p",text:"السلام عليكم ورحمة الله وبركاته،"},{t:"p",text:`إشارةً إلى طلب الاستقالة المقدم منكم، نفيدكم بقبول استقالتكم من وظيفة (${t}) لدى ${co}، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.`},{t:"p",text:"نشكر لكم ما قدمتموه خلال فترة عملكم، ونتمنى لكم التوفيق."}]}
+    else if(R.K==="emp75"){nm="إشعار-إنهاء-عقد";bl=[{t:"h1",text:"إشعار إنهاء عقد عمل"},{t:"p",text:"المكرم/ "+n+"     المحترم",wt:700},{t:"p",text:"السلام عليكم ورحمة الله وبركاته،"},{t:"p",text:`نشعركم بإنهاء عقد عملكم في وظيفة (${t}) لدى ${co} استنادًا إلى المادة (75) من نظام العمل، على أن يكون آخر يوم عمل لكم بتاريخ ${fd(R.e)}، وسيتم صرف مستحقاتكم النظامية وفق نظام العمل.`},{t:"p",text:"السبب المشروع للإنهاء: ..................................................................."}]}
+    else{nm="شهادة-خدمة";bl=[{t:"h1",text:"شهادة خدمة"},{t:"p",text:`تشهد ${co} بأن السيد/ة ${n} عمل لديها بوظيفة (${t}) خلال الفترة من ${fd(R.s)} إلى ${fd(R.e)}، وقد أُعطيت له هذه الشهادة بناءً على طلبه دون أدنى مسؤولية على المنشأة.`}]}
+    try{await makePDF([head(),...bl,{t:"sig",r:"الموارد البشرية: ...................",l:"المستلم: ..................."}],nm)}finally{busy(b,0)}});
   $("exShare").addEventListener("click",async()=>{if(!R)return;const t=`🧭 ملخص نهاية الخدمة\n${C[R.K].t} (${C[R.K].a})\n`+R.rows.map(r=>`• ${r.b}: ${fmt(r.v)} ريال`).join("\n")+`\nالإجمالي التقديري: ${fmt(R.tot)} ريال\n\nاحسبها بنفسك: https://hrqassim.github.io/#exit`;
     try{if(navigator.share){await navigator.share({text:t});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(t)});
 })();
