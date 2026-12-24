@@ -2839,12 +2839,14 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   $("igN").textContent=D.length;
   const used=[...new Set(D.map(g=>g.s))];
   $("igF").innerHTML=`<button type="button" class="on" data-f="">الكل</button>`+used.map(k=>`<button type="button" data-f="${k}">${S[k]||k}</button>`).join("");
-  const card=(g,i,nw)=>`<button type="button" class="ig-c" data-id="${x(g.id)}" style="animation-delay:${Math.min(i,8)*40}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${nw?'<i class="nw">جديد</i>':""}<div><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`;
+  const card=(g,i,nw)=>`<button type="button" class="ig-c" title="${x(S[g.s]||"")}" data-id="${x(g.id)}" style="animation-delay:${Math.min(i,8)*40}ms"><img loading="lazy" src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}">${nw?'<i class="nw">جديد</i>':""}<div><b>${x(g.t)}</b><small>${fd(g.d)}</small></div></button>`;
   const draw=()=>{const L=[...D].sort((a,b)=>a.d<b.d?1:-1);
     if(F){$("igGrid").className="ig-grid";$("igGrid").innerHTML=L.filter(g=>g.s===F).map((g,i)=>card(g,i)).join("");return}
-    $("igGrid").className="ig-shelves";const top=L[0];
-    $("igGrid").innerHTML=(top?`<button type="button" class="ig-hl" data-id="${x(top.id)}"><img src="${base}${x(top.id)}-t.jpg" alt=""><div><i class="nw">الأحدث</i><em>${x(S[top.s]||"")}</em><b>${x(top.t)}</b><small>${fd(top.d)}</small><span>اعرض التصميم ‹</span></div></button>`:"")+
-      used.map(k=>{const G=L.filter(g=>g.s===k);return `<section class="ig-sh"><div class="ig-shh"><b>${S[k]||k}</b><button type="button" data-more="${k}">الكل (${G.length}) ‹</button></div><div class="ig-row">${G.map((g,i)=>card(g,i)).join("")}</div></section>`}).join("")};
+    $("igGrid").className="ig-shelves";const top=L[0],rest=L.slice(1);
+    const hl=top?`<button type="button" class="ig-hl" data-id="${x(top.id)}"><img src="${base}${x(top.id)}-t.jpg" alt=""><div><i class="nw">الأحدث</i><em>${x(S[top.s]||"")}</em><b>${x(top.t)}</b><small>${fd(top.d)}</small><span>اعرض التصميم ‹</span></div></button>`:"";
+    const big=D.length>=8?used.filter(k=>rest.filter(g=>g.s===k).length>=3):[],small=rest.filter(g=>!big.includes(g.s));
+    $("igGrid").innerHTML=hl+big.map(k=>{const G=rest.filter(g=>g.s===k);return `<section class="ig-sh"><div class="ig-shh"><b>${S[k]||k}</b><button type="button" data-more="${k}">الكل (${L.filter(g=>g.s===k).length}) ‹</button></div><div class="ig-row">${G.map((g,i)=>card(g,i)).join("")}</div></section>`}).join("")+
+      (small.length?`<section class="ig-sh">${big.length?'<div class="ig-shh"><b>تصاميم أخرى</b></div>':'<div class="ig-shh"><b>كل التصاميم</b></div>'}<div class="ig-grid">${small.map((g,i)=>card(g,i)).join("")}</div></section>`:"")};
   draw();
   $("igF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;$("igF").querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));draw()});
   let cur=null;
