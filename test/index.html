@@ -1140,6 +1140,22 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ig-ct{display:block;width:140px;height:4px;margin:10px auto 0;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;font-style:normal}
 .ig-ct s{display:block;height:100%;background:#fff;border-radius:9px;text-decoration:none;margin-right:0;transition:width .35s ease}
 .ig-cn{display:block;margin-top:5px;font-size:12px;font-weight:700;color:#C9D8E8}
+.b-exit{grid-column:1/-1;position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:column!important;gap:10px!important;padding:18px 18px 16px!important;text-decoration:none;color:#20324C!important;background:linear-gradient(135deg,#FFFFFF 0%,#EEF4FA 100%)!important;border:1px solid #DCE6F0;box-shadow:0 12px 28px rgba(32,50,76,.09)}
+.ex-wm{position:absolute;left:-26px;bottom:-34px;font-size:150px;font-style:normal;opacity:.07;z-index:-1;transform:rotate(-15deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.b-exit:hover .ex-wm{transform:rotate(25deg)}
+.ext-h{display:flex;align-items:center;gap:12px}
+.ext-ic{width:48px;height:48px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#20324C,#35547D);box-shadow:0 8px 18px rgba(32,50,76,.25)}
+.ext-tg{display:inline-block;font-size:11px;font-weight:800;color:#B4533A;background:#FBEDEA;border-radius:999px;padding:2px 9px}
+.b-exit h3{margin:3px 0 0;font-size:19px;font-weight:900;line-height:1.3}
+.b-exit p{margin:0;font-size:13.5px;color:#4A5A70;line-height:1.7}
+.ext-st{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#35547D}
+.ext-st span{display:flex;align-items:center;gap:5px;white-space:nowrap}.ext-st b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#20324C;color:#fff;font-size:11px}
+.ext-st i{flex:1;height:2px;min-width:10px;background:repeating-linear-gradient(90deg,#9FC3E3 0 5px,transparent 5px 9px);font-style:normal}
+.ext-ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.ext-ch span{font-size:12px;font-weight:700;background:#fff;border:1px solid #DCE6F0;border-radius:999px;padding:5px 10px;color:#20324C}
+.ext-ch em{margin-right:auto;font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#20324C;border-radius:999px;padding:7px 16px}
+@media (min-width:760px){.b-wk{grid-column:1/3!important}.b-exit{grid-column:3/5!important;grid-row:4!important}}
+@media (prefers-reduced-motion:reduce){.ex-wm{transition:none}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1175,6 +1191,14 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="wk-t"><span class="wk-tg">سؤال الأسبوع</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p></div>
     <span class="wk-go">جاوب ‹</span>
   </a>
+  <a class="b b-exit" href="#exit">
+    <i class="ex-wm" aria-hidden="true">🧭</i>
+    <div class="ext-h"><span class="ext-ic">🧭</span><div><span class="ext-tg">جديد · أداة متكاملة</span><h3>مسار إنهاء الخدمة</h3></div></div>
+    <p>الحقوق والمستحقات والمواعيد والخطاب الجاهز… في 3 خطوات</p>
+    <div class="ext-st"><span><b>1</b>الحالة</span><i></i><span><b>2</b>البيانات</span><i></i><span><b>3</b>PDF جاهز</span></div>
+    <div class="ext-ch"><span data-k="resign">🚪 استقالة</span><span data-k="emp75">🏢 إنهاء م 75</span><span data-k="agree">🤝 اتفاق</span><em>ابدأ ‹</em></div>
+  </a>
+
   <section class="b b-ad" id="adBox">
     <div class="b-pattern" aria-hidden="true"></div>
     <div class="ad-track" id="adTrack"></div>
@@ -1230,7 +1254,6 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
   <section class="b b-mini">
     <a href="#info"><span>🖼️</span><b>مكتبة الإنفوجرافيك <em class="nw-s">جديد</em></b><i>‹</i></a>
-    <a href="#exit"><span>🧭</span><b>مسار إنهاء الخدمة <em class="nw-s">جديد</em></b><i>‹</i></a>
     <a href="#calendar"><span>📅</span><b>تقويم الموارد البشرية</b><i>‹</i></a>
     <a href="#templates"><span>🗂️</span><b>نماذج الموارد البشرية</b><i>‹</i></a>
     <a href="#platforms"><span>🏛️</span><b>دليل المنصات الحكومية</b><i>‹</i></a>
@@ -2035,7 +2058,7 @@ function route(){
   else if(h==="ask")v="askView";
   else if(h==="week")v="weekView";
   else if(h==="calendar")v="calView";
-  else if(h==="exit")v="exitView";
+  else if(h==="exit"||h.startsWith("exit-"))v="exitView";
   else if(h==="info"||h.startsWith("info-"))v="infoView";
   else if(h==="salary")v="salView";
   else if(h==="leave")v="leaveView";
@@ -2757,6 +2780,9 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     $("exChg").innerHTML=`<span>${c.ic}</span><b>${c.t}</b><small>تغيير ›</small>`;
     document.querySelectorAll("#exP2 .ex-only").forEach(l=>l.hidden=!l.dataset.for.split(" ").includes(K));step(2)});
   $("exChg").addEventListener("click",()=>step(1));
+  const pick=k=>{const b=$("exCases").querySelector(`.ex-case[data-k="${k}"]`);if(b)b.click()};
+  const deepEx=()=>{const h=location.hash;if(h.startsWith("#exit-")){const k=h.slice(6);history.replaceState(null,"","#exit");setTimeout(()=>pick(k),50)}};
+  addEventListener("hashchange",deepEx);deepEx();
   const syncDays=()=>{const v=$("exEnd").value;if(v&&!$("exDays").dataset.touched)$("exDays").value=+v.slice(8,10)};
   $("exEnd").addEventListener("input",syncDays);$("exDays").addEventListener("input",()=>$("exDays").dataset.touched=1);syncDays();
   $("exPaid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("exPaid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("exDaysL").hidden=b.dataset.v==="1"});
@@ -2911,6 +2937,8 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     location.href="https://wa.me/?text="+encodeURIComponent(cur.t+"\nhttps://hrqassim.github.io/#info-"+cur.id)});
   const deep=()=>{const h=location.hash;if(h.startsWith("#info-"))open(decodeURIComponent(h.slice(6)))};addEventListener("hashchange",deep);deep();
 })();
+
+(function(){const t=document.querySelector(".b-exit");if(!t)return;t.addEventListener("click",e=>{const c=e.target.closest(".ext-ch span[data-k]");if(c){e.preventDefault();location.hash="exit-"+c.dataset.k}})})();
 
 route();
 
