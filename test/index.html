@@ -1050,6 +1050,17 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .ex-doc .sg{display:flex;justify-content:space-between;margin-top:46px;font-size:14px}.ex-doc .ft{margin-top:30px;font-size:11px;color:#777;border-top:1px solid #ddd;padding-top:8px}
 @media (min-width:760px){.ex-cases{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.ex-pane{animation:none}.ex-bar i{transition:none}}
+
+.ex-pv{position:fixed;inset:0;z-index:300;background:rgba(20,30,46,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;animation:exIn .3s ease}
+.ex-pv[hidden]{display:none}
+.ex-pv-top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 10px;color:#fff}
+.ex-pv-top b{flex:1;font-size:15px;text-align:center}.ex-pv-top span{font-size:11px;font-weight:800;background:#D9534F;border-radius:6px;padding:2px 7px}
+.ex-pv-top button{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
+.ex-pv-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 14px 14px;display:flex;justify-content:center;align-items:flex-start}
+.ex-pv-body img{width:100%;max-width:640px;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#fff}
+.ex-pv-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px max(14px,env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+.ex-pv-acts button{font:inherit;font-size:15px;font-weight:800;border:0;border-radius:14px;padding:13px;background:#fff;color:#20324C;cursor:pointer}
+.ex-pv-acts button.alt{background:rgba(255,255,255,.14);color:#fff}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1349,6 +1360,11 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
 </main>
 <div id="exDoc" class="ex-doc"></div>
+<div class="ex-pv" id="exPv" hidden role="dialog" aria-modal="true" aria-label="معاينة الملف">
+  <div class="ex-pv-top"><button type="button" id="exPvX" aria-label="إغلاق">✕</button><b id="exPvT"></b><span>PDF</span></div>
+  <div class="ex-pv-body"><img id="exPvImg" alt="معاينة الملف"></div>
+  <div class="ex-pv-acts"><button type="button" id="exPvShare">📤 مشاركة</button><button type="button" id="exPvOpen" class="alt">⬇️ حفظ الملف</button></div>
+</div>
 </div>
 <div id="calView" class="view">
 <main class="hub">
@@ -2680,11 +2696,18 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     obj(5,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
     const x0=len;push("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
     push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x0}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})};
+  let PV=null;
   const makePDF=async(blocks,name)=>{try{await document.fonts.load('800 30px "Cairo"');await document.fonts.load('500 30px "Cairo"')}catch(_){}
     const c=render(blocks),jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.92)),jpg=new Uint8Array(await jb.arrayBuffer());
     const pdf=pdfFromJpeg(jpg,W,H),file=new File([pdf],name+".pdf",{type:"application/pdf"});window.__exLastPdf=pdf;
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
-    const u=URL.createObjectURL(pdf),a=document.createElement("a");a.href=u;a.download=name+".pdf";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},60000)};
+    if(PV&&PV.u)URL.revokeObjectURL(PV.u);PV={pdf,file,name,u:URL.createObjectURL(pdf)};
+    $("exPvImg").src=c.toDataURL("image/jpeg",.9);$("exPvT").textContent=name.replace(/-/g," ");$("exPv").hidden=false;document.documentElement.style.overflow="hidden"};
+  const pvClose=()=>{$("exPv").hidden=true;document.documentElement.style.overflow=""};
+  $("exPvX").addEventListener("click",pvClose);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("exPv").hidden)pvClose()});
+  const pvSave=()=>{const a=document.createElement("a");a.href=PV.u;a.download=PV.name+".pdf";a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+  $("exPvOpen").addEventListener("click",()=>PV&&pvSave());
+  $("exPvShare").addEventListener("click",async()=>{if(!PV)return;try{if(navigator.canShare&&navigator.canShare({files:[PV.file]})){await navigator.share({files:[PV.file],title:PV.name});return}}catch(e){if(e&&e.name==="AbortError")return}pvSave()});
   const today=()=>fd(new Date(Date.now()+10800000));
   const head=()=>({t:"head",co:R.co||"اسم المنشأة",date:"التاريخ: "+today()});
   const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:""};
