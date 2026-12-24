@@ -1106,12 +1106,12 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 
 .ig-hl{gap:16px!important;padding:14px!important;align-items:stretch!important}
 .ig-hl img{width:96px!important;align-self:center}
-.ig-hl div{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ig-hl div{display:block!important;align-self:center}
 .ig-hlt{display:flex;align-items:center;gap:8px;margin:0 0 2px;flex-wrap:wrap}
 .ig-hlt .nw{margin:0!important}.ig-hlt em{display:inline!important;font-size:12px}
-.ig-hl b{font-size:16.5px!important;line-height:1.45!important;margin:0!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ig-hl small{display:block}
-.ig-hl span{align-self:flex-start;margin-top:8px!important}
+.ig-hl b{font-size:16.5px!important;line-height:1.45!important;margin:0 0 2px!important;display:block!important}
+.ig-hl small{display:block;line-height:1.5}
+.ig-hl span{display:inline-block!important;margin-top:10px!important;position:static!important}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -2852,7 +2852,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const draw=()=>{const L=[...D].sort((a,b)=>a.d<b.d?1:-1);
     if(F){$("igGrid").className="ig-grid";$("igGrid").innerHTML=L.filter(g=>g.s===F).map((g,i)=>card(g,i)).join("");return}
     $("igGrid").className="ig-shelves";const top=L[0],rest=L.slice(1);
-    const hl=top?`<button type="button" class="ig-hl" data-id="${x(top.id)}"><img src="${base}${x(top.id)}-t.jpg" alt=""><div><p class="ig-hlt"><i class="nw">الأحدث</i><em>${x(S[top.s]||"")}</em></p><b>${x(top.t)}</b><small>${fd(top.d)}</small><span>اعرض التصميم ‹</span></div></button>`:"";
+    const hl=top?`<div role="button" tabindex="0" class="ig-hl" data-id="${x(top.id)}"><img src="${base}${x(top.id)}-t.jpg" alt=""><div><p class="ig-hlt"><i class="nw">الأحدث</i><em>${x(S[top.s]||"")}</em></p><b>${x(top.t)}</b><small>${fd(top.d)}</small><span>افتح الإنفوجرافيك ‹</span></div></div>`:"";
     const big=D.length>=8?used.filter(k=>rest.filter(g=>g.s===k).length>=3):[],small=rest.filter(g=>!big.includes(g.s));
     $("igGrid").innerHTML=hl+big.map(k=>{const G=rest.filter(g=>g.s===k);return `<section class="ig-sh"><div class="ig-shh"><b>${S[k]||k}</b><button type="button" data-more="${k}">الكل (${L.filter(g=>g.s===k).length}) ‹</button></div><div class="ig-row">${G.map((g,i)=>card(g,i)).join("")}</div></section>`}).join("")+
       (small.length?`<section class="ig-sh">${big.length?'<div class="ig-shh"><b>تصاميم أخرى</b></div>':''}<div class="ig-grid">${small.map((g,i)=>card(g,i)).join("")}</div></section>`:"")};
@@ -2864,6 +2864,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     try{gtag("event","ig_open",{ig:g.id})}catch(_){}};
   const close=()=>{$("igV").hidden=true;document.documentElement.style.overflow="";if(location.hash.startsWith("#info-"))history.replaceState(null,"","#info")};
   $("igGrid").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){const b=$("igF").querySelector(`[data-f="${m.dataset.more}"]`);if(b)b.click();window.scrollTo({top:$("igF").offsetTop-10,behavior:"smooth"});return}const c=e.target.closest(".ig-c,.ig-hl");if(c)open(c.dataset.id)});
+  $("igGrid").addEventListener("keydown",e=>{const c=e.target.closest(".ig-hl");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(c.dataset.id)}});
   $("igX").addEventListener("click",close);$("igGo").addEventListener("click",()=>{$("igV").hidden=true;document.documentElement.style.overflow=""});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("igV").hidden)close()});
   const file=async()=>{const r=await fetch(base+cur.id+".jpg");const b=await r.blob();return new File([b],cur.t.replace(/\s+/g,"-")+".jpg",{type:"image/jpeg"})};
