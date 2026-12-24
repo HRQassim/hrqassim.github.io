@@ -969,7 +969,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .cg-dots i,.cg-leg i{width:5px;height:5px;border-radius:50%;font-style:normal;display:inline-block}
 .cg-dots i.gosi,.cg-leg i.gosi,.cg-e>i.gosi{background:#A9C4DC}.cg-dots i.sau,.cg-leg i.sau,.cg-e>i.sau{background:#E6CFA3}.cg-dots i.work,.cg-leg i.work,.cg-e>i.work{background:#C7BCE3}.cg-dots i.hol,.cg-leg i.hol,.cg-e>i.hol{background:#AED3BA}
 .cg-c.today .cg-dots i{box-shadow:0 0 0 1.5px #fff}
-.cg-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 2px;font-size:11.5px;color:#83898F;font-weight:700}.cg-leg span{display:flex;align-items:center;gap:5px}.cg-leg i{width:8px;height:8px}
+.cg-leg{display:none;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 2px;font-size:11.5px;color:#83898F;font-weight:700}.cg-leg span{display:flex;align-items:center;gap:5px}.cg-leg i{width:8px;height:8px}
 .cg-day{border-top:1px solid #E7ECF2;margin-top:10px;padding-top:10px;animation:cgIn .3s ease}
 @keyframes cgIn{from{opacity:0;transform:translateY(4px)}}
 .cg-day h4{margin:0 2px 8px;font-size:14px;color:#20324C}
@@ -978,6 +978,14 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .cg-e b{display:block;font-size:14px;color:#20324C}.cg-e span{display:block;font-size:12.5px;color:#4A5A70;line-height:1.7}
 .cg-none{font-size:13px;color:#83898F;text-align:center;padding:6px}
 @media (prefers-reduced-motion:reduce){.cg-day{animation:none}}
+
+.cf{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:14px -2px 12px;padding:2px}.cf::-webkit-scrollbar{display:none}
+.cf button{flex:none;display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;color:#4A5A70;background:#fff;border:1px solid #E3E9F0;border-radius:999px;padding:7px 13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cf button i{width:7px;height:7px;border-radius:50%;font-style:normal}
+.cf button i.gosi{background:#A9C4DC}.cf button i.sau{background:#E6CFA3}.cf button i.work{background:#C7BCE3}.cf button i.hol{background:#AED3BA}
+.cf button.on{background:#EEF3F8;border-color:#C9D8E8;color:#20324C}
+#calView[data-f="gosi"] .cl-i:not(.gosi),#calView[data-f="sau"] .cl-i:not(.sau),#calView[data-f="work"] .cl-i:not(.work),#calView[data-f="hol"] .cl-i:not(.hol){display:none}
+#calView[data-f="sau"] .cl-month,#calView[data-f="work"] .cl-month,#calView[data-f="hol"] .cl-month{display:none}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1232,6 +1240,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="jn-bar"></div>
   </div>
   <div class="cl-next" id="clNext"></div>
+  <div class="cf" id="clF" role="tablist" aria-label="فلترة المواعيد"><button type="button" class="on" data-f="">الكل</button><button type="button" data-f="gosi"><i class="gosi"></i>التأمينات</button><button type="button" data-f="sau"><i class="sau"></i>توطين</button><button type="button" data-f="work"><i class="work"></i>ساعات العمل</button><button type="button" data-f="hol"><i class="hol"></i>إجازات رسمية</button></div>
   <div class="cg" id="clCal">
     <div class="cg-head"><button type="button" class="cg-nav" id="cgPrev" aria-label="الشهر السابق">›</button><div class="cg-title"><b id="cgM"></b><span id="cgH"></span></div><button type="button" class="cg-nav" id="cgNext" aria-label="الشهر التالي">‹</button></div>
     <div class="cg-wd"><i>أحد</i><i>إثنين</i><i>ثلاثاء</i><i>أربعاء</i><i>خميس</i><i class="we">جمعة</i><i class="we">سبت</i></div>
@@ -1246,6 +1255,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </div>
   <h3 class="cl-h">المواعيد القادمة</h3>
   <div id="clList"></div>
+  <p class="cl-src" id="clEmpty" hidden>ما فيه مواعيد قادمة من هذا النوع.</p>
   <p class="cl-src">دوام رمضان: المادة 98 من نظام العمل. حظر العمل تحت الشمس: القرار الوزاري 3337 (وزارة الموارد البشرية والمجلس الوطني للسلامة والصحة المهنية). الإجازات الرسمية حسب المادة 112 من نظام العمل والمادة 24 من اللائحة التنفيذية: عيد الفطر 4 أيام، عيد الأضحى 4 أيام، اليوم الوطني ويوم التأسيس يوم لكل منهما، بأجر كامل. مواعيد العيدين حسب تقويم أم القرى وقد تتغير يومًا حسب ثبوت الرؤية. مراحل التوطين من قسم القرارات (المصدر: وزارة الموارد البشرية).</p>
 </main>
 </div>
@@ -2398,7 +2408,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     const HF=(()=>{try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",timeZone:"UTC"})}catch(_){return null}})();
     const HM=(()=>{try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{month:"long",year:"numeric",timeZone:"UTC"})}catch(_){return null}})();
     const ty=+today.slice(0,4),tm=+today.slice(5,7)-1;let vy=ty,vm=tm,sel=today;
-    const evOn=d=>{const L=ALL.filter(e=>e.d<=d&&(e.e||e.d)>=d);if(d.slice(8)==="15"&&!L.some(e=>e.k==="gosi")){const m=+d.slice(5,7);L.push({d,t:"آخر يوم لسداد اشتراكات التأمينات",s:"عن شهر "+MON[(m+10)%12]+"، وبعده غرامة 2%",k:"gosi"})}return L};
+    const evOn=d=>{let L=ALL.filter(e=>e.d<=d&&(e.e||e.d)>=d);if(d.slice(8)==="15"&&!L.some(e=>e.k==="gosi")){const m=+d.slice(5,7);L.push({d,t:"آخر يوم لسداد اشتراكات التأمينات",s:"عن شهر "+MON[(m+10)%12]+"، وبعده غرامة 2%",k:"gosi"})}const F=$("calView").dataset.f;if(F)L=L.filter(e=>e.k===F);return L};
     const draw=()=>{const first=new Date(Date.UTC(vy,vm,1)),n=new Date(Date.UTC(vy,vm+1,0)).getUTCDate(),off=first.getUTCDay();
       $("cgM").textContent=MON[vm]+" "+vy;
       if(HM){const a=HM.format(first),b=HM.format(new Date(Date.UTC(vy,vm,n)));$("cgH").textContent=a===b?a:a.replace(/ \d+ هـ$/,"")+" – "+b}
@@ -2417,6 +2427,8 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     $("cgGrid").addEventListener("click",e=>{const c=e.target.closest(".cg-c[data-d]");if(!c)return;sel=c.dataset.d;$("cgGrid").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");day()});
     $("cgPrev").addEventListener("click",()=>{vm--;if(vm<0){vm=11;vy--}draw()});
     $("cgNext").addEventListener("click",()=>{vm++;if(vm>11){vm=0;vy++}draw()});
+    $("clF").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;$("clF").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("calView").dataset.f=b.dataset.f;draw();
+      const vis=[...document.querySelectorAll("#clList .cl-i")].filter(c=>c.offsetParent!==null).length;$("clEmpty").hidden=vis>0});
     draw();
   }
   if($("clList")){
