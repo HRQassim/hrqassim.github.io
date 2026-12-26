@@ -1163,6 +1163,13 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 @media (hover:hover){.ext-ch span:hover{background:#20324C;color:#fff;border-color:#20324C}}
 .b-exit:active .ext-ic i{animation-duration:.9s}
 @media (prefers-reduced-motion:reduce){.ext-ic i,.ext-ic:after,.ex-wm,.ext-go{animation:none}}
+
+.wk-ig{display:flex;gap:12px;align-items:center;margin:12px 0 4px;padding:10px;border-radius:18px;background:linear-gradient(135deg,#20324C,#35547D);color:#fff;text-decoration:none;box-shadow:0 10px 22px rgba(32,50,76,.22);animation:wkIg .6s cubic-bezier(.2,.8,.2,1) both .25s}
+@keyframes wkIg{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.wk-ig img{width:64px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.wk-ig div{flex:1;min-width:0}.wk-ig small{display:block;font-size:11.5px;color:#BFD6EC;font-weight:700}.wk-ig b{display:block;font-size:15px;line-height:1.45;margin:1px 0}.wk-ig span{display:block;font-size:12px;font-weight:800;color:#F2C46D}
+.wk-aig{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:#35547D;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.wk-ig{animation:none}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1434,7 +1441,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <div class="ig-acts"><button type="button" id="igShare">📤 مشاركة</button><button type="button" id="igSave" class="alt">⬇️ حفظ</button><a id="igGo" class="alt" href="#"></a></div>
 </div>
 </div>
-<script type="application/json" id="igdata">[{"id": "jan-2027", "t": "مواعيد يناير 2027", "s": "month", "d": "2026-12-24", "go": "#calendar", "go_t": "تقويم الموارد البشرية", "k": "تأمينات حماية الاجور مدد رمضان توطين تاسيس"}, {"id": "termination-mistakes", "t": "4 أخطاء في إنهاء العقود", "s": "mistakes", "d": "2026-12-24", "go": "#exit", "go_t": "مسار إنهاء الخدمة", "k": "استقاله مكافاه اشعار تعويض 75 77 84"}, {"id": "eos-calc", "t": "مكافأة نهاية الخدمة خطوة بخطوة", "s": "calc", "d": "2026-12-24", "go": "#eos", "go_t": "حاسبة المكافأة", "k": "مكافاه نهايه خدمه 84 85 حساب"}, {"id": "resign", "t": "الاستقالة في نظام العمل", "s": "law", "d": "2026-12-24", "go": "#week", "go_t": "سؤال الأسبوع", "k": "استقاله 79 مكرر 85 87 عدول"}]</script>
+<script type="application/json" id="igdata">[{"id": "overtime", "t": "أجر العمل الإضافي صح", "s": "calc", "d": "2026-12-27", "go": "#overtime", "go_t": "حاسبة العمل الإضافي", "k": "عمل اضافي اوفر تايم 107 ساعه", "wk": "2026-12-27"}, {"id": "jan-2027", "t": "مواعيد يناير 2027", "s": "month", "d": "2026-12-24", "go": "#calendar", "go_t": "تقويم الموارد البشرية", "k": "تأمينات حماية الاجور مدد رمضان توطين تاسيس"}, {"id": "termination-mistakes", "t": "4 أخطاء في إنهاء العقود", "s": "mistakes", "d": "2026-12-24", "go": "#exit", "go_t": "مسار إنهاء الخدمة", "k": "استقاله مكافاه اشعار تعويض 75 77 84"}, {"id": "eos-calc", "t": "مكافأة نهاية الخدمة خطوة بخطوة", "s": "calc", "d": "2026-12-24", "go": "#eos", "go_t": "حاسبة المكافأة", "k": "مكافاه نهايه خدمه 84 85 حساب"}, {"id": "resign", "t": "الاستقالة في نظام العمل", "s": "law", "d": "2026-12-24", "go": "#week", "go_t": "سؤال الأسبوع", "k": "استقاله 79 مكرر 85 87 عدول", "wk": "2026-12-20"}]</script>
 <div id="exitView" class="view">
 <main class="hub">
   <div class="jn-hero ex-hero">
@@ -2638,11 +2645,13 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
   const key="wk:"+cur.d,ld=()=>{try{return localStorage.getItem(key)}catch(_){return null}},sv=v=>{try{localStorage.setItem(key,v)}catch(_){}};
   const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],dd=s=>{const d=new Date(s+"T12:00:00+03:00");return d.getDate()+" "+MON[d.getMonth()]};
   $("wkWhen").textContent="أسبوع "+dd(cur.d);
+  const IG=(()=>{try{return JSON.parse(document.getElementById("igdata").textContent)}catch(_){return []}})(),igB=location.pathname.startsWith("/test/")?"../infographics/":"infographics/";
+  const igFor=w=>{const g=IG.find(z=>z.wk===w.d);return g&&document.getElementById("infoView")?`<a class="wk-ig" href="#info-${x(g.id)}"><img src="${igB}${x(g.id)}-t.jpg" alt=""><div><small>📊 إنفوجرافيك السؤال</small><b>${x(g.t)}</b><span>شوف الشرح بالصورة والمثال ‹</span></div></a>`:""};
   function draw(pick){const sr=SR[cur.s]||SR.law;
     let h=`<h3>${x(cur.q)}</h3>`+cur.o.map((o,i)=>`<button class="wk-o${pick==null?"":i===cur.c?" ok":i===+pick?" no":" dim"}" data-i="${i}"${pick==null?"":" disabled"}>${x(o)}</button>`).join("");
     if(pick!=null){const right=+pick===cur.c;
       h+=`<div class="wk-res"><b class="v">${right?"✅ إجابة صحيحة!":"❌ الإجابة الصحيحة: "+x(cur.o[cur.c])}</b><br>${x(cur.a)}<div class="wk-ref">📌 ${x(cur.art)} · المصدر: <a href="${x(sr[1])}" target="_blank" rel="noopener">${x(sr[0])}</a></div></div>
-      <div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button>${cur.tool?`<a class="wk-tl" href="#${x(cur.tool[1])}">🧮 ${x(cur.tool[0])}</a>`:""}<a class="wk-tl" href="#ask">⚖️ المساعد النظامي</a></div>`}
+      ${igFor(cur)}<div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button>${cur.tool?`<a class="wk-tl" href="#${x(cur.tool[1])}">🧮 ${x(cur.tool[0])}</a>`:""}<a class="wk-tl" href="#ask">⚖️ المساعد النظامي</a></div>`}
     h+=`<div class="wk-next">سؤال جديد بعد ${left===1?"يوم":left===2?"يومين":left+" أيام"}</div>`;
     $("wkCard").innerHTML=h;
     const sh=$("wkShare");if(sh)sh.onclick=async()=>{const url=location.origin+location.pathname+"#week",text="سؤال الأسبوع من مجتمع محترفي الموارد البشرية:\n"+cur.q+"\nجاوب هنا 👇";
@@ -2651,7 +2660,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
   $("wkCard").addEventListener("click",ev=>{const b=ev.target.closest(".wk-o");if(!b||b.disabled)return;sv(b.dataset.i);draw(b.dataset.i);
     try{if(typeof gtag==="function"&&!location.pathname.startsWith("/test/"))gtag("event",+b.dataset.i===cur.c?"wk_correct":"wk_wrong",{week:cur.d})}catch(_){}});
   draw(ld());
-  const old=live.slice(1);if(old.length){$("wkArcBox").hidden=false;$("wkArc").innerHTML=old.map(w=>`<div class="wk-ai"><b>${x(w.q)}</b><span>✅ ${x(w.o[w.c])} — ${x(w.art)}</span></div>`).join("")}
+  const old=live.slice(1);if(old.length){$("wkArcBox").hidden=false;$("wkArc").innerHTML=old.map(w=>{const g=IG.find(z=>z.wk===w.d);return `<div class="wk-ai"><b>${x(w.q)}</b><span>✅ ${x(w.o[w.c])} — ${x(w.art)}</span>${g&&document.getElementById("infoView")?`<a class="wk-aig" href="#info-${x(g.id)}">📊 الإنفوجرافيك ‹</a>`:""}</div>`}).join("")}
 })();
 (function(){const $=id=>document.getElementById(id),x=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const J=id=>{try{return JSON.parse($(id).textContent)}catch(_){return []}};
