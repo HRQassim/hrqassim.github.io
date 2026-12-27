@@ -1211,6 +1211,26 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .bento>.b-brand{order:1}.bento>.b-srch{order:2}.bento>.b-stats{order:3}.bento>.b-wk{order:4}.bento>.b-exit{order:5}.bento>.b-cv{order:6}.bento>.b-ref{order:7}
 .bento>.b-calc{order:8}.bento>.b-jobs{order:9}.bento>.b-ins:not(.b-jobs){order:10}.bento>.b-ad{order:11}.bento>.b-join2{order:12}.bento>.b-mini{order:13}.bento>.b-links{order:14}.bento>.b-ai{order:15}
 @media (min-width:760px){.bento>.b-jobs{order:8}.bento>.b-ins:not(.b-jobs){order:8;grid-row:auto!important}.bento>.b-calc{order:9}.bento>.b-ad{order:10}.bento>.b-join2{order:11}.bento>.b-jobs,.bento>.b-ins{min-height:0!important}}
+
+/* ===== home polish ===== */
+.b-cv,.b-ref{background:linear-gradient(180deg,#FFFFFF,#F7FAFD)!important;border:1px solid #E6ECF3;box-shadow:0 1px 0 #fff inset,0 10px 30px rgba(32,50,76,.06)}
+.sx-h h3{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.2px}.sx-h h3:after{content:"";width:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,#5B91BD,#35547D)}
+.sx-ic{width:44px;height:44px;border-radius:14px}.sx-ic svg{width:23px;height:23px}
+.hcv{background:linear-gradient(160deg,#F6F9FC,#EAF0F6);border:1px solid #E1E8F0}
+.hcv:not(.hcv-bank) .sx-ic{color:#35547D;background:#fff;box-shadow:0 6px 16px rgba(32,50,76,.08),inset 0 0 0 1px #E6ECF3}
+.hcv-bank,.rft{border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 26px rgba(32,50,76,.18)}
+.hcv-bank{background:radial-gradient(120% 90% at 100% 0%,#35547D 0%,#20324C 60%)}
+.rft.t1,.rft.t4{background:radial-gradient(120% 90% at 100% 0%,#2C4566 0%,#1B2B42 65%)}
+.rft.t2,.rft.t5{background:radial-gradient(120% 90% at 100% 0%,#4A6D99 0%,#2E4B70 65%)}
+.rft.t3,.rft.t6{background:radial-gradient(120% 90% at 100% 0%,#7AAAD2 0%,#4F84B0 65%)}
+.rft .sx-ic,.hcv-bank .sx-ic{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.rft:before,.hcv-bank:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:12px 12px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%)}
+.rft:after,.hcv-bank:after{background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%)!important}
+.sx-n{font-weight:800;letter-spacing:-.5px;font-feature-settings:"tnum"}
+.rft h4,.hcv h4{font-size:14.5px}.rft p,.hcv p{font-size:11.5px}
+.rft:hover,.hcv:hover{transform:translateY(-2px)}.rft,.hcv{transition:transform .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){.rft,.hcv{transition:none}}
+.b-calc .cgrid a>span svg{width:22px;height:22px;color:#35547D}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1250,20 +1270,20 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <section class="b b-cv">
     <div class="sx-h"><h3>السير الذاتية</h3><a href="#bank">تصفّح البنك ‹</a></div>
     <div class="cv3">
-      <a class="hcv hcv-bank" href="#bank"><span class="sx-ic">📇</span><b class="sx-n" id="hubCount">0</b><h4>بنك السير الذاتية</h4><p>كفاءات سعودية حسب التخصص</p></a>
-      <a class="hcv" href="#cvbuild"><span class="sx-ic">✍️</span><h4>صانع السيرة</h4><p>سيرة جاهزة لأنظمة ATS</p></a>
-      <a class="hcv" href="#cvcheck"><span class="sx-ic">🔎</span><h4>فاحص السيرة</h4><p>اكتشف الأخطاء خلال ثواني</p></a>
+      <a class="hcv hcv-bank" href="#bank"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.9-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></span><b class="sx-n" id="hubCount">0</b><h4>بنك السير الذاتية</h4><p>كفاءات سعودية حسب التخصص</p></a>
+      <a class="hcv" href="#cvbuild"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></svg></span><h4>صانع السيرة</h4><p>سيرة جاهزة لأنظمة ATS</p></a>
+      <a class="hcv" href="#cvcheck"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/><path d="M7.8 10.6l1.8 1.8 3.4-3.6"/></svg></span><h4>فاحص السيرة</h4><p>اكتشف الأخطاء خلال ثواني</p></a>
     </div>
   </section>
   <section class="b b-ref">
     <div class="sx-h"><h3>المراجع والمحتوى</h3></div>
     <div class="rf">
-      <a class="rft t1" href="#templates"><span class="sx-ic">🗂️</span><b class="sx-n" data-cnt="tpldata">46</b><h4>نماذج الموارد البشرية</h4><p>Word و PDF جاهزة</p></a>
-      <a class="rft t2" href="#jd"><span class="sx-ic">📋</span><b class="sx-n" data-cnt="jddata">44</b><h4>الأوصاف الوظيفية</h4><p>عربي وإنجليزي</p></a>
-      <a class="rft t3" href="#decisions"><span class="sx-ic">📜</span><b class="sx-n" data-cnt="decdata">15</b><h4>قرارات التوطين</h4><p>محدّثة من الوزارة</p></a>
-      <a class="rft t4" href="#info"><span class="sx-ic">🖼️</span><b class="sx-n" data-cnt="ig">7</b><h4>مكتبة الإنفوجرافيك</h4><p>تصاميم جاهزة للنشر</p></a>
-      <a class="rft t5" href="#magazine" data-new="2026-12-15"><span class="sx-ic">📰</span><b class="sx-n">10</b><h4>مجلة المجتمع</h4><p>أعداد شهرية</p></a>
-      <a class="rft t6" href="#platforms"><span class="sx-ic">🏛️</span><b class="sx-n" data-cnt="platdata">7</b><h4>المنصات الحكومية</h4><p>روابط وخدمات مباشرة</p></a>
+      <a class="rft t1" href="#templates"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 10.5h18"/></svg></span><b class="sx-n" data-cnt="tpldata">46</b><h4>نماذج الموارد البشرية</h4><p>Word و PDF جاهزة</p></a>
+      <a class="rft t2" href="#jd"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v.7"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg></span><b class="sx-n" data-cnt="jddata">44</b><h4>الأوصاف الوظيفية</h4><p>عربي وإنجليزي</p></a>
+      <a class="rft t3" href="#decisions"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a2 2 0 0 1 2 2V18a2.5 2.5 0 0 1-2.5 2.5H7.5A2.5 2.5 0 0 1 5 18V5.5a2 2 0 0 1 2-2z"/><path d="M8.5 8h7M8.5 11.5h7"/><circle cx="14.5" cy="16" r="1.8"/></svg></span><b class="sx-n" data-cnt="decdata">15</b><h4>قرارات التوطين</h4><p>محدّثة من الوزارة</p></a>
+      <a class="rft t4" href="#info"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 16v-3M11 16V9.5M15 16v-5M19 16V7.5" /></svg></span><b class="sx-n" data-cnt="ig">7</b><h4>مكتبة الإنفوجرافيك</h4><p>تصاميم جاهزة للنشر</p></a>
+      <a class="rft t5" href="#magazine" data-new="2026-12-15"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5v9a2 2 0 0 1-4 0"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg></span><b class="sx-n">10</b><h4>مجلة المجتمع</h4><p>أعداد شهرية</p></a>
+      <a class="rft t6" href="#platforms"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5L12 4l8.5 5.5z"/><path d="M5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M3.5 20h17"/></svg></span><b class="sx-n" data-cnt="platdata">7</b><h4>المنصات الحكومية</h4><p>روابط وخدمات مباشرة</p></a>
     </div>
   </section>
 
@@ -1290,12 +1310,12 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   <section class="b b-calc">
     <h3>الحاسبات</h3>
     <div class="cgrid">
-      <a href="#overtime"><span>⏱️</span>العمل الإضافي</a>
-      <a href="#eos"><span>🧮</span>نهاية الخدمة</a>
-      <a href="#saudization"><span>🇸🇦</span>التوطين</a>
-      <a href="#leave"><span>🏖️</span>الإجازات</a>
-      <a href="#gosi"><span>🛡️</span>التأمينات</a>
-      <a href="#absence"><span>⏰</span>خصم الغياب</a>
+      <a href="#overtime"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M10 3h4"/></svg></span>العمل الإضافي</a>
+      <a href="#eos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span>نهاية الخدمة</a>
+      <a href="#saudization"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.9-4.8 5.5-4.8s4.8 1.8 5.5 4.8"/><path d="M16 5.5a3 3 0 0 1 0 5.5M17.5 14.5c1.6.6 2.6 2.2 3 4.5"/></svg></span>التوطين</a>
+      <a href="#leave"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0z"/><path d="M12 11v9M9 20h6"/></svg></span>الإجازات</a>
+      <a href="#gosi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span>التأمينات</a>
+      <a href="#absence"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3.5l2 1.5M4 5l3-2M20 5l-3-2"/></svg></span>خصم الغياب</a>
     </div>
   </section>
 
