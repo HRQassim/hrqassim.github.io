@@ -1064,6 +1064,8 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 
 .ex-grp{display:grid;gap:10px;background:#F8FAFC;border-radius:16px;padding:12px}
 .ex-grp>b{font-size:14px;color:#20324C}.ex-grp>b small{font-size:11.5px;color:#83898F;font-weight:600}
+.ex-hint{display:block;font-size:12.5px;color:#5A6878;line-height:1.6;margin-top:6px}
+#exGosiSa{display:grid;gap:10px;margin-top:10px}#exGosiSa[hidden]{display:none}#exGosiNsa{margin-top:8px}
 .ex-seg{display:grid;grid-template-columns:1fr 1fr;background:#E9EEF4;border-radius:12px;padding:3px;gap:3px}
 .ex-seg button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:9px;background:transparent;color:#4A5A70;cursor:pointer;transition:all .2s}
 .ex-seg button.on{background:#fff;color:#20324C;box-shadow:0 2px 6px rgba(32,50,76,.1)}
@@ -1467,6 +1469,15 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
       <div class="ex-grp"><b>💵 راتب الشهر الأخير</b>
         <div class="ex-seg" id="exPaid"><button type="button" data-v="0" class="on">لم يُصرف</button><button type="button" data-v="1">تم صرفه</button></div>
         <label id="exDaysL">أيام العمل في الشهر الأخير غير المدفوعة<input id="exDays" type="number" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <div class="ex-grp" id="exGosi"><b>🛡️ التأمينات الاجتماعية <small>(حصة الموظف من راتب الشهر الأخير)</small></b>
+        <div class="ex-seg" id="exNat"><button type="button" data-v="sa" class="on">سعودي</button><button type="button" data-v="nsa">غير سعودي</button></div>
+        <div id="exGosiSa">
+          <label>الأجر الخاضع للاشتراك (الأساسي + السكن)<input id="exGosiW" type="number" inputmode="decimal" placeholder="مثال: 7500"></label>
+          <div class="ex-seg" id="exSys"><button type="button" data-v="old" class="on">مشترك قبل 3 يوليو 2024</button><button type="button" data-v="new">النظام الجديد</button></div>
+          <small class="ex-hint" id="exGosiHint"></small>
+        </div>
+        <small class="ex-hint" id="exGosiNsa" hidden>غير السعودي ما يُخصم من راتبه للتأمينات، صاحب العمل يدفع 2% أخطار مهنية.</small>
       </div>
       <div class="ex-grp"><b>➖ الخصميات <small>(ديون ناشئة عن العمل · م 88)</small></b>
         <div class="otgrid ex-2"><label>سلف وقروض<input id="exLoan" type="number" inputmode="decimal" placeholder="0"></label><label>عهد غير مسلّمة<input id="exAsset" type="number" inputmode="decimal" placeholder="0"></label></div>
@@ -2718,7 +2729,13 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   addEventListener("hashchange",deepEx);deepEx();
   const syncDays=()=>{const v=$("exEnd").value;if(v&&!$("exDays").dataset.touched)$("exDays").value=+v.slice(8,10)};
   $("exEnd").addEventListener("input",syncDays);$("exDays").addEventListener("input",()=>$("exDays").dataset.touched=1);syncDays();
-  $("exPaid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("exPaid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("exDaysL").hidden=b.dataset.v==="1"});
+  $("exPaid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("exPaid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("exDaysL").hidden=b.dataset.v==="1";$("exGosi").hidden=b.dataset.v==="1"});
+  const segOn=id=>$(id).querySelector(".on").dataset.v;
+  ["exNat","exSys"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));gosiUI()}));
+  const gosiRate=(sys,d)=>{if(sys==="old")return 9;const t=d?d.toISOString().slice(0,10):"";return t<"2025-07-01"?9:t<"2026-07-01"?9.5:t<"2027-07-01"?10:t<"2028-07-01"?10.5:11};
+  const gosiUI=()=>{const sa=segOn("exNat")==="sa";$("exGosiSa").hidden=!sa;$("exGosiNsa").hidden=sa;const ev=$("exEnd").value,r=gosiRate(segOn("exSys"),ev?new Date(ev+"T00:00:00Z"):null);
+    $("exGosiHint").textContent=`نسبة الاستقطاع: ${r}% معاشات + 0.75% ساند = ${(r+0.75).toLocaleString("en-US",{maximumFractionDigits:2})}% من الأجر الخاضع (بحد أعلى 45,000)، بنسبة أيام الشهر غير المدفوعة`};
+  $("exEnd").addEventListener("change",gosiUI);gosiUI();
   $("exNew").addEventListener("click",()=>step(1));
   let R=null;
   $("exGo").addEventListener("click",()=>{
@@ -2733,10 +2750,11 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
     if(K==="unfair")rows.push({c:"c-77",b:"تعويض الإنهاء غير المشروع",s:"أجر 15 يومًا عن كل سنة، وبحد أدنى أجر شهرين (المادة 77)، ما لم يحدد العقد تعويضًا آخر",v:c77});
     const paid=$("exPaid").querySelector(".on").dataset.v==="1",ld=paid?0:Math.max(0,+$("exDays").value||0),lmw=w/30*ld;
     rows.unshift({c:"c-lm",b:"أجر الشهر الأخير",s:paid?"تم صرفه":ld+" يوم عمل غير مدفوعة × الأجر اليومي",v:lmw});
-    const ded=[["سلف وقروض",+$("exLoan").value||0],["عهد غير مسلّمة",+$("exAsset").value||0],["خصميات أخرى",+$("exOther").value||0]].filter(d=>d[1]>0);
+    const gw=Math.min(45000,Math.max(0,+$("exGosiW").value||0)),gr=gosiRate(segOn("exSys"),e)+0.75,gAmt=(!paid&&ld>0&&segOn("exNat")==="sa"&&gw>0)?Math.round(gw*gr/100*Math.min(ld,30)/30*100)/100:0;
+    const ded=[["حصة الموظف في التأمينات",gAmt,`${gr.toLocaleString("en-US",{maximumFractionDigits:2})}% × ${fmt(gw)}${Math.min(ld,30)<30?` × ${ld}/30 يوم`:" (شهر كامل)"}`],["سلف وقروض",+$("exLoan").value||0],["عهد غير مسلّمة",+$("exAsset").value||0],["خصميات أخرى",+$("exOther").value||0]].filter(d=>d[1]>0);
     const gross=rows.reduce((a,r)=>a+r.v,0),dsum=ded.reduce((a,d)=>a+d[1],0),tot=Math.max(0,gross-dsum);
     $("exTotal").innerHTML=`<small>${dsum?"صافي المستحقات بعد الخصميات":"إجمالي المستحقات التقديرية"}</small><strong><b id="exCount">0</b><i>ريال</i></strong>${dsum?`<em class="ex-gr">الإجمالي ${fmt(gross)} − خصميات ${fmt(dsum)}</em>`:""}<span>${C[K].ic} ${C[K].t} · ${C[K].a}</span>`;
-    $("exRows").innerHTML=rows.map(r=>`<div class="ex-row${r.v?"":" zero"}"><i class="${r.c}"></i><div><b>${r.b}</b><small>${x(r.s)}</small></div><strong>${fmt(r.v)}</strong></div>`).join("")+ded.map(d=>`<div class="ex-row ded"><i></i><div><b>${d[0]}</b><small>تُخصم من المستحقات (م 88)</small></div><strong dir="ltr">−${fmt(d[1])}</strong></div>`).join("")+`<div class="ex-row net"><i></i><div><b>${dsum?"الصافي":"الإجمالي"}</b><small>${tafqeet(tot)}</small></div><strong>${fmt(tot)}</strong></div>`;
+    $("exRows").innerHTML=rows.map(r=>`<div class="ex-row${r.v?"":" zero"}"><i class="${r.c}"></i><div><b>${r.b}</b><small>${x(r.s)}</small></div><strong>${fmt(r.v)}</strong></div>`).join("")+ded.map(d=>`<div class="ex-row ded"><i></i><div><b>${d[0]}</b><small>${x(d[2]||"تُخصم من المستحقات (م 88)")}</small></div><strong dir="ltr">−${fmt(d[1])}</strong></div>`).join("")+`<div class="ex-row net"><i></i><div><b>${dsum?"الصافي":"الإجمالي"}</b><small>${tafqeet(tot)}</small></div><strong>${fmt(tot)}</strong></div>`;
     $("exBar").innerHTML=rows.filter(r=>r.v).map(r=>`<i class="${r.c}" data-w="${gross?r.v/gross*100:0}"></i>`).join("");
     requestAnimationFrame(()=>requestAnimationFrame(()=>$("exBar").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%")));
     const el=$("exCount"),t0=performance.now(),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2807,7 +2825,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   const head=()=>{const n=new Date(Date.now()+10800000);return {t:"head",co:R.co||"اسم المنشأة",date:today()+" م",hj:HJ?HJ.format(n).replace(/\s*هـ$/,"")+" هـ":""}};
   const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:""};
   $("exPrint").addEventListener("click",async e=>{if(!R)return;const b=e.currentTarget;busy(b,1);try{
-    const itemRows=R.rows.filter(r=>r.v||r.c==="c-eos").map(r=>[{v:r.b},{v:r.s},{v:fmt(r.v)}]),dedRows=R.ded.map(d=>[{v:d[0]},{v:"خصم دين ناشئ عن العمل (م 88)"},{v:"−"+fmt(d[1])}]);
+    const itemRows=R.rows.filter(r=>r.v||r.c==="c-eos").map(r=>[{v:r.b},{v:r.s},{v:fmt(r.v)}]),dedRows=R.ded.map(d=>[{v:d[0]},{v:d[2]||"خصم دين ناشئ عن العمل (م 88)"},{v:"−"+fmt(d[1])}]);
     await makePDF([head(),{t:"h1",text:"ملخص مستحقات نهاية الخدمة والمخالصة"},
     {t:"sec",text:"بيانات الموظف"},
     {t:"table",w:[.2,.3,.2,.3],rows:[[{v:"الموظف",h:1},{v:R.name||"—"},{v:"المسمى",h:1},{v:R.title||"—"}],[{v:"سبب الانتهاء",h:1},{v:C[R.K].t+" ("+C[R.K].a+")"},{v:"مدة الخدمة",h:1},{v:durTxt(R.y)}],[{v:"المباشرة",h:1},{v:fd(R.s)},{v:"الانتهاء",h:1},{v:fd(R.e)}],[{v:"الأجر الأخير",h:1},{v:fmt(R.w)+" ريال"},{v:"راتب آخر شهر",h:1},{v:R.paid?"تم صرفه":"لم يُصرف ("+R.ld+" يوم)"}]]},
