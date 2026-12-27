@@ -2874,7 +2874,7 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
   $("igF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;$("igF").querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));draw()});
   let cur=null;
   const open=id=>{const g=A.find(z=>z.id===id);if(!g)return;cur=g;$("igImg").src=base+g.id+".jpg";$("igImg").alt=g.t;$("igT").textContent=g.t;$("igS").textContent=S[g.s]||"";
-    $("igGo").href=g.go||"#";$("igGo").textContent="🔗 "+(g.go_t||"الأداة المرتبطة");$("igGo").hidden=!g.go;$("igV").hidden=false;document.documentElement.style.overflow="hidden";
+    $("igGo").href=g.go||"#";$("igGo").textContent="🔗 "+(g.go_t||"الأداة المرتبطة");$("igGo").hidden=!(g.go&&(g.go==="#week"||g.go==="#calendar"||document.querySelector('a[href="'+g.go+'"]:not(#igGo)')));$("igV").hidden=false;document.documentElement.style.overflow="hidden";
     try{gtag("event","ig_open",{ig:g.id})}catch(_){}};
   const FL=[...D].sort((a,b)=>a.d<b.d?1:-1);let fi=0;
   $("igFan").innerHTML=FL.map((g,i)=>`<img src="${base}${x(g.id)}-t.jpg" alt="${x(g.t)}" data-i="${i}" draggable="false">`).join("")+(FL.length>1?`<button type="button" class="ig-fb nx" aria-label="التالي">‹</button><button type="button" class="ig-fb pv" aria-label="السابق">›</button>`:"");
