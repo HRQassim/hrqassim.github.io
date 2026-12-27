@@ -1177,6 +1177,40 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .wk-prep{margin:0 0 14px}
 .wk-aig{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:#35547D;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.wk-ig{animation:none}}
+
+/* ===== home rebalance ===== */
+.sx-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px}.sx-h h3{font-size:16px;font-weight:900;color:#20324C}.sx-h a{font-size:12.5px;font-weight:800;color:#5B91BD;text-decoration:none}
+.b-cv,.b-ref{grid-column:1/-1;background:#FBFCFE}
+.cv3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hcv,.rft{position:relative;display:flex;flex-direction:column;gap:4px;border-radius:18px;padding:14px 12px;text-decoration:none;color:#20324C;background:#EEF3F8;min-height:132px;overflow:hidden;isolation:isolate;transition:transform .15s}
+.hcv:active,.rft:active{transform:scale(.97)}
+.sx-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#fff;box-shadow:0 4px 12px rgba(32,50,76,.08);margin-bottom:auto}
+.sx-n{position:absolute;top:14px;left:12px;font-size:24px;font-weight:900;line-height:1;color:#35547D}
+.hcv .sx-n{position:static;font-size:22px;margin-top:8px;color:#fff}.hcv:not(.hcv-bank) h4{margin-top:auto}
+.hcv h4,.rft h4{font-size:14px;font-weight:900;line-height:1.35;margin-top:10px}.hcv p,.rft p{font-size:11.5px;font-weight:600;color:#5A6878;line-height:1.45}
+.hcv-bank{background:#20324C;color:#fff}.hcv-bank .sx-ic{background:rgba(255,255,255,.12);box-shadow:none}.hcv-bank .sx-n{color:#fff}.hcv-bank p{color:#BFD3E8}
+.rf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rft.t1,.rft.t4{background:#20324C;color:#fff}.rft.t2,.rft.t5{background:#35547D;color:#fff}.rft.t3,.rft.t6{background:#5B91BD;color:#fff}
+.rft:not(.t0) .sx-ic{background:rgba(255,255,255,.14);box-shadow:none}.rft .sx-n{color:#fff}.rft p{color:rgba(255,255,255,.78)}
+.rft:after,.hcv-bank:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;border-radius:50%;left:-40px;bottom:-50px;background:rgba(255,255,255,.07)}
+.rft .nw{position:absolute;top:12px;right:62px}
+.mini-soon{display:flex;align-items:center;gap:8px;background:#FBFCFE;border-radius:18px;padding:12px 14px;color:#83898F}.mini-soon b{flex:1;font-size:13px;font-weight:700;line-height:1.4}.mini-soon em{font-style:normal;font-size:10.5px;font-weight:800;background:#EEF3F8;color:#5B91BD;border-radius:99px;padding:1px 8px}.mini-soon span{font-size:18px}
+.b-mini{grid-template-columns:1fr 1fr!important}.b-mini>:last-child{grid-column:1/-1}
+@media (max-width:370px){.cv3{grid-template-columns:1fr 1fr}.hcv-bank{grid-column:1/-1;min-height:110px}}
+@media (min-width:760px){
+  .bento>.b{grid-row:auto!important}
+  .bento>.b-brand{grid-column:1/3!important}.bento>.b-stats{grid-column:3/5!important}
+  .bento>.b-wk{grid-column:1/3!important}.bento>.b-exit{grid-column:3/5!important}
+  .bento>.b-cv,.bento>.b-ref{grid-column:1/5!important}
+  .rf{grid-template-columns:repeat(6,1fr)}.hcv,.rft{min-height:150px}
+  .bento>.b-jobs{grid-column:1/3!important}.bento>.b-ins:not(.b-jobs){grid-column:3/5!important}
+  .bento>.b-calc{grid-column:1/3!important}.bento>.b-ad{grid-column:3/5!important}
+  .bento>.b-join2,.bento>.b-mini,.bento>.b-links,.bento>.b-ai{grid-column:1/5!important}
+  .b-mini{grid-template-columns:repeat(3,1fr)!important}.b-mini>:last-child{grid-column:auto}
+}
+.bento>.b-brand{order:1}.bento>.b-srch{order:2}.bento>.b-stats{order:3}.bento>.b-wk{order:4}.bento>.b-exit{order:5}.bento>.b-cv{order:6}.bento>.b-ref{order:7}
+.bento>.b-calc{order:8}.bento>.b-jobs{order:9}.bento>.b-ins:not(.b-jobs){order:10}.bento>.b-ad{order:11}.bento>.b-join2{order:12}.bento>.b-mini{order:13}.bento>.b-links{order:14}.bento>.b-ai{order:15}
+@media (min-width:760px){.bento>.b-jobs{order:8}.bento>.b-ins:not(.b-jobs){order:8;grid-row:auto!important}.bento>.b-calc{order:9}.bento>.b-ad{order:10}.bento>.b-join2{order:11}.bento>.b-jobs,.bento>.b-ins{min-height:0!important}}
 </style>
 <script>
 window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.style.background="#fee";d.style.color="#900";d.textContent="خطأ: "+m+" (سطر "+l+")";}};
@@ -1194,13 +1228,6 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
   <button class="b b-srch srch-open" type="button" aria-label="بحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>ابحث عن نموذج، وظيفة، قرار، حاسبة…</span></button>
 
-  <a class="b b-bank" href="#bank">
-    <span class="b-tag">الأكثر استخدامًا</span>
-    <h2>بنك السير الذاتية</h2>
-    <p>كفاءات سعودية مفرزة حسب التخصص، مع البحث والعرض والتحميل.</p>
-    <div class="b-big"><b id="hubCount">0</b><span>سيرة ذاتية</span></div>
-    <span class="b-btn">تصفّح البنك ‹</span>
-  </a>
 
   <section class="b b-stats">
     <button class="st-srch srch-open" type="button" aria-label="بحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>ابحث عن نموذج، وظيفة، قرار، حاسبة…</span></button>
@@ -1220,6 +1247,26 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <i class="ext-go" aria-hidden="true">‹</i>
   </a>
 
+  <section class="b b-cv">
+    <div class="sx-h"><h3>السير الذاتية</h3><a href="#bank">تصفّح البنك ‹</a></div>
+    <div class="cv3">
+      <a class="hcv hcv-bank" href="#bank"><span class="sx-ic">📇</span><b class="sx-n" id="hubCount">0</b><h4>بنك السير الذاتية</h4><p>كفاءات سعودية حسب التخصص</p></a>
+      <a class="hcv" href="#cvbuild"><span class="sx-ic">✍️</span><h4>صانع السيرة</h4><p>سيرة جاهزة لأنظمة ATS</p></a>
+      <a class="hcv" href="#cvcheck"><span class="sx-ic">🔎</span><h4>فاحص السيرة</h4><p>اكتشف الأخطاء خلال ثواني</p></a>
+    </div>
+  </section>
+  <section class="b b-ref">
+    <div class="sx-h"><h3>المراجع والمحتوى</h3></div>
+    <div class="rf">
+      <a class="rft t1" href="#templates"><span class="sx-ic">🗂️</span><b class="sx-n" data-cnt="tpldata">46</b><h4>نماذج الموارد البشرية</h4><p>Word و PDF جاهزة</p></a>
+      <a class="rft t2" href="#jd"><span class="sx-ic">📋</span><b class="sx-n" data-cnt="jddata">44</b><h4>الأوصاف الوظيفية</h4><p>عربي وإنجليزي</p></a>
+      <a class="rft t3" href="#decisions"><span class="sx-ic">📜</span><b class="sx-n" data-cnt="decdata">15</b><h4>قرارات التوطين</h4><p>محدّثة من الوزارة</p></a>
+      <a class="rft t4" href="#info"><span class="sx-ic">🖼️</span><b class="sx-n" data-cnt="ig">7</b><h4>مكتبة الإنفوجرافيك</h4><p>تصاميم جاهزة للنشر</p></a>
+      <a class="rft t5" href="#magazine" data-new="2026-12-15"><span class="sx-ic">📰</span><b class="sx-n">10</b><h4>مجلة المجتمع</h4><p>أعداد شهرية</p></a>
+      <a class="rft t6" href="#platforms"><span class="sx-ic">🏛️</span><b class="sx-n" data-cnt="platdata">7</b><h4>المنصات الحكومية</h4><p>روابط وخدمات مباشرة</p></a>
+    </div>
+  </section>
+
   <section class="b b-ad" id="adBox">
     <div class="b-pattern" aria-hidden="true"></div>
     <div class="ad-track" id="adTrack"></div>
@@ -1227,25 +1274,10 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
   <script type="application/json" id="addata">[{"kind": "deal", "tag": "عرض حصري للأعضاء", "title": "خصم 10% على سند", "sub": "من الحضور إلى الرواتب، سند معك.", "meta": ["3 أشهر مجانًا", "جهاز البصمة علينا", "إلغاء بدون رسوم"], "cta": "تفاصيل العرض", "url": "#", "logo": "assets/ads/sanad-white.png", "wa": "966500901927", "phone": "0500901927", "site": "https://sanadhr.net", "rows": [["من 10 إلى 49 موظفًا", "12", "10.8"], ["من 50 إلى 249 موظفًا", "10", "9"], ["250 موظفًا فأكثر", "8", "7.2"]], "unit": "السعر بالريال للموظف شهريًا", "note": "لأن من يدعم الموظفين يستحق من يسنده.", "foot": "أحد منتجات شركة الموارد للقوى البشرية · مدرجة في تداول (1833)", "end": "2026-12-31"}, {"kind": "slot", "tag": "مساحة إعلانية", "title": "إعلانك أو دورتك القادمة هنا", "sub": "وصول مباشر لمحترفي الموارد البشرية في القصيم", "meta": [], "cta": "احجز المساحة", "url": "https://wa.me/966552655676?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9"}]</script>
 
-  <a class="b b-scan" href="#cvcheck">
-    <div class="sc-doc" aria-hidden="true"><i class="sc-av"></i><i class="sc-l w1"></i><i class="sc-l w2"></i><i class="sc-l w3"></i><i class="sc-l w4"></i><i class="sc-l w2"></i><i class="sc-l w5"></i><i class="sc-beam"></i><span class="sc-ok">✓</span></div>
-    <div class="sc-t"><span class="sc-tag">جديد · فحص ذكي</span><h3>فاحص السيرة الذاتية</h3><p>ارفع سيرتك واكتشف الأخطاء خلال ثواني</p>
-      <div class="sc-ch"><span>ATS</span><span>الإنجازات</span><span>الإملاء</span></div></div>
-    <span class="sc-go">‹</span>
-  </a>
-  <a class="b b-mk" href="#cvbuild">
-    <div class="mk-doc" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mk-pen">✏️</span></div>
-    <div class="mk-t"><h3>صانع السيرة الذاتية</h3><p>سيرة جاهزة لأنظمة ATS خلال دقائق</p></div>
-    <div class="mk-lg"><span>ع</span><span>EN</span></div>
-  </a>
-  <a class="b b-mag" href="#magazine" data-new="2026-12-15"><span class="b-ic">📰</span><h3>مجلة المجتمع</h3><p><b>10</b> أعداد</p></a>
-
-  <a class="b b-jd" href="#jd"><span class="b-ic">📋</span><h3>الأوصاف الوظيفية</h3><p>PDF عربي وإنجليزي</p></a>
-
-  <a class="b b-dec" href="#decisions"><span class="b-ic">📜</span><h3>قرارات التوطين</h3><p>محدّثة من الوزارة</p></a>
 
 
-  <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
+
+
   <a class="b b-join2" href="#join">
     <i class="jg"></i><i class="jc jc1"></i><i class="jc jc2"></i><i class="jc jc3"></i><div class="jdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="jt-ic">🤝</span>
@@ -1268,11 +1300,9 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
   </section>
 
   <section class="b b-mini">
-    <a href="#info"><span>🖼️</span><b>مكتبة الإنفوجرافيك <em class="nw-s">جديد</em></b><i>‹</i></a>
     <a href="#calendar"><span>📅</span><b>تقويم الموارد البشرية</b><i>‹</i></a>
-    <a href="#templates"><span>🗂️</span><b>نماذج الموارد البشرية</b><i>‹</i></a>
-    <a href="#platforms"><span>🏛️</span><b>دليل المنصات الحكومية</b><i>‹</i></a>
     <a href="#hrsys"><span>🖥️</span><b>أنظمة الموارد البشرية</b><i>‹</i></a>
+    <span class="mini-soon"><span>🎓</span><b>دليل الشهادات المهنية</b><em>قريبًا</em></span>
   </section>
 
   <section class="b b-links">
@@ -2900,6 +2930,9 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
 })();
 
 (function(){const t=document.querySelector(".b-exit");if(!t)return;t.addEventListener("click",e=>{const c=e.target.closest(".ext-ch span[data-k]");if(c){e.preventDefault();location.hash="exit-"+c.dataset.k}})})();
+
+(function(){const J=id=>{try{return JSON.parse(document.getElementById(id).textContent)}catch(_){return null}};const td=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*60000).toISOString().slice(0,10);
+document.querySelectorAll(".sx-n[data-cnt]").forEach(el=>{const k=el.dataset.cnt;let n=null;if(k==="ig"){const d=J("igdata");if(d)n=d.filter(g=>!g.hide&&(location.pathname.startsWith("/test/")||g.d<=td)).length}else{const d=J(k);if(Array.isArray(d))n=d.length}if(n!=null)el.textContent=n})})();
 
 route();
 
