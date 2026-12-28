@@ -458,7 +458,19 @@ footer{background:transparent}
 .cgrid a span{width:38px;height:38px;border-radius:50%;background:#FBFCFE;display:grid;place-items:center;font-size:19px}
 .cgrid a:active{transform:scale(.97)}
 @media (min-width:760px){.b-calc{flex-direction:column!important;align-items:stretch!important}}
-#bankView.locked .bar,#bankView.locked .wrap,#bankView:not(.locked) .cvlock{display:none}
+#bankView:not(.locked) .cvlock{display:none}
+#bankView.locked #city,#bankView.locked #gender,#bankView.locked .sort-name{display:none}
+#bankView.locked .cvlock{padding:14px 16px 0}#bankView.locked .cvlock-in{max-width:760px;padding:16px 18px;text-align:right;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;border:1px solid #E3EAF2;box-shadow:0 4px 16px rgba(32,50,76,.06)}
+#bankView.locked .cvlock-ic{width:42px;height:42px;margin:0;grid-row:span 2}#bankView.locked .cvlock-ic svg{width:20px;height:20px}
+#bankView.locked .cvlock h3{font-size:15.5px;margin:0}#bankView.locked .cvlock p{font-size:12.5px;margin:0}
+#bankView.locked .cvlock form,#bankView.locked .cvlock-err,#bankView.locked .cvwa-box,#bankView.locked .cvlock small{grid-column:1/-1}
+#bankView.locked .cvlock form{margin-top:10px}#bankView.locked .cvlock input{font-size:16px;padding:8px}#bankView.locked .cvlock small{margin-top:8px;text-align:center}
+.cvlock.flash .cvlock-in{animation:cvfl 1s ease}@keyframes cvfl{0%,100%{box-shadow:0 4px 16px rgba(32,50,76,.06)}30%{box-shadow:0 0 0 4px rgba(91,145,189,.45)}}
+.card.pub .av{background:linear-gradient(135deg,#20324C,#35547D);color:#fff;font-size:13px;font-weight:800}
+.card.pub .tt{font-size:12px;color:#83898F}.card.pub .tags{height:auto;max-height:none;overflow:visible;min-height:0}.card.pub{display:flex;flex-direction:column}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.pb .dl{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font:inherit;font-size:13px}
+.pb .dl svg{width:15px;height:15px;flex:none}.pb .dl{padding:8px}.pb .dl.sec{background:#20324C;color:#fff;border-color:#20324C;font-weight:700}
+.pub-note{grid-column:1/-1;font-size:12px;color:#83898F;text-align:center;padding:4px 0 0}
 .cvlock{padding:28px 16px 10px}.cvlock-in{max-width:420px;margin:auto;background:#fff;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 6px 24px rgba(32,50,76,.08)}
 .cvlock-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#EAF1F8;color:#35547D;display:grid;place-items:center}.cvlock-ic svg{width:28px;height:28px}
 .cvlock h3{margin:0 0 6px;color:#20324C;font-size:20px}.cvlock p{margin:0 0 18px;color:#5B6B80;font-size:14px}
@@ -1828,8 +1840,8 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 </div></header>
 <div class="cvlock" id="cvLock"><div class="cvlock-in">
   <div class="cvlock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-  <h3>بنك السير الذاتية خاص</h3>
-  <p>أدخل رمز الدخول لتصفّح السير الذاتية</p>
+  <h3>السير وبيانات التواصل محمية</h3>
+  <p>تصفّح المرشحين ومهاراتهم بحرية، وأدخل الرمز لعرض السيرة والتواصل</p>
   <form id="cvLockF" autocomplete="off"><input id="cvPin" type="password" inputmode="numeric" placeholder="رمز الدخول" aria-label="رمز الدخول"><button class="btn" id="cvGo" type="submit">دخول</button></form>
   <div class="cvlock-err" id="cvErr" hidden>الرمز غير صحيح</div>
   <div class="cvwa-box" id="cvWa" hidden>
@@ -1863,7 +1875,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
       <select id="sort">
         <option value="new">الأحدث إضافة</option>
         <option value="exp">الأكثر خبرة</option>
-        <option value="name">الاسم (أ–ي)</option>
+        <option value="name" class="sort-name">الاسم (أ–ي)</option>
       </select>
       <button class="clear" id="clear">مسح الفلاتر</button>
     </div>
@@ -1929,7 +1941,18 @@ const CVP=new Promise(res=>{
       try{localStorage.removeItem("cvFail")}catch(e){}
       try{localStorage.setItem("cvk",btoa(String.fromCharCode(...raw)));localStorage.setItem("cvkT",Date.now())}catch(e){}inp.value="";done(d)}
     catch(e){err.hidden=false;inp.select();let f=0;try{f=(+localStorage.getItem("cvFail")||0)+1;localStorage.setItem("cvFail",f)}catch(_){f=(window._cvF=(window._cvF||0)+1)}if(f>=2)$("cvWa").hidden=false}finally{btn.disabled=false;btn.textContent="دخول"}})});
+/* public, anonymous cards (cvx/pub.json) shown before the PIN; CVP replaces them with the full records */
+let CV_UNLOCKED=false;CVP.then(()=>{CV_UNLOCKED=true});
+fetch(CVX+"pub.json",{cache:"no-cache"}).then(r=>r.json()).then(P=>{if(CV_UNLOCKED)return;
+  DATA=P.map(r=>Object.assign({},r,{_pub:1,name:"",title:"",city:"",exp:r.exp==null||r.exp===""?null:+r.exp,cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
+    _s:norm([catName(r.cat),r.edu,(r.skills||[]).join(" "),"CV-"+String(r.id).padStart(4,"0")].join(" "))}));
+  fillSelect("edu",[...new Set(DATA.map(r=>r.edu))]);
+  try{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))state.cat=h}catch(e){}
+  $("catcount").textContent=new Set(DATA.map(r=>r.cat)).size.toLocaleString("en-US");
+  var lt=DATA.map(r=>r.added).sort().pop();if(lt){var p=lt.split("-");$("latest").textContent=(+p[2])+"/"+(+p[1])+"/"+p[0];}
+  $("q").placeholder="ابحث بالمهارة، التخصص، المؤهل…";render();var b=document.getElementById("boot");if(b)b.style.display="none";}).catch(()=>{});
 CVP.then(d=>{
+  $("edu").length=1;$("q").placeholder="ابحث بالاسم، المسمى، المهارة، المدينة…";state.city="";state.gender="";
   const _exp=new Date(Date.now()+3*3600e3-180*864e5).toISOString().slice(0,10); /* CVs expire 6 months after added */
    DATA=d.filter(r=>!r.added||r.added>=_exp).map(r=>(Object.assign({},r,{cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
     _s:norm([r.name,r.title,r.city,r.edu,(r.skills||[]).join(" "),r.summary,catName(r.cat)].join(" "))})));
@@ -1974,6 +1997,14 @@ function render(){
 }
 
 function card(r){
+  if(r._pub){const code="CV-"+String(r.id).padStart(4,"0"),wa="https://wa.me/966566879366?text="+encodeURIComponent("السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية");
+    return `<div class="card pub" data-id="${r.id}">
+    <div class="row"><div class="av">${num(r.cat)}</div>
+      <div><div class="nm">${esc(catName(r.cat))}</div><div class="tt" dir="ltr" style="text-align:right">${code}</div></div></div>
+    <div class="meta"><span>⏱ ${expTxt(r.exp)}</span><span>🎓 ${esc(r.edu)}</span></div>
+    <div class="tags">${(r.skills||[]).slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
+    <div class="pb"><button class="dl" data-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>عرض السيرة</button><a class="dl sec" href="${wa}" target="_blank" rel="noopener">اطلب المرشح</a></div>
+  </div>`}
   return `<div class="card" data-id="${r.id}">
     <div class="row"><div class="av">${esc(r.name.trim()[0])}</div>
       <div><div class="nm">${esc(r.name)}</div><div class="tt">${esc(r.title)}</div></div></div>
@@ -2061,7 +2092,7 @@ function closeViewer(){$("vw").classList.remove("show")}
 function closeCv(){$("ov").classList.remove("show")}
 
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;state.cat=b.dataset.c;state.page=1;try{history.replaceState(null,"","#"+state.cat)}catch(_){}render();scrollTo({top:0,behavior:"smooth"})};
-$("grid").onclick=e=>{if(e.target.closest("a"))return;const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
+$("grid").onclick=e=>{if(e.target.closest("a"))return;if(e.target.closest("[data-lock]")){const L=document.getElementById("cvLock");L.scrollIntoView({behavior:"smooth",block:"center"});L.classList.remove("flash");void L.offsetWidth;L.classList.add("flash");setTimeout(()=>$("cvPin").focus({preventScroll:true}),450);return}const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
 $("pager").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;state.page=+b.dataset.p;render();scrollTo({top:0,behavior:"smooth"})};
 $("ov").onclick=e=>{if(e.target.id==="ov")closeCv()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeCv()}});
