@@ -1996,14 +1996,22 @@ function render(){
   renderPager(pages);
 }
 
+
+/* "اطلب المرشح": open the team sheet; the chosen member gets a WhatsApp message naming the candidate */
+function cvReq(r){const sh=document.getElementById("cvSheet");if(!sh||!r)return;const code="CV-"+String(r.id).padStart(4,"0");
+  const t="السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية في موقع مجتمع محترفي الموارد البشرية";
+  sh.querySelectorAll(".cvs-l a").forEach(a=>{a.dataset.h0=a.dataset.h0||a.href;a.href=a.dataset.h0.split("?")[0]+"?text="+encodeURIComponent(t)});
+  const sm=sh.querySelector(".cvs-t small");sm.dataset.t0=sm.dataset.t0||sm.textContent;sm.textContent="اختر الشخص وأرسل له طلب المرشح "+code;sh.hidden=false}
+function cvReqReset(){const sh=document.getElementById("cvSheet");if(!sh)return;sh.querySelectorAll(".cvs-l a").forEach(a=>{if(a.dataset.h0)a.href=a.dataset.h0});
+  const sm=sh.querySelector(".cvs-t small");if(sm.dataset.t0)sm.textContent=sm.dataset.t0}
 function card(r){
-  if(r._pub){const code="CV-"+String(r.id).padStart(4,"0"),wa="https://wa.me/966566879366?text="+encodeURIComponent("السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية");
+  if(r._pub){const code="CV-"+String(r.id).padStart(4,"0");
     return `<div class="card pub" data-id="${r.id}">
     <div class="row"><div class="av">${num(r.cat)}</div>
       <div><div class="nm">${esc(catName(r.cat))}</div><div class="tt" dir="ltr" style="text-align:right">${code}</div></div></div>
     <div class="meta"><span>⏱ ${expTxt(r.exp)}</span><span>🎓 ${esc(r.edu)}</span></div>
     <div class="tags">${(r.skills||[]).slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
-    <div class="pb"><button class="dl" data-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>عرض السيرة</button><a class="dl sec" href="${wa}" target="_blank" rel="noopener">اطلب المرشح</a></div>
+    <div class="pb"><button class="dl" data-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>عرض السيرة</button><button class="dl sec" data-req="${r.id}">اطلب المرشح</button></div>
   </div>`}
   return `<div class="card" data-id="${r.id}">
     <div class="row"><div class="av">${esc(r.name.trim()[0])}</div>
@@ -2092,7 +2100,7 @@ function closeViewer(){$("vw").classList.remove("show")}
 function closeCv(){$("ov").classList.remove("show")}
 
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;state.cat=b.dataset.c;state.page=1;try{history.replaceState(null,"","#"+state.cat)}catch(_){}render();scrollTo({top:0,behavior:"smooth"})};
-$("grid").onclick=e=>{if(e.target.closest("a"))return;if(e.target.closest("[data-lock]")){const L=document.getElementById("cvLock");L.scrollIntoView({behavior:"smooth",block:"center"});L.classList.remove("flash");void L.offsetWidth;L.classList.add("flash");setTimeout(()=>$("cvPin").focus({preventScroll:true}),450);return}const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
+$("grid").onclick=e=>{if(e.target.closest("a"))return;const rq=e.target.closest("[data-req]");if(rq){cvReq(DATA.find(x=>x.id==rq.dataset.req));return}if(e.target.closest("[data-lock]")){const L=document.getElementById("cvLock");L.scrollIntoView({behavior:"smooth",block:"center"});L.classList.remove("flash");void L.offsetWidth;L.classList.add("flash");setTimeout(()=>$("cvPin").focus({preventScroll:true}),450);return}const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
 $("pager").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;state.page=+b.dataset.p;render();scrollTo({top:0,behavior:"smooth"})};
 $("ov").onclick=e=>{if(e.target.id==="ov")closeCv()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeCv()}});
@@ -2446,7 +2454,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
 
 
 (function(){const o=document.getElementById("cvtOpen"),sh=document.getElementById("cvSheet");if(!o||!sh)return;
-  o.addEventListener("click",()=>{sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
+  o.addEventListener("click",()=>{if(window.cvReqReset)cvReqReset();sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
   window.addEventListener("hashchange",()=>{sh.hidden=true})})();
 
 (function(){const F=document.getElementById("ckFile");if(!F)return;const $$=id=>document.getElementById(id);
