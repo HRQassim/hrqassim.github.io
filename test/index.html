@@ -1941,21 +1941,26 @@ const CVP=new Promise(res=>{
       try{localStorage.removeItem("cvFail")}catch(e){}
       try{localStorage.setItem("cvk",btoa(String.fromCharCode(...raw)));localStorage.setItem("cvkT",Date.now())}catch(e){}inp.value="";done(d)}
     catch(e){err.hidden=false;inp.select();let f=0;try{f=(+localStorage.getItem("cvFail")||0)+1;localStorage.setItem("cvFail",f)}catch(_){f=(window._cvF=(window._cvF||0)+1)}if(f>=2)$("cvWa").hidden=false}finally{btn.disabled=false;btn.textContent="دخول"}})});
+const cvCode=id=>"CV-"+String(id).padStart(4,"0");
+function cvDeep(){const m=location.hash.match(/^#cv-(\d+)$/i);if(!m)return;const id=+m[1];
+  if(CV_UNLOCKED&&DATA.length&&!DATA[0]._pub){if(DATA.some(x=>x.id==id))openCv(id);else toast("المرشح "+cvCode(id)+" غير موجود أو انتهت مدته")}
+  else{state.q=cvCode(id);$("q").value=state.q;state.page=1;render();const L=document.getElementById("cvLock");L&&L.scrollIntoView({block:"center"})}}
+addEventListener("hashchange",cvDeep);
 /* public, anonymous cards (cvx/pub.json) shown before the PIN; CVP replaces them with the full records */
 let CV_UNLOCKED=false;CVP.then(()=>{CV_UNLOCKED=true});
 fetch(CVX+"pub.json",{cache:"no-cache"}).then(r=>r.json()).then(P=>{if(CV_UNLOCKED)return;
   DATA=P.map(r=>Object.assign({},r,{_pub:1,name:"",title:"",city:"",exp:r.exp==null||r.exp===""?null:+r.exp,cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
-    _s:norm([catName(r.cat),r.edu,(r.skills||[]).join(" "),"CV-"+String(r.id).padStart(4,"0")].join(" "))}));
+    _s:norm([catName(r.cat),r.edu,(r.skills||[]).join(" "),cvCode(r.id),r.id].join(" "))}));
   fillSelect("edu",[...new Set(DATA.map(r=>r.edu))]);
   try{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))state.cat=h}catch(e){}
   $("catcount").textContent=new Set(DATA.map(r=>r.cat)).size.toLocaleString("en-US");
   var lt=DATA.map(r=>r.added).sort().pop();if(lt){var p=lt.split("-");$("latest").textContent=(+p[2])+"/"+(+p[1])+"/"+p[0];}
-  $("q").placeholder="ابحث بالمهارة، التخصص، المؤهل…";render();var b=document.getElementById("boot");if(b)b.style.display="none";}).catch(()=>{});
+  $("q").placeholder="ابحث بالمهارة، التخصص، المؤهل، رقم المرشح…";render();setTimeout(cvDeep,50);var b=document.getElementById("boot");if(b)b.style.display="none";}).catch(()=>{});
 CVP.then(d=>{
-  $("edu").length=1;$("q").placeholder="ابحث بالاسم، المسمى، المهارة، المدينة…";state.city="";state.gender="";
+  $("edu").length=1;$("q").placeholder="ابحث بالاسم، المهارة، المدينة، رقم المرشح…";state.city="";state.gender="";
   const _exp=new Date(Date.now()+3*3600e3-180*864e5).toISOString().slice(0,10); /* CVs expire 6 months after added */
    DATA=d.filter(r=>!r.added||r.added>=_exp).map(r=>(Object.assign({},r,{cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
-    _s:norm([r.name,r.title,r.city,r.edu,(r.skills||[]).join(" "),r.summary,catName(r.cat)].join(" "))})));
+    _s:norm([r.name,r.title,r.city,r.edu,(r.skills||[]).join(" "),r.summary,catName(r.cat),cvCode(r.id),r.id].join(" "))})));
   fillSelect("city",[...new Set(DATA.map(r=>r.city))].sort((a,b)=>a.localeCompare(b,"ar")));
   fillSelect("edu",[...new Set(DATA.map(r=>r.edu))]);
   try{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))state.cat=h}catch(e){}
@@ -1963,6 +1968,7 @@ CVP.then(d=>{
   $("catcount").textContent=new Set(DATA.map(r=>r.cat)).size.toLocaleString("en-US");
   var lt=DATA.map(r=>r.added).sort().pop();if(lt){var p=lt.split("-");$("latest").textContent=(+p[2])+"/"+(+p[1])+"/"+p[0];}
   render();var b=document.getElementById("boot");if(b)b.style.display="none";
+  state.q=state.q&&/^cv-\d+$/i.test(state.q)?"":state.q;$("q").value=state.q;render();setTimeout(cvDeep,50);
 }).catch(function(e){var b=document.getElementById("boot");b.style.background="#fee";b.textContent="خطأ: "+e;});
 
 function fillSelect(id,vals){vals.forEach(v=>{const o=document.createElement("option");o.value=o.textContent=v;$(id).appendChild(o)})}
@@ -1999,7 +2005,7 @@ function render(){
 
 /* "اطلب المرشح": open the team sheet; the chosen member gets a WhatsApp message naming the candidate */
 function cvReq(r){const sh=document.getElementById("cvSheet");if(!sh||!r)return;const code="CV-"+String(r.id).padStart(4,"0");
-  const t="السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية في موقع مجتمع محترفي الموارد البشرية";
+  const t="السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية\n"+location.origin+location.pathname+"#cv-"+r.id;
   sh.querySelectorAll(".cvs-l a").forEach(a=>{a.dataset.h0=a.dataset.h0||a.href;a.href=a.dataset.h0.split("?")[0]+"?text="+encodeURIComponent(t)});
   const sm=sh.querySelector(".cvs-t small");sm.dataset.t0=sm.dataset.t0||sm.textContent;sm.textContent="اختر الشخص وأرسل له طلب المرشح "+code;sh.hidden=false}
 function cvReqReset(){const sh=document.getElementById("cvSheet");if(!sh)return;sh.querySelectorAll(".cvs-l a").forEach(a=>{if(a.dataset.h0)a.href=a.dataset.h0});
@@ -2015,7 +2021,7 @@ function card(r){
   </div>`}
   return `<div class="card" data-id="${r.id}">
     <div class="row"><div class="av">${esc(r.name.trim()[0])}</div>
-      <div><div class="nm">${esc(r.name)}</div><div class="tt">${esc(r.title)}</div></div></div>
+      <div><div class="nm">${esc(r.name)}</div><div class="tt">${esc(r.title)}</div><div class="tt" dir="ltr" style="text-align:right;font-size:11px;opacity:.7">${cvCode(r.id)}</div></div></div>
     <div class="meta">${state.cat==="all"?`<span class="badge">${esc(catName(r.cat))}</span>`:""}<span>📍 ${esc(r.city)}</span><span>⏱ ${expTxt(r.exp)}</span><span>🎓 ${esc(r.edu)}</span></div>
     <div class="tags">${(r.skills||[]).slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
     <button class="dl" data-view="${r.id}">عرض السيرة</button>
@@ -2034,7 +2040,7 @@ function renderPager(pages){
 function openCv(id){
   const r=DATA.find(x=>x.id==id);if(!r)return;
   $("modal").innerHTML=`<button class="x" id="x">✕</button>
-   <div class="row"><div class="av">${esc(r.name.trim()[0])}</div><div><div class="nm" style="font-size:18px">${esc(r.name)}</div><div class="tt">${esc(r.title)} · ${esc(catName(r.cat))}</div></div></div>
+   <div class="row"><div class="av">${esc(r.name.trim()[0])}</div><div><div class="nm" style="font-size:18px">${esc(r.name)}</div><div class="tt">${esc(r.title)} · ${esc(catName(r.cat))}</div><div class="tt" dir="ltr" style="text-align:right">${cvCode(r.id)}</div></div></div>
    <p style="margin:16px 0 0">${esc(r.summary||"")}</p>
    <dl class="kv">
      <dt>المدينة</dt><dd>${esc(r.city)}</dd>
@@ -2112,7 +2118,7 @@ $("clear").onclick=()=>{["city","exp","edu","gender"].forEach(id=>{$(id).value="
 function route(){
   let h="";try{h=location.hash.slice(1)}catch(e){}
   let v="hubView";
-  if(h==="bank"||CATS.some(c=>c.id===h))v="bankView";
+  if(h==="bank"||/^cv-\d+$/i.test(h)||CATS.some(c=>c.id===h))v="bankView";
   else if(h==="magazine")v="magView";
   else if(h==="overtime")v="otView";
   else if(h==="eos")v="eosView";
