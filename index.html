@@ -2305,7 +2305,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
     let h=`<h3>${x(cur.q)}</h3>`+cur.o.map((o,i)=>`<button class="wk-o${pick==null?"":i===cur.c?" ok":i===+pick?" no":" dim"}" data-i="${i}"${pick==null?"":" disabled"}>${x(o)}</button>`).join("");
     if(pick!=null){const right=+pick===cur.c;
       h+=`<div class="wk-res"><b class="v">${right?"✅ إجابة صحيحة!":"❌ الإجابة الصحيحة: "+x(cur.o[cur.c])}</b><br>${x(cur.a)}<div class="wk-ref">📌 ${x(cur.art)} · المصدر: <a href="${x(sr[1])}" target="_blank" rel="noopener">${x(sr[0])}</a></div></div>
-      ${igFor(cur)}<div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button>${cur.tool?`<a class="wk-tl" href="#${x(cur.tool[1])}">🧮 ${x(cur.tool[0])}</a>`:""}</div>`else h+=`<div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button></div>`;
+      ${igFor(cur)}<div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button>${cur.tool?`<a class="wk-tl" href="#${x(cur.tool[1])}">🧮 ${x(cur.tool[0])}</a>`:""}</div>`}else h+=`<div class="wk-act"><button class="wk-sh" type="button" id="wkShare">📤 شارك السؤال</button></div>`;
     h+=`<div class="wk-next">سؤال جديد بعد ${left===1?"يوم":left===2?"يومين":left+" أيام"}</div>`;
     $("wkCard").innerHTML=h;
     const sh=$("wkShare");if(sh)sh.onclick=async()=>{const url=location.origin+location.pathname+"#week",text="سؤال الأسبوع من مجتمع محترفي الموارد البشرية:\n"+cur.q+"\nجاوب هنا 👇";
