@@ -458,19 +458,7 @@ footer{background:transparent}
 .cgrid a span{width:38px;height:38px;border-radius:50%;background:#FBFCFE;display:grid;place-items:center;font-size:19px}
 .cgrid a:active{transform:scale(.97)}
 @media (min-width:760px){.b-calc{flex-direction:column!important;align-items:stretch!important}}
-#bankView:not(.locked) .cvlock{display:none}
-#bankView.locked #city,#bankView.locked #gender,#bankView.locked .sort-name{display:none}
-#bankView.locked .cvlock{padding:14px 16px 0}#bankView.locked .cvlock-in{max-width:760px;padding:16px 18px;text-align:right;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;border:1px solid #E3EAF2;box-shadow:0 4px 16px rgba(32,50,76,.06)}
-#bankView.locked .cvlock-ic{width:42px;height:42px;margin:0;grid-row:span 2}#bankView.locked .cvlock-ic svg{width:20px;height:20px}
-#bankView.locked .cvlock h3{font-size:15.5px;margin:0}#bankView.locked .cvlock p{font-size:12.5px;margin:0}
-#bankView.locked .cvlock form,#bankView.locked .cvlock-err,#bankView.locked .cvwa-box,#bankView.locked .cvlock small{grid-column:1/-1}
-#bankView.locked .cvlock form{margin-top:10px}#bankView.locked .cvlock input{font-size:16px;padding:8px}#bankView.locked .cvlock small{margin-top:8px;text-align:center}
-.cvlock.flash .cvlock-in{animation:cvfl 1s ease}@keyframes cvfl{0%,100%{box-shadow:0 4px 16px rgba(32,50,76,.06)}30%{box-shadow:0 0 0 4px rgba(91,145,189,.45)}}
-.card.pub .av{background:linear-gradient(135deg,#20324C,#35547D);color:#fff;font-size:13px;font-weight:800}
-.card.pub .tt{font-size:12px;color:#83898F}.card.pub .tags{height:auto;max-height:none;overflow:visible;min-height:0}.card.pub{display:flex;flex-direction:column}
-.pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.pb .dl{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font:inherit;font-size:13px}
-.pb .dl svg{width:15px;height:15px;flex:none}.pb .dl{padding:8px}.pb .dl.sec{background:#20324C;color:#fff;border-color:#20324C;font-weight:700}
-.pub-note{grid-column:1/-1;font-size:12px;color:#83898F;text-align:center;padding:4px 0 0}
+#bankView.locked .bar,#bankView.locked .wrap,#bankView:not(.locked) .cvlock{display:none}
 .cvlock{padding:28px 16px 10px}.cvlock-in{max-width:420px;margin:auto;background:#fff;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 6px 24px rgba(32,50,76,.08)}
 .cvlock-ic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#EAF1F8;color:#35547D;display:grid;place-items:center}.cvlock-ic svg{width:28px;height:28px}
 .cvlock h3{margin:0 0 6px;color:#20324C;font-size:20px}.cvlock p{margin:0 0 18px;color:#5B6B80;font-size:14px}
@@ -1190,30 +1178,11 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .wk-aig{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:#35547D;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.wk-ig{animation:none}}
 
-/* ===== test: live tiles ===== */
-.lv{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:12px;font-weight:700;line-height:1.4;padding:4px 10px;border-radius:99px;background:rgba(91,145,189,.13);color:#35547D;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lv b{font-weight:800;color:#20324C;overflow:hidden;text-overflow:ellipsis}
-.lv i{flex:none;width:7px;height:7px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:lvp 2s infinite}
-@keyframes lvp{70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
-.b-bank .lv,.b-wk .lv,.b-ins .lv{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85)}.b-bank .lv b,.b-wk .lv b,.b-ins .lv b{color:#fff}
-.lv[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.lv i{animation:none}}
-/* ===== test: bottom nav (mobile) ===== */
-.bn{display:none}.rfr-w{gap:8px}
-@media (max-width:760px){.th-d{display:none!important}}
-@media (max-width:760px){
- .bn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:60;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:62px;padding:0 4px;border-radius:22px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(32,50,76,.08);box-shadow:0 10px 30px rgba(32,50,76,.16)}
- .bn a,.bn button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 10.5px/1.2 "Cairo",sans-serif;color:#83898F;-webkit-tap-highlight-color:transparent;position:relative}
- .bn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
- .bn .on{color:#20324C}.bn .on svg{transform:translateY(-1px)}
- .bn .on::after{content:"";position:absolute;top:5px;width:18px;height:3px;border-radius:3px;background:#5B91BD;display:none}
- .bn a:active svg,.bn button:active svg{transform:scale(.88)}
- body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-}
 /* ===== test: dark mode ===== */
+.rfr-w{gap:8px;flex-wrap:wrap}.thb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:99px;border:1px solid #DCE3EB;background:#fff;color:#35547D;font:700 12.5px Cairo,sans-serif;cursor:pointer}
 html.dk{filter:url(#dkf);background:#fff}
 html.dk img,html.dk video,html.dk iframe,html.dk canvas,html.dk .b-ic,html.dk .cgrid span,html.dk .b-mini a>span,html.dk .ext-ic,html.dk .ex-wm,html.dk .jt-ic,html.dk .mk-pen,html.dk .emo{filter:url(#dkr)}
-html.dk .b-bank,html.dk .b-wk,html.dk .b-brand,html.dk .b-join2,html.dk .sw-cal,html.dk .b-ad,html.dk .subbar,html.dk .hero,html.dk .b-ins,html.dk .bn .on::after{filter:url(#dkr)}
+html.dk .b-bank,html.dk .b-wk,html.dk .b-brand,html.dk .b-join2,html.dk .sw-cal,html.dk .b-ad,html.dk .subbar,html.dk .hero,html.dk .b-ins{filter:url(#dkr)}
 html.dk .b-bank img,html.dk .b-wk img,html.dk .b-brand img,html.dk .b-join2 img,html.dk .b-brand .b-ic,html.dk .b-join2 .jt-ic{filter:none}
 </style>
 <script>
@@ -1237,7 +1206,6 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <h2>بنك السير الذاتية</h2>
     <p>كفاءات سعودية مفرزة حسب التخصص، مع البحث والعرض والتحميل.</p>
     <div class="b-big"><b id="hubCount">0</b><span>سيرة ذاتية</span></div>
-    <span class="lv" id="lvBank" hidden><i></i><span>انضاف <b></b> هالأسبوع</span></span>
     <span class="b-btn">تصفّح البنك ‹</span>
   </a>
 
@@ -1248,7 +1216,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
   <a class="b b-wk" href="#week">
     <span class="wk-q" aria-hidden="true">؟</span>
-    <div class="wk-t"><span class="wk-tg">سؤال الأسبوع</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p><span class="lv" id="lvWk" hidden><i></i><span></span></span></div>
+    <div class="wk-t"><span class="wk-tg">سؤال الأسبوع</span><h3 id="wkTile">اختبر معلومتك في نظام العمل</h3><p id="wkTileS">جاوب وشوف الجواب مع رقم المادة</p></div>
     <span class="wk-go">جاوب ‹</span>
   </a>
   <a class="b b-exit" href="#exit">
@@ -1281,7 +1249,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 
   <a class="b b-jd" href="#jd"><span class="b-ic">📋</span><h3>الأوصاف الوظيفية</h3><p>PDF عربي وإنجليزي</p></a>
 
-  <a class="b b-dec" href="#decisions"><span class="b-ic">📜</span><h3>قرارات التوطين</h3><p>محدّثة من الوزارة</p><span class="lv" id="lvDec" hidden><i></i><span></span></span></a>
+  <a class="b b-dec" href="#decisions"><span class="b-ic">📜</span><h3>قرارات التوطين</h3><p>محدّثة من الوزارة</p></a>
 
 
   <section class="b b-soon"><span class="b-ic">🎓</span><h3>دليل الشهادات المهنية</h3><span class="b-tag">قريبًا</span></section>
@@ -1291,7 +1259,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <div class="jt-t"><h3>انضم لمجتمعنا</h3><p>سجّل ويوصلك رابط الانضمام</p></div>
     <span class="jt-btn">انضم الآن <b>‹</b></span>
   </a>
-  <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p><span class="lv" id="lvJobs" hidden><i></i><span>آخر وظيفة: <b></b></span></span></div><span class="b-go">‹</span></a>
+  <a class="b b-ins b-jobs" href="#jobs"><span class="b-ic">💼</span><div><h3>الفرص الوظيفية</h3><p>وظائف معتمدة في المنطقة · قدّم مباشرة</p></div><span class="b-go">‹</span></a>
   <a class="b b-ins" href="#insurance"><span class="b-ic">🩺</span><div><h3>دليل مندوبي التأمين الطبي</h3><p>تواصل مباشر مع مندوبي شركات التأمين</p></div><span class="b-go">‹</span></a>
 
   <section class="b b-calc">
@@ -1319,17 +1287,10 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
     <a class="lk lk-wa" href="https://wa.me/966552655676?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1/%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D8%AC%D8%AA%D9%85%D8%B9%20%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.3-2.9-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.1z"/></svg><span>تواصل معنا</span></a>
   </section>
 </main>
-<div class="rfr-w"><button type="button" class="rfr th-d" id="thBtnD" aria-label="الوضع الليلي" title="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" class="rfr" id="rfr" aria-label="تحديث الصفحة" title="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
+<div class="rfr-w"><button type="button" class="thb" id="thBtn" aria-pressed="false"><svg viewBox="0 0 24 24" id="thIc" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="thTx">الوضع الليلي</span></button><button type="button" class="rfr" id="rfr" aria-label="تحديث الصفحة" title="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
 <footer>مجتمع محترفي الموارد البشرية</footer>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dkf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.48216 -1.20120 -0.12096 0 0.90000 -0.35784 -0.36120 -0.12096 0 0.92500 -0.35784 -1.20120 0.71904 0 0.96500 0 0 0 1 0"/></filter><filter id="dkr" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.68333 -1.70238 -0.17143 0 1.12513 -0.50714 -0.51190 -0.17143 0 1.09537 -0.50714 -1.70238 1.01905 0 1.04775 0 0 0 1 0"/></filter></svg>
-<nav class="bn" id="bnav" aria-label="التنقل">
-  <a href="#" data-k="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>الرئيسية</a>
-  <a href="#jobs" data-k="jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>الوظائف</a>
-  <a href="#bank" data-k="bank"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="12.5" r="2"/><path d="M8.5 17.5c.6-1.6 1.9-2.5 3.5-2.5s2.9.9 3.5 2.5"/></svg>بنك السير</a>
-  <button type="button" class="srch-open" data-k="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>البحث</button>
-  <button type="button" id="thBtn" data-k="th"><svg viewBox="0 0 24 24" id="thIc"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="thTx">ليلي</span></button>
-</nav>
 
 </div>
 
@@ -1826,8 +1787,8 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
 </div></header>
 <div class="cvlock" id="cvLock"><div class="cvlock-in">
   <div class="cvlock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-  <h3>السير وبيانات التواصل محمية</h3>
-  <p>تصفّح المرشحين ومهاراتهم بحرية، وأدخل الرمز لعرض السيرة والتواصل</p>
+  <h3>بنك السير الذاتية خاص</h3>
+  <p>أدخل رمز الدخول لتصفّح السير الذاتية</p>
   <form id="cvLockF" autocomplete="off"><input id="cvPin" type="password" inputmode="numeric" placeholder="رمز الدخول" aria-label="رمز الدخول"><button class="btn" id="cvGo" type="submit">دخول</button></form>
   <div class="cvlock-err" id="cvErr" hidden>الرمز غير صحيح</div>
   <div class="cvwa-box" id="cvWa" hidden>
@@ -1861,7 +1822,7 @@ window.onerror=function(m,u,l,c){var d=document.getElementById("boot");if(d){d.s
       <select id="sort">
         <option value="new">الأحدث إضافة</option>
         <option value="exp">الأكثر خبرة</option>
-        <option value="name" class="sort-name">الاسم (أ–ي)</option>
+        <option value="name">الاسم (أ–ي)</option>
       </select>
       <button class="clear" id="clear">مسح الفلاتر</button>
     </div>
@@ -1927,26 +1888,10 @@ const CVP=new Promise(res=>{
       try{localStorage.removeItem("cvFail")}catch(e){}
       try{localStorage.setItem("cvk",btoa(String.fromCharCode(...raw)));localStorage.setItem("cvkT",Date.now())}catch(e){}inp.value="";done(d)}
     catch(e){err.hidden=false;inp.select();let f=0;try{f=(+localStorage.getItem("cvFail")||0)+1;localStorage.setItem("cvFail",f)}catch(_){f=(window._cvF=(window._cvF||0)+1)}if(f>=2)$("cvWa").hidden=false}finally{btn.disabled=false;btn.textContent="دخول"}})});
-const cvCode=id=>"CV-"+String(id).padStart(4,"0");
-function cvDeep(){const m=location.hash.match(/^#cv-(\d+)$/i);if(!m)return;const id=+m[1];
-  if(CV_UNLOCKED&&DATA.length&&!DATA[0]._pub){if(DATA.some(x=>x.id==id))openCv(id);else toast("المرشح "+cvCode(id)+" غير موجود أو انتهت مدته")}
-  else{state.q=cvCode(id);$("q").value=state.q;state.page=1;render();const L=document.getElementById("cvLock");L&&L.scrollIntoView({block:"center"})}}
-addEventListener("hashchange",cvDeep);
-/* public, anonymous cards (cvx/pub.json) shown before the PIN; CVP replaces them with the full records */
-let CV_UNLOCKED=false;CVP.then(()=>{CV_UNLOCKED=true});
-fetch(CVX+"pub.json",{cache:"no-cache"}).then(r=>r.json()).then(P=>{if(CV_UNLOCKED)return;
-  DATA=P.map(r=>Object.assign({},r,{_pub:1,name:"",title:"",city:"",exp:r.exp==null||r.exp===""?null:+r.exp,cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
-    _s:norm([catName(r.cat),r.edu,(r.skills||[]).join(" "),cvCode(r.id),r.id].join(" "))}));
-  fillSelect("edu",[...new Set(DATA.map(r=>r.edu))]);
-  try{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))state.cat=h}catch(e){}
-  $("catcount").textContent=new Set(DATA.map(r=>r.cat)).size.toLocaleString("en-US");
-  var lt=DATA.map(r=>r.added).sort().pop();if(lt){var p=lt.split("-");$("latest").textContent=(+p[2])+"/"+(+p[1])+"/"+p[0];}
-  $("q").placeholder="ابحث بالمهارة، التخصص، المؤهل، رقم المرشح…";render();setTimeout(cvDeep,50);var b=document.getElementById("boot");if(b)b.style.display="none";}).catch(()=>{});
 CVP.then(d=>{
-  $("edu").length=1;$("q").placeholder="ابحث بالاسم، المهارة، المدينة، رقم المرشح…";state.city="";state.gender="";
   const _exp=new Date(Date.now()+3*3600e3-180*864e5).toISOString().slice(0,10); /* CVs expire 6 months after added */
    DATA=d.filter(r=>!r.added||r.added>=_exp).map(r=>(Object.assign({},r,{cat:CATS.some(c=>c.id===r.cat)?r.cat:"other",
-    _s:norm([r.name,r.title,r.city,r.edu,(r.skills||[]).join(" "),r.summary,catName(r.cat),cvCode(r.id),r.id].join(" "))})));
+    _s:norm([r.name,r.title,r.city,r.edu,(r.skills||[]).join(" "),r.summary,catName(r.cat)].join(" "))})));
   fillSelect("city",[...new Set(DATA.map(r=>r.city))].sort((a,b)=>a.localeCompare(b,"ar")));
   fillSelect("edu",[...new Set(DATA.map(r=>r.edu))]);
   try{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))state.cat=h}catch(e){}
@@ -1954,7 +1899,6 @@ CVP.then(d=>{
   $("catcount").textContent=new Set(DATA.map(r=>r.cat)).size.toLocaleString("en-US");
   var lt=DATA.map(r=>r.added).sort().pop();if(lt){var p=lt.split("-");$("latest").textContent=(+p[2])+"/"+(+p[1])+"/"+p[0];}
   render();var b=document.getElementById("boot");if(b)b.style.display="none";
-  state.q=state.q&&/^cv-\d+$/i.test(state.q)?"":state.q;$("q").value=state.q;render();setTimeout(cvDeep,50);
 }).catch(function(e){var b=document.getElementById("boot");b.style.background="#fee";b.textContent="خطأ: "+e;});
 
 function fillSelect(id,vals){vals.forEach(v=>{const o=document.createElement("option");o.value=o.textContent=v;$(id).appendChild(o)})}
@@ -1988,26 +1932,10 @@ function render(){
   renderPager(pages);
 }
 
-
-/* "اطلب المرشح": open the team sheet; the chosen member gets a WhatsApp message naming the candidate */
-function cvReq(r){const sh=document.getElementById("cvSheet");if(!sh||!r)return;const code="CV-"+String(r.id).padStart(4,"0");
-  const t="السلام عليكم، أبغى سيرة المرشح رقم "+code+" ("+catName(r.cat)+") من بنك السير الذاتية\n"+location.origin+location.pathname+"#cv-"+r.id;
-  sh.querySelectorAll(".cvs-l a").forEach(a=>{a.dataset.h0=a.dataset.h0||a.href;a.href=a.dataset.h0.split("?")[0]+"?text="+encodeURIComponent(t)});
-  const sm=sh.querySelector(".cvs-t small");sm.dataset.t0=sm.dataset.t0||sm.textContent;sm.textContent="اختر الشخص وأرسل له طلب المرشح "+code;sh.hidden=false}
-function cvReqReset(){const sh=document.getElementById("cvSheet");if(!sh)return;sh.querySelectorAll(".cvs-l a").forEach(a=>{if(a.dataset.h0)a.href=a.dataset.h0});
-  const sm=sh.querySelector(".cvs-t small");if(sm.dataset.t0)sm.textContent=sm.dataset.t0}
 function card(r){
-  if(r._pub){const code="CV-"+String(r.id).padStart(4,"0");
-    return `<div class="card pub" data-id="${r.id}">
-    <div class="row"><div class="av">${num(r.cat)}</div>
-      <div><div class="nm">${esc(catName(r.cat))}</div><div class="tt" dir="ltr" style="text-align:right">${code}</div></div></div>
-    <div class="meta"><span>⏱ ${expTxt(r.exp)}</span><span>🎓 ${esc(r.edu)}</span></div>
-    <div class="tags">${(r.skills||[]).slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
-    <div class="pb"><button class="dl" data-lock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>عرض السيرة</button><button class="dl sec" data-req="${r.id}">اطلب المرشح</button></div>
-  </div>`}
   return `<div class="card" data-id="${r.id}">
     <div class="row"><div class="av">${esc(r.name.trim()[0])}</div>
-      <div><div class="nm">${esc(r.name)}</div><div class="tt">${esc(r.title)}</div><div class="tt" dir="ltr" style="text-align:right;font-size:11px;opacity:.7">${cvCode(r.id)}</div></div></div>
+      <div><div class="nm">${esc(r.name)}</div><div class="tt">${esc(r.title)}</div></div></div>
     <div class="meta">${state.cat==="all"?`<span class="badge">${esc(catName(r.cat))}</span>`:""}<span>📍 ${esc(r.city)}</span><span>⏱ ${expTxt(r.exp)}</span><span>🎓 ${esc(r.edu)}</span></div>
     <div class="tags">${(r.skills||[]).slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
     <button class="dl" data-view="${r.id}">عرض السيرة</button>
@@ -2026,7 +1954,7 @@ function renderPager(pages){
 function openCv(id){
   const r=DATA.find(x=>x.id==id);if(!r)return;
   $("modal").innerHTML=`<button class="x" id="x">✕</button>
-   <div class="row"><div class="av">${esc(r.name.trim()[0])}</div><div><div class="nm" style="font-size:18px">${esc(r.name)}</div><div class="tt">${esc(r.title)} · ${esc(catName(r.cat))}</div><div class="tt" dir="ltr" style="text-align:right">${cvCode(r.id)}</div></div></div>
+   <div class="row"><div class="av">${esc(r.name.trim()[0])}</div><div><div class="nm" style="font-size:18px">${esc(r.name)}</div><div class="tt">${esc(r.title)} · ${esc(catName(r.cat))}</div></div></div>
    <p style="margin:16px 0 0">${esc(r.summary||"")}</p>
    <dl class="kv">
      <dt>المدينة</dt><dd>${esc(r.city)}</dd>
@@ -2092,7 +2020,7 @@ function closeViewer(){$("vw").classList.remove("show")}
 function closeCv(){$("ov").classList.remove("show")}
 
 $("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;state.cat=b.dataset.c;state.page=1;try{history.replaceState(null,"","#"+state.cat)}catch(_){}render();scrollTo({top:0,behavior:"smooth"})};
-$("grid").onclick=e=>{if(e.target.closest("a"))return;const rq=e.target.closest("[data-req]");if(rq){cvReq(DATA.find(x=>x.id==rq.dataset.req));return}if(e.target.closest("[data-lock]")){const L=document.getElementById("cvLock");L.scrollIntoView({behavior:"smooth",block:"center"});L.classList.remove("flash");void L.offsetWidth;L.classList.add("flash");setTimeout(()=>$("cvPin").focus({preventScroll:true}),450);return}const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
+$("grid").onclick=e=>{if(e.target.closest("a"))return;const v=e.target.closest("[data-view]");if(v){viewCv(DATA.find(x=>x.id==v.dataset.view));return}const d=e.target.closest("[data-dl]");if(d){downloadCv(DATA.find(x=>x.id==d.dataset.dl),d);return}const c=e.target.closest(".card");if(c)openCv(c.dataset.id)};
 $("pager").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;state.page=+b.dataset.p;render();scrollTo({top:0,behavior:"smooth"})};
 $("ov").onclick=e=>{if(e.target.id==="ov")closeCv()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeCv()}});
@@ -2104,7 +2032,7 @@ $("clear").onclick=()=>{["city","exp","edu","gender"].forEach(id=>{$(id).value="
 function route(){
   let h="";try{h=location.hash.slice(1)}catch(e){}
   let v="hubView";
-  if(h==="bank"||/^cv-\d+$/i.test(h)||CATS.some(c=>c.id===h))v="bankView";
+  if(h==="bank"||CATS.some(c=>c.id===h))v="bankView";
   else if(h==="magazine")v="magView";
   else if(h==="overtime")v="otView";
   else if(h==="eos")v="eosView";
@@ -2446,7 +2374,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
 
 
 (function(){const o=document.getElementById("cvtOpen"),sh=document.getElementById("cvSheet");if(!o||!sh)return;
-  o.addEventListener("click",()=>{if(window.cvReqReset)cvReqReset();sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
+  o.addEventListener("click",()=>{sh.hidden=false});sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true});
   window.addEventListener("hashchange",()=>{sh.hidden=true})})();
 
 (function(){const F=document.getElementById("ckFile");if(!F)return;const $$=id=>document.getElementById(id);
@@ -2983,30 +2911,15 @@ const dd=d=>{const t=new Date(d+"T12:00:00Z");return [t.getUTCDate(),MON[t.getUT
 (function(){const t=document.querySelector(".b-exit");if(!t)return;t.addEventListener("click",e=>{const c=e.target.closest(".ext-ch span[data-k]");if(c){e.preventDefault();location.hash="exit-"+c.dataset.k}})})();
 
 
-/* ===== test: live tiles, bottom nav, dark mode ===== */
+/* ===== test: dark mode ===== */
 (function(){
-  const td=new Date(Date.now()+3*36e5).toISOString().slice(0,10),$$=id=>document.getElementById(id);
-  const show=(id,txt)=>{const e=$$(id);if(!e)return;const t=e.querySelector("b")||e.querySelector("span");t.textContent=txt;e.hidden=false};
-  try{const J=JSON.parse($$("jobdata").textContent).filter(j=>!j.close||j.close>=td).sort((a,b)=>(b.posted||"").localeCompare(a.posted||""));
-    if(J.length)show("lvJobs",J[0].t)}catch(e){}
-  try{const W=JSON.parse($$("wkdata").textContent),nx=W.filter(w=>w.d>td).sort((a,b)=>a.d<b.d?-1:1)[0];
-    if(nx){const d=Math.round((new Date(nx.d)-new Date(td))/864e5);show("lvWk",d<=1?"السؤال الجديد بكرة":"السؤال الجديد بعد "+d+" أيام")}}catch(e){}
-  try{const M={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};
-    const iso=t=>{const m=String(t||"").match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);return m&&M[m[2]]?m[3]+"-"+String(M[m[2]]).padStart(2,"0")+"-"+m[1].padStart(2,"0"):""};
-    const D=JSON.parse($$("decdata").textContent).map(d=>Object.assign({},d,{_d:iso(d.start)})).filter(d=>d._d>td).sort((a,b)=>a._d<b._d?-1:1);
-    if(D.length){const d=Math.round((new Date(D[0]._d)-new Date(td))/864e5),t=D[0].t.split(/[(:]/)[0].trim();show("lvDec","بعد "+d+" يوم: "+t)}}catch(e){}
-  try{fetch("/cvx/pub.json",{cache:"no-cache"}).then(r=>r.json()).then(P=>{const w=new Date(Date.now()+3*36e5-7*864e5).toISOString().slice(0,10),n=P.filter(r=>r.added>=w).length;if(n)show("lvBank",n.toLocaleString("en-US"))}).catch(()=>{})}catch(e){}
-  /* bottom nav active state */
-  const N=$$("bnav");if(N){const mark=()=>{const h=location.hash.slice(1),k=!h?"home":/^(jobs|job-)/.test(h)?"jobs":(h==="bank"||/^cv-/.test(h)||document.getElementById("bankView")&&!document.getElementById("bankView").hidden&&h!=="")?"bank":"";
-      N.querySelectorAll("[data-k]").forEach(a=>a.classList.toggle("on",a.dataset.k===k))};
-    addEventListener("hashchange",()=>setTimeout(mark,30));mark();
-    N.querySelector('[data-k="home"]').addEventListener("click",e=>{e.preventDefault();if(location.hash){history.pushState("",document.title,location.pathname);dispatchEvent(new HashChangeEvent("hashchange"))}scrollTo({top:0,behavior:"smooth"})})}
+  const $$=id=>document.getElementById(id);
   /* dark mode */
   const H=document.documentElement,tm=document.querySelector('meta[name="theme-color"]');
-  const setTh=on=>{H.classList.toggle("dk",on);if(tm)tm.content=on?"#0E1726":"#20324C";const t=$$("thTx");if(t)t.textContent=on?"نهاري":"ليلي";
+  const setTh=on=>{H.classList.toggle("dk",on);if(tm)tm.content=on?"#0E1726":"#20324C";const t=$$("thTx");if(t)t.textContent=on?"الوضع النهاري":"الوضع الليلي";const bb=$$("thBtn");if(bb)bb.setAttribute("aria-pressed",on);
     const ic=$$("thIc");if(ic)ic.innerHTML=on?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
   let on=false;try{on=localStorage.getItem("hrTheme")==="dk"}catch(e){}setTh(on);
-  ["thBtn","thBtnD"].forEach(x=>{const b=$$(x);if(b)b.addEventListener("click",()=>{on=!H.classList.contains("dk");setTh(on);try{localStorage.setItem("hrTheme",on?"dk":"lt")}catch(e){}})});
+  ["thBtn"].forEach(x=>{const b=$$(x);if(b)b.addEventListener("click",()=>{on=!H.classList.contains("dk");setTh(on);try{localStorage.setItem("hrTheme",on?"dk":"lt")}catch(e){}})});
 })();
 
 route();
