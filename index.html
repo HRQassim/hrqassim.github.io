@@ -1970,7 +1970,7 @@ const ADS_ALL=JSON.parse(document.getElementById("addata").textContent);let adI=
 (function(){const b=document.getElementById("shareBtn");if(!b)return;
   const url="https://hrqassim.github.io",text="مجتمع محترفي الموارد البشرية — مرجعك اليومي وأدواتك في الموارد البشرية";
   b.addEventListener("click",async()=>{
-    if(navigator.share){try{await navigator.share({title:"مجتمع محترفي الموارد البشرية",text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+    if(navigator.share){try{await navigator.share({title:"مجتمع محترفي الموارد البشرية",text:text+"\n"+url});return}catch(e){if(e&&e.name==="AbortError")return}}
     const done=()=>{const t=document.createElement("div");t.className="toast-sh";t.textContent="تم نسخ رابط الموقع ✓";document.body.appendChild(t);setTimeout(()=>t.remove(),1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,()=>location.href="https://wa.me/?text="+encodeURIComponent(text+"\n"+url))}
     else location.href="https://wa.me/?text="+encodeURIComponent(text+"\n"+url);
@@ -2287,7 +2287,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
   $("jbQ").addEventListener("input",draw);$("jbCity").addEventListener("change",draw);
   $("jbList").addEventListener("click",async ev=>{const b=ev.target.closest(".jb-sh");if(!b)return;const j=J.find(x=>jid(x)===b.dataset.j);if(!j)return;
     const url=location.origin+location.pathname+"#job-"+jid(j),text="فرصة وظيفية: "+j.t+" — "+j.co+(j.city?" ("+j.city+")":"");
-    try{if(navigator.share){await navigator.share({title:j.t,text,url});return}}catch(err){if(err&&err.name==="AbortError")return}
+    try{if(navigator.share){await navigator.share({title:j.t,text:text+"\n"+url});return}}catch(err){if(err&&err.name==="AbortError")return}
     try{await navigator.clipboard.writeText(text+"\n"+url);toast("تم نسخ رابط الوظيفة ✓")}catch(_){prompt("انسخ رابط الوظيفة:",url)}});
   window.jobFocus=id=>{$("jbQ").value="";$("jbCity").value="";draw();const c=/^[0-9a-z]{1,13}$/.test(id)?document.querySelector('.jb[data-j="'+id+'"]'):null;
     if(!c){toast("هذي الوظيفة انتهى موعدها أو تم إغلاقها");return}c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")};
@@ -2314,7 +2314,7 @@ function jid(j){let h=2166136261;const x=String(j.id||j.t+j.co);for(let i=0;i<x.
     h+=`<div class="wk-next">سؤال جديد بعد ${left===1?"يوم":left===2?"يومين":left+" أيام"}</div>`;
     $("wkCard").innerHTML=h;
     const sh=$("wkShare");if(sh)sh.onclick=async()=>{const url=location.origin+location.pathname+"#week",text="سؤال الأسبوع من مجتمع محترفي الموارد البشرية:\n"+cur.q+"\nجاوب هنا 👇";
-      try{if(navigator.share){await navigator.share({title:"سؤال الأسبوع",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+      try{if(navigator.share){await navigator.share({title:"سؤال الأسبوع",text:text+"\n"+url});return}}catch(e){if(e&&e.name==="AbortError")return}
       try{await navigator.clipboard.writeText(text+"\n"+url);toast("تم نسخ رابط السؤال ✓")}catch(_){prompt("انسخ الرابط:",url)}}}
   $("wkCard").addEventListener("click",ev=>{const b=ev.target.closest(".wk-o");if(!b||b.disabled)return;sv(b.dataset.i);draw(b.dataset.i);
     try{if(typeof gtag==="function"&&!location.pathname.startsWith("/test/"))gtag("event",+b.dataset.i===cur.c?"wk_correct":"wk_wrong",{week:cur.d})}catch(_){}});
