@@ -22,12 +22,12 @@ h1{{display:flex;align-items:baseline;gap:22px;margin-top:4px}}h1 .n{{font-size:
 .note{{margin-top:26px;font-size:24px;color:#C9D8E8}}
 .ft{{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding-top:28px;font-size:22px;color:#C9D8E8}}
 .yp{{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;border-radius:99px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:19px}}.yp i{{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55)}}.yp span{{color:#D6E4F1;font-weight:600;letter-spacing:.4px}}
-</style></head><body>
+.lq{{display:flex;align-items:center;gap:16px}}.lq>span{{text-align:left;line-height:1.35}}.lq b{{display:block;font-size:20px;color:#fff;font-weight:700}}.lq small{{font-size:17px;color:#9FB6CD}}.lq img{{width:92px;height:92px;border-radius:12px;background:#fff;padding:5px}}</style></head><body>
 <div class="top"><img src="logo-icon-white.png">مجتمع محترفي الموارد البشرية</div>
 <div class="kick">مادة من نظام العمل</div>
 <h1><span class="n">{c["n"]}</span><span class="t">{c["t"]}</span></h1>
 <div class="rows">{rows}</div><div class="note">{c["note"]}</div>
-<div class="ft"><span class="yp"><b>ياسر الصقعبي</b><i></i><span dir="ltr">055 265 5676</span></span><span>hrqassim.github.io</span></div>
+<div class="ft"><span class="yp"><b>ياسر الصقعبي</b><i></i><span dir="ltr">055 265 5676</span></span><span class="lq"><span><b>تابعني على لينكدإن</b><small>hrqassim.github.io</small></span><img src="qr_li.png"></span></div>
 </body></html>'''
 open(f"art-{k}.html","w").write(h)
 with sync_playwright() as p:
